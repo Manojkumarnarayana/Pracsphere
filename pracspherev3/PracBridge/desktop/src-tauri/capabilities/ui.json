@@ -1,0 +1,31 @@
+{
+  "$schema": "../gen/schemas/desktop-schema.json",
+  "identifier": "ui",
+  "description": "The PracBridge window (local origin only).",
+  "windows": [
+    "main"
+  ],
+  "local": true,
+  "permissions": [
+    "core:event:allow-listen",
+    "core:event:allow-unlisten",
+    "core:window:allow-hide",
+    "core:window:allow-show",
+    "autostart:allow-enable",
+    "autostart:allow-disable",
+    "autostart:allow-is-enabled",
+    "allow-agent-mode",
+    "allow-agent-start",
+    "allow-agent-stop",
+    "allow-agent-running",
+    "allow-agent-log-tail",
+    "allow-agent-version",
+    "allow-service-status",
+    "allow-service-key",
+    "allow-service-install",
+    "allow-service-remove",
+    "core:app:allow-version",
+    "updater:default",
+    "process:allow-restart"
+  ]
+}

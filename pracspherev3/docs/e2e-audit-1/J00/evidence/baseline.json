@@ -1,0 +1,674 @@
+[
+ {
+  "app": "PracAuth",
+  "dir": "PracAuth",
+  "power": "always_on",
+  "web": null,
+  "batches": [
+   "P3-01",
+   "P3-02",
+   "P3-03",
+   "P3-04",
+   "P3-05"
+  ],
+  "image_oldest": "2026-11-08 08:48",
+  "image_newest": "2026-11-08 08:48",
+  "last_commit": "2026-11-06 14:37",
+  "last_sha": "a618b25eb",
+  "running": true,
+  "containers": 5,
+  "deployed": true
+ },
+ {
+  "app": "Prac2FA",
+  "dir": "Prac2FA",
+  "power": "always_on",
+  "web": 5601,
+  "batches": [],
+  "image_oldest": "2026-11-01 14:03*",
+  "image_newest": "2026-11-02 05:26*",
+  "last_commit": "2026-11-04 11:36",
+  "last_sha": "30538d067",
+  "running": true,
+  "containers": 6,
+  "deployed": false
+ },
+ {
+  "app": "PracHub",
+  "dir": "PracHub",
+  "power": "always_on",
+  "web": 5930,
+  "batches": [
+   "P1-02",
+   "P1-03",
+   "P1-05",
+   "P1-07",
+   "P1-08",
+   "P2-05",
+   "P2-08",
+   "P2-12",
+   "P3-01",
+   "P3-02",
+   "P3-03",
+   "P3-04",
+   "P3-05"
+  ],
+  "image_oldest": "2026-11-03 04:42",
+  "image_newest": "2026-11-03 13:11",
+  "last_commit": "2026-11-06 14:37",
+  "last_sha": "b90081aec",
+  "running": true,
+  "containers": 5,
+  "deployed": false
+ },
+ {
+  "app": "PracDevOps",
+  "dir": "PracDevOps",
+  "power": "always_on",
+  "web": 5940,
+  "batches": [
+   "P0-08",
+   "P3-01",
+   "P3-02",
+   "P3-03",
+   "P3-04",
+   "P3-05"
+  ],
+  "image_oldest": "2026-11-06 12:58",
+  "image_newest": "2026-11-06 12:58",
+  "last_commit": "2026-11-07 16:48",
+  "last_sha": "e132ceb90",
+  "running": true,
+  "containers": 2,
+  "deployed": false
+ },
+ {
+  "app": "pracROC",
+  "dir": "pracROC",
+  "power": "auto",
+  "web": 5110,
+  "batches": [
+   "P1-02",
+   "P1-05",
+   "P1-07",
+   "P1-08",
+   "P2-03",
+   "P2-07",
+   "P2-12"
+  ],
+  "image_oldest": "2026-11-02 05:27",
+  "image_newest": "2026-11-03 04:43",
+  "last_commit": "2026-11-04 18:01",
+  "last_sha": "38d698154",
+  "running": false,
+  "containers": 10,
+  "deployed": false
+ },
+ {
+  "app": "pracworkos",
+  "dir": "pracworkos",
+  "power": "auto",
+  "web": 5210,
+  "batches": [
+   "P0-03",
+   "P1-05",
+   "P1-07",
+   "P1-08",
+   "P2-05",
+   "P2-06",
+   "P2-08"
+  ],
+  "image_oldest": "2026-11-02 13:27*",
+  "image_newest": "2026-11-03 04:45",
+  "last_commit": "2026-11-04 18:53",
+  "last_sha": "5f815f515",
+  "running": false,
+  "containers": 5,
+  "deployed": false
+ },
+ {
+  "app": "pracfinance",
+  "dir": "pracfinance/infra/docker",
+  "power": "auto",
+  "web": 5410,
+  "batches": [
+   "P0-02",
+   "P1-05",
+   "P2-05",
+   "P2-08",
+   "P2-09"
+  ],
+  "image_oldest": "2026-11-02 05:34*",
+  "image_newest": "2026-11-03 04:48",
+  "last_commit": "2026-11-04 13:35",
+  "last_sha": "ee3220764",
+  "running": true,
+  "containers": 8,
+  "deployed": false
+ },
+ {
+  "app": "PracSupport",
+  "dir": "PracSupport",
+  "power": "auto",
+  "web": 5510,
+  "batches": [
+   "P1-03",
+   "P1-05",
+   "P2-11"
+  ],
+  "image_oldest": "2026-11-03 11:38",
+  "image_newest": "2026-11-03 11:38",
+  "last_commit": "2026-11-04 17:48",
+  "last_sha": "382affff2",
+  "running": true,
+  "containers": 3,
+  "deployed": false
+ },
+ {
+  "app": "PracGST",
+  "dir": "PracGST",
+  "power": "auto",
+  "web": 5702,
+  "batches": [
+   "P0-07",
+   "P1-07",
+   "P1-08",
+   "P2-01",
+   "P2-12"
+  ],
+  "image_oldest": "2026-11-02 05:35*",
+  "image_newest": "2026-11-03 04:54",
+  "last_commit": "2026-11-04 17:54",
+  "last_sha": "056aec235",
+  "running": true,
+  "containers": 5,
+  "deployed": false
+ },
+ {
+  "app": "PracTax",
+  "dir": "PracTax",
+  "power": "auto",
+  "web": 5712,
+  "batches": [
+   "P0-07",
+   "P1-07",
+   "P1-08",
+   "P2-02",
+   "P2-12"
+  ],
+  "image_oldest": "2026-11-02 05:36*",
+  "image_newest": "2026-11-03 04:54",
+  "last_commit": "2026-11-04 17:54",
+  "last_sha": "5a058f3d7",
+  "running": false,
+  "containers": 3,
+  "deployed": false
+ },
+ {
+  "app": "PracVault",
+  "dir": "PracVault",
+  "power": "always_on",
+  "web": 5722,
+  "batches": [
+   "P0-08",
+   "P1-03",
+   "P1-08",
+   "P2-08"
+  ],
+  "image_oldest": "2026-10-29 08:24*",
+  "image_newest": "2026-11-03 04:55",
+  "last_commit": "2026-11-04 16:30",
+  "last_sha": "8c7894365",
+  "running": true,
+  "containers": 3,
+  "deployed": false
+ },
+ {
+  "app": "PracAudit",
+  "dir": "PracAudit",
+  "power": "auto",
+  "web": 5732,
+  "batches": [
+   "P1-03",
+   "P1-05",
+   "P1-08",
+   "P2-04"
+  ],
+  "image_oldest": "2026-11-02 05:37*",
+  "image_newest": "2026-11-03 04:56",
+  "last_commit": "2026-11-04 18:45",
+  "last_sha": "7fdec9a5e",
+  "running": false,
+  "containers": 5,
+  "deployed": false
+ },
+ {
+  "app": "PracIPR",
+  "dir": "PracIPR",
+  "power": "auto",
+  "web": 5742,
+  "batches": [
+   "P1-03",
+   "P1-05"
+  ],
+  "image_oldest": "2026-11-03 04:38",
+  "image_newest": "2026-11-03 04:38",
+  "last_commit": "2026-11-04 17:30",
+  "last_sha": "d72fe4016",
+  "running": false,
+  "containers": 5,
+  "deployed": false
+ },
+ {
+  "app": "PracTDS",
+  "dir": "PracTDS",
+  "power": "auto",
+  "web": 5752,
+  "batches": [
+   "P1-03",
+   "P1-07"
+  ],
+  "image_oldest": "2026-11-02 07:04*",
+  "image_newest": "2026-11-02 07:04*",
+  "last_commit": "2026-11-04 14:54",
+  "last_sha": "bed779d39",
+  "running": false,
+  "containers": 5,
+  "deployed": false
+ },
+ {
+  "app": "PracFEMA",
+  "dir": "PracFEMA",
+  "power": "auto",
+  "web": 5762,
+  "batches": [
+   "P1-03",
+   "P1-07"
+  ],
+  "image_oldest": "2026-11-02 07:05*",
+  "image_newest": "2026-11-02 07:05*",
+  "last_commit": "2026-11-04 14:54",
+  "last_sha": "bed779d39",
+  "running": true,
+  "containers": 5,
+  "deployed": false
+ },
+ {
+  "app": "PracLicenses",
+  "dir": "PracLicenses",
+  "power": "auto",
+  "web": 5772,
+  "batches": [
+   "P1-03",
+   "P1-07",
+   "P2-07"
+  ],
+  "image_oldest": "2026-11-02 07:06*",
+  "image_newest": "2026-11-02 07:06*",
+  "last_commit": "2026-11-05 11:16",
+  "last_sha": "246975e84",
+  "running": false,
+  "containers": 5,
+  "deployed": false
+ },
+ {
+  "app": "PracNGO",
+  "dir": "PracNGO",
+  "power": "auto",
+  "web": 5782,
+  "batches": [
+   "P3-01"
+  ],
+  "image_oldest": "",
+  "image_newest": "",
+  "last_commit": "2026-11-04 17:16",
+  "last_sha": "99f11b064",
+  "running": false,
+  "containers": 0,
+  "deployed": false
+ },
+ {
+  "app": "PracTrade",
+  "dir": "PracTrade",
+  "power": "auto",
+  "web": 5792,
+  "batches": [
+   "P3-03"
+  ],
+  "image_oldest": "",
+  "image_newest": "",
+  "last_commit": "2026-11-04 16:44",
+  "last_sha": "6da268dcf",
+  "running": false,
+  "containers": 0,
+  "deployed": false
+ },
+ {
+  "app": "PracLabour",
+  "dir": "PracLabour",
+  "power": "auto",
+  "web": 5870,
+  "batches": [
+   "P3-02"
+  ],
+  "image_oldest": "",
+  "image_newest": "",
+  "last_commit": "2026-11-04 19:42",
+  "last_sha": "e12b8222d",
+  "running": false,
+  "containers": 0,
+  "deployed": false
+ },
+ {
+  "app": "PracIBC",
+  "dir": "PracIBC",
+  "power": "auto",
+  "web": 5880,
+  "batches": [
+   "P3-04"
+  ],
+  "image_oldest": "",
+  "image_newest": "",
+  "last_commit": "2026-11-05 12:07",
+  "last_sha": "268832d36",
+  "running": false,
+  "containers": 0,
+  "deployed": false
+ },
+ {
+  "app": "PracSEBI",
+  "dir": "PracSEBI",
+  "power": "auto",
+  "web": 5890,
+  "batches": [
+   "P3-05"
+  ],
+  "image_oldest": "",
+  "image_newest": "",
+  "last_commit": "2026-11-05 12:07",
+  "last_sha": "415f08218",
+  "running": false,
+  "containers": 0,
+  "deployed": false
+ },
+ {
+  "app": "PracSIVault",
+  "dir": "pracSI/PracSIVault",
+  "power": "always_on",
+  "web": 5340,
+  "batches": [],
+  "image_oldest": "2026-11-06 10:04*",
+  "image_newest": "2026-11-06 10:04*",
+  "last_commit": "2026-11-08 08:35",
+  "last_sha": "39c31b6bd",
+  "running": true,
+  "containers": 5,
+  "deployed": false
+ },
+ {
+  "app": "pracAiSync",
+  "dir": "pracSI/pracAiSync",
+  "power": "auto",
+  "web": 5320,
+  "batches": [],
+  "image_oldest": "2026-11-03 11:06",
+  "image_newest": "2026-11-03 11:07",
+  "last_commit": "2026-11-06 10:01",
+  "last_sha": "f24f0357d",
+  "running": true,
+  "containers": 4,
+  "deployed": false
+ },
+ {
+  "app": "pracMCP",
+  "dir": "pracSI/pracMCP",
+  "power": "always_on",
+  "web": 5330,
+  "batches": [
+   "P3-01",
+   "P3-02",
+   "P3-03",
+   "P3-04",
+   "P3-05"
+  ],
+  "image_oldest": "2026-11-02 15:13",
+  "image_newest": "2026-11-02 15:13",
+  "last_commit": "2026-11-08 08:35",
+  "last_sha": "39c31b6bd",
+  "running": true,
+  "containers": 5,
+  "deployed": false
+ },
+ {
+  "app": "pracAI",
+  "dir": "pracSI/pracAI",
+  "power": "auto",
+  "web": 5360,
+  "batches": [],
+  "image_oldest": "2026-11-03 10:56",
+  "image_newest": "2026-11-03 10:56",
+  "last_commit": "2026-11-08 08:07",
+  "last_sha": "4dcea0505",
+  "running": true,
+  "containers": 6,
+  "deployed": false
+ },
+ {
+  "app": "pracMDOCR",
+  "dir": "pracSI/pracMDOCR",
+  "power": "auto",
+  "web": 5370,
+  "batches": [],
+  "image_oldest": "2026-11-03 10:57",
+  "image_newest": "2026-11-03 10:58",
+  "last_commit": "2026-11-03 12:45",
+  "last_sha": "26ee008d2",
+  "running": true,
+  "containers": 5,
+  "deployed": false
+ },
+ {
+  "app": "pracBrowser",
+  "dir": "pracSI/pracBrowser",
+  "power": "auto",
+  "web": 5380,
+  "batches": [],
+  "image_oldest": "2026-11-03 11:02",
+  "image_newest": "2026-11-03 11:49",
+  "last_commit": "2026-11-06 10:01",
+  "last_sha": "f24f0357d",
+  "running": true,
+  "containers": 5,
+  "deployed": false
+ },
+ {
+  "app": "pracAgentChromeEX",
+  "dir": "pracSI/pracAgentChromeEX",
+  "power": "auto",
+  "web": 5390,
+  "batches": [],
+  "image_oldest": "2026-11-03 10:54",
+  "image_newest": "2026-11-03 10:54",
+  "last_commit": "2026-11-05 12:21",
+  "last_sha": "e25dacd61",
+  "running": true,
+  "containers": 4,
+  "deployed": false
+ },
+ {
+  "app": "pracAgentLite",
+  "dir": "pracSI/pracAgentLite",
+  "power": "always_on",
+  "web": null,
+  "batches": [],
+  "image_oldest": "",
+  "image_newest": "",
+  "last_commit": "2026-11-05 16:57",
+  "last_sha": "01b3f64fe",
+  "running": false,
+  "containers": 0,
+  "deployed": false
+ },
+ {
+  "app": "PracSync",
+  "dir": "PracSync",
+  "power": "auto",
+  "web": 5810,
+  "batches": [
+   "P0-08",
+   "P1-05"
+  ],
+  "image_oldest": "2026-11-03 04:56",
+  "image_newest": "2026-11-03 04:56",
+  "last_commit": "2026-11-04 17:03",
+  "last_sha": "cb6f01bd2",
+  "running": true,
+  "containers": 3,
+  "deployed": false
+ },
+ {
+  "app": "Praclead",
+  "dir": "Praclead",
+  "power": "auto",
+  "web": 5820,
+  "batches": [
+   "P1-03"
+  ],
+  "image_oldest": "2026-10-29 11:48*",
+  "image_newest": "2026-11-06 11:42",
+  "last_commit": "2026-11-04 15:02",
+  "last_sha": "2153f5780",
+  "running": false,
+  "containers": 5,
+  "deployed": false
+ },
+ {
+  "app": "praclegal",
+  "dir": "praclegal",
+  "power": "auto",
+  "web": 5830,
+  "batches": [
+   "P1-08",
+   "P2-10"
+  ],
+  "image_oldest": "2026-11-08 08:43",
+  "image_newest": "2026-11-08 08:43",
+  "last_commit": "2026-11-07 16:54",
+  "last_sha": "9f712c334",
+  "running": true,
+  "containers": 5,
+  "deployed": true
+ },
+ {
+  "app": "PracHRMS",
+  "dir": "PracHRMS",
+  "power": "auto",
+  "web": 5840,
+  "batches": [
+   "P2-06"
+  ],
+  "image_oldest": "2026-11-03 04:58",
+  "image_newest": "2026-11-03 04:59",
+  "last_commit": "2026-11-04 18:51",
+  "last_sha": "26d917ce5",
+  "running": false,
+  "containers": 5,
+  "deployed": false
+ },
+ {
+  "app": "PracClientPortal",
+  "dir": "PracClientPortal",
+  "power": "auto",
+  "web": 5850,
+  "batches": [],
+  "image_oldest": "2026-11-02 05:40*",
+  "image_newest": "2026-11-02 05:40*",
+  "last_commit": "2026-11-04 14:26",
+  "last_sha": "4f00f5020",
+  "running": true,
+  "containers": 6,
+  "deployed": false
+ },
+ {
+  "app": "PracDraftDesk",
+  "dir": "PracDraftDesk",
+  "power": "auto",
+  "web": 5860,
+  "batches": [
+   "P2-07"
+  ],
+  "image_oldest": "2026-11-03 10:53",
+  "image_newest": "2026-11-03 10:54",
+  "last_commit": "2026-11-04 12:24",
+  "last_sha": "420c05595",
+  "running": false,
+  "containers": 5,
+  "deployed": false
+ },
+ {
+  "app": "PracFrontDesk",
+  "dir": "PracFrontDesk",
+  "power": "auto",
+  "web": 5952,
+  "batches": [],
+  "image_oldest": "",
+  "image_newest": "",
+  "last_commit": "2026-11-06 15:49",
+  "last_sha": "78987dc17",
+  "running": false,
+  "containers": 0,
+  "deployed": false
+ },
+ {
+  "app": "pracSphere",
+  "dir": "pracSphere",
+  "power": "always_on",
+  "web": 5900,
+  "batches": [
+   "P1-03"
+  ],
+  "image_oldest": "2026-10-16 17:05",
+  "image_newest": "2026-10-16 17:05",
+  "last_commit": "2026-11-04 14:35",
+  "last_sha": "dedd0433a",
+  "running": false,
+  "containers": 1,
+  "deployed": false
+ },
+ {
+  "app": "pracIntern",
+  "dir": "pracIntern",
+  "power": "always_on",
+  "web": 5901,
+  "batches": [
+   "P3-01",
+   "P3-02",
+   "P3-03",
+   "P3-04",
+   "P3-05"
+  ],
+  "image_oldest": "2026-11-01 09:29*",
+  "image_newest": "2026-11-01 09:29*",
+  "last_commit": "2026-11-06 14:37",
+  "last_sha": "bba060149",
+  "running": true,
+  "containers": 1,
+  "deployed": false
+ },
+ {
+  "app": "PracWebTools",
+  "dir": "PracWebTools",
+  "power": "auto",
+  "web": 5920,
+  "batches": [
+   "P0-01"
+  ],
+  "image_oldest": "2026-11-01 09:35*",
+  "image_newest": "2026-11-01 09:36*",
+  "last_commit": "2026-11-04 09:20",
+  "last_sha": "3080f1cb1",
+  "running": true,
+  "containers": 2,
+  "deployed": false
+ }
+]

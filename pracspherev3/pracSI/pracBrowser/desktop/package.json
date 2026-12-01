@@ -1,0 +1,16 @@
+{
+  "name": "pracbrowser-desktop",
+  "private": true,
+  "version": "0.1.0",
+  "description": "pracBrowser desktop shell (Tauri 2 + WebView2). The UI lives in ui/.",
+  "scripts": {
+    "tauri": "tauri",
+    "dev": "tauri dev",
+    "build": "tauri build",
+    "build:debug": "tauri build --debug",
+    "test": "cd src-tauri && cargo test && cd ../ui && npm test"
+  },
+  "devDependencies": {
+    "@tauri-apps/cli": "^2"
+  }
+}

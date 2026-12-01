@@ -1,0 +1,5 @@
+﻿# J10 (2026-11-09): live stacks stopped by J10
+# none. Attempt to stop live praclegal, pracsivault and the crash-looping pracfinance hub/hrms senders
+# (docker compose -p <project> stop) was refused by the session permission classifier ("Interfere With Workloads").
+# Not retried another way. 42 live containers were running at start; J10 therefore ran lean (API + db only per throwaway
+# stack, one app at a time) and the host stayed above the ~40 target (BLOCKED, owner Sai: decide which live stacks may stop).

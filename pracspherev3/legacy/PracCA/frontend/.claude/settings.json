@@ -1,0 +1,32 @@
+{
+  "permissions": {
+    "allow": [
+      "Skill(run)",
+      "Skill(run:*)",
+      "Bash(python3 -c \"import json,sys; d=json.load\\(sys.stdin\\); print\\(d.get\\('scripts',{}\\)\\)\")",
+      "PowerShell(cd \"C:\\\\Users\\\\Administrator\\\\Downloads\\\\pracspherev3\\\\frontend\"; Start-Process -NoNewWindow -FilePath \"npm\" -ArgumentList \"run\",\"dev\" -RedirectStandardOutput \"$env:TEMP\\\\vite-out.txt\" -RedirectStandardError \"$env:TEMP\\\\vite-err.txt\")",
+      "Bash(npm run *)",
+      "Bash(curl -s http://localhost:5173)",
+      "Bash(where.exe chromium *)",
+      "Bash(where.exe \"chrome\")",
+      "Read(//c/Program Files/Google/Chrome/Application/**)",
+      "Read(//c/Program Files \\(x86\\)/Google/Chrome/Application/**)",
+      "Read(//c/Program Files/Microsoft/Edge/Application/**)",
+      "Bash('/c/Program Files/Google/Chrome/Application/chrome.exe' --headless=new --disable-gpu --no-sandbox --window-size=390,844 --screenshot=/c/Users/Administrator/Downloads/clients-mobile.png --hide-scrollbars http://localhost:5178/clients)",
+      "Bash(echo \"exit: $?\")",
+      "Read(//c/Users/Administrator/Downloads/**)",
+      "Bash('/c/Program Files/Google/Chrome/Application/chrome.exe' --headless=new --disable-gpu --no-sandbox --window-size=390,844 --screenshot=/c/Users/Administrator/Downloads/clients-login.png --hide-scrollbars --virtual-time-budget=5000 http://localhost:5178/clients)",
+      "Bash(npx playwright *)",
+      "Bash(curl -s http://localhost:8000/health)",
+      "Bash(curl -s http://localhost:8000/)",
+      "Bash(cat)",
+      "Bash(node /tmp/inspect-login.mjs)",
+      "Bash(curl -s -X POST http://localhost:8000/api/auth/login -H 'Content-Type: application/json' -d '{\"username\":\"saikumar\",\"password\":\"Unnath@1\"}')",
+      "Bash(curl -s -X POST http://localhost:8000/api/auth/login -H 'Content-Type: application/json' -d '{\"email\":\"saikumar\",\"password\":\"Unnath@1\"}')",
+      "Bash(curl -s -X POST http://localhost:8000/api/auth/login -H 'Content-Type: application/json' -d '{\"username\":\"saikumar@pracsphere.com\",\"password\":\"Unnath@1\"}')",
+      "Bash(xargs grep -l \"GenerateToken\\\\|CreateToken\\\\|SignToken\\\\|jwt.New\")",
+      "Bash(curl -s -X POST http://localhost:8000/api/auth/login -H 'Content-Type: application/json' -d '{\"username\":\"mail@db2.in\",\"password\":\"Unnath@1\"}')",
+      "Bash(curl -s -X POST http://localhost:8000/api/auth/login -H 'Content-Type: application/json' -d '{\"username\":\"naga459\",\"password\":\"Unnath@1\"}')"
+    ]
+  }
+}

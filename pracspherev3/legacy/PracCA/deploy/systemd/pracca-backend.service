@@ -1,0 +1,31 @@
+# PracCA Go API — bare-metal systemd unit (Ubuntu server 187.127.165.54)
+#
+# Install:
+#   sudo cp ~/pracspherev3/PracCA/deploy/systemd/pracca-backend.service /etc/systemd/system/
+#   sudo systemctl daemon-reload && sudo systemctl enable --now pracca-backend.service
+#
+# The binary is produced by PracCA/backend/build.sh (-> PracCA/backend/bin/pracca-api),
+# which also restarts this unit. WorkingDirectory must be PracCA/backend so the API
+# picks up backend/.env (APP_PORT, DB_URL, JWTKEY, ...). Default port is 8000.
+
+[Unit]
+Description=PracCA Backend API
+After=network-online.target postgresql.service
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=pracsphereadmin
+WorkingDirectory=/home/pracsphereadmin/pracspherev3/PracCA/backend
+ExecStart=/home/pracsphereadmin/pracspherev3/PracCA/backend/bin/pracca-api
+
+Restart=always
+RestartSec=5
+# The API handles SIGTERM with a 15s graceful shutdown (cmd/api/main.go)
+KillSignal=SIGTERM
+TimeoutStopSec=20
+
+Environment=PATH=/usr/local/bin:/usr/bin:/bin
+
+[Install]
+WantedBy=multi-user.target

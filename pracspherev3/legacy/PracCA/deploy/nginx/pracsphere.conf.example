@@ -1,0 +1,108 @@
+# Pracsphere — Nginx reverse proxy example
+# Install: sudo cp pracsphere.conf.example /etc/nginx/sites-available/pracsphere
+#          sudo ln -s /etc/nginx/sites-available/pracsphere /etc/nginx/sites-enabled/
+# Adjust server_name, root paths, TLS cert paths, and upstream port.
+
+limit_req_zone $binary_remote_addr zone=portal_login:10m rate=5r/m;
+limit_req_zone $binary_remote_addr zone=staff_auth:10m rate=10r/m;
+limit_req_zone $binary_remote_addr zone=api_burst:10m rate=30r/s;
+
+upstream pracsphere_api {
+    server 127.0.0.1:8000;
+    keepalive 32;
+}
+
+# ── Staff CRM ────────────────────────────────────────────────────────────────
+server {
+    listen 443 ssl http2;
+    server_name crm.example.com;
+
+    ssl_certificate     /etc/letsencrypt/live/crm.example.com/fullchain.pem;
+    ssl_certificate_key /etc/letsencrypt/live/crm.example.com/privkey.pem;
+
+    root /var/www/pracsphere/crm;
+    index index.html;
+
+    add_header X-Frame-Options "SAMEORIGIN" always;
+    add_header X-Content-Type-Options "nosniff" always;
+    add_header Referrer-Policy "strict-origin-when-cross-origin" always;
+
+    client_max_body_size 64m;
+
+    location /api/ {
+        limit_req zone=api_burst burst=60 nodelay;
+        proxy_pass http://pracsphere_api;
+        include /etc/nginx/snippets/proxy-params.conf;
+    }
+
+    location = /api/auth/login {
+        limit_req zone=staff_auth burst=5 nodelay;
+        proxy_pass http://pracsphere_api;
+        include /etc/nginx/snippets/proxy-params.conf;
+    }
+
+    location = /api/auth/forgot-password {
+        limit_req zone=staff_auth burst=3 nodelay;
+        proxy_pass http://pracsphere_api;
+        include /etc/nginx/snippets/proxy-params.conf;
+    }
+
+    location /health {
+        proxy_pass http://pracsphere_api;
+        include /etc/nginx/snippets/proxy-params.conf;
+    }
+
+    location /ready {
+        proxy_pass http://pracsphere_api;
+        include /etc/nginx/snippets/proxy-params.conf;
+    }
+
+    location / {
+        try_files $uri $uri/ /index.html;
+    }
+}
+
+# ── Client portal ────────────────────────────────────────────────────────────
+server {
+    listen 443 ssl http2;
+    server_name portal.example.com;
+
+    ssl_certificate     /etc/letsencrypt/live/portal.example.com/fullchain.pem;
+    ssl_certificate_key /etc/letsencrypt/live/portal.example.com/privkey.pem;
+
+    root /var/www/pracsphere/portal;
+    index index.html;
+
+    add_header X-Frame-Options "SAMEORIGIN" always;
+    add_header X-Content-Type-Options "nosniff" always;
+
+    client_max_body_size 32m;
+
+    # Portal API only — do not expose staff /api/organisations/* here
+    location /api/portal/ {
+        proxy_pass http://pracsphere_api;
+        include /etc/nginx/snippets/proxy-params.conf;
+    }
+
+    location = /api/portal/auth/login {
+        limit_req zone=portal_login burst=5 nodelay;
+        proxy_pass http://pracsphere_api;
+        include /etc/nginx/snippets/proxy-params.conf;
+    }
+
+    location /health {
+        proxy_pass http://pracsphere_api;
+        include /etc/nginx/snippets/proxy-params.conf;
+    }
+
+    location /ready {
+        proxy_pass http://pracsphere_api;
+        include /etc/nginx/snippets/proxy-params.conf;
+    }
+
+    location / {
+        try_files $uri $uri/ /index.html;
+    }
+}
+
+# Snippet: deploy/nginx/proxy-params.conf → /etc/nginx/snippets/proxy-params.conf

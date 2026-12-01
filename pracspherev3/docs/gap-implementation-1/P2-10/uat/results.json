@@ -1,0 +1,106 @@
+[
+  {
+    "step": "1",
+    "action": "Sign in (local mode) as UAT author",
+    "expected": "lands on the workspace",
+    "actual": "http://127.0.0.1:47812/dashboard",
+    "result": "pass",
+    "screenshot": "uat/screenshots/01-signed-in.png"
+  },
+  {
+    "step": "2a",
+    "action": "Import banner shown",
+    "expected": "banner names 3 modules",
+    "actual": "This browser still holds PracLegal data saved before it moved to the server.\n8 records in 3 modules. Import it so it is kept safely and your colleagues can see ",
+    "result": "pass",
+    "screenshot": "uat/screenshots/02-import-banner.png"
+  },
+  {
+    "step": "2b",
+    "action": "Preview (server dry run)",
+    "expected": "3 rows marked ready",
+    "actual": "3 rows, 3 ready",
+    "result": "pass",
+    "screenshot": "uat/screenshots/03-import-preview.png"
+  },
+  {
+    "step": "2c",
+    "action": "Import selected modules",
+    "expected": "all imported; browser keys removed",
+    "actual": "3 imported; keys left: 0",
+    "result": "pass",
+    "screenshot": "uat/screenshots/04-import-done.png"
+  },
+  {
+    "step": "3",
+    "action": "Open Estimates, Case Law, Internal Notes in a second browser profile",
+    "expected": "imported records shown from the server; no banner",
+    "actual": "{\"/workspace/finance/estimates\": true, \"/workspace/legal-research/case-law\": true, \"/workspace/tasks-and-workflow/internal-notes\": true}",
+    "result": "pass",
+    "screenshot": "uat/screenshots/05-estimates-second-profile.png"
+  },
+  {
+    "step": "4a",
+    "action": "Author opens own petition",
+    "expected": "Approve and Finalise disabled with reasons",
+    "actual": "You prepared this draft. A reviewer other than the author must approve it.",
+    "result": "pass",
+    "screenshot": "uat/screenshots/08-author-own-draft-locked.png"
+  },
+  {
+    "step": "4b",
+    "action": "Author forces approval and finalise through the API",
+    "expected": "403 and 409 with reasons",
+    "actual": "approve 403: You prepared this draft. A reviewer other than the author must approve it.; finalise 409: This draft needs approval by a reviewer other than the author before it can be finalised.",
+    "result": "pass",
+    "screenshot": ""
+  },
+  {
+    "step": "5",
+    "action": "Reviewer approves the petition",
+    "expected": "state Approved",
+    "actual": "Approved",
+    "result": "pass",
+    "screenshot": "uat/screenshots/09-reviewer-approved.png"
+  },
+  {
+    "step": "5b",
+    "action": "Reviewer opens Internal Notes",
+    "expected": "author's personal notes not visible",
+    "actual": "matches: 0",
+    "result": "pass",
+    "screenshot": "uat/screenshots/10-reviewer-notes-private.png"
+  },
+  {
+    "step": "6",
+    "action": "Author finalises after approval",
+    "expected": "state Finalised",
+    "actual": "Finalised",
+    "result": "pass",
+    "screenshot": "uat/screenshots/11-author-finalised.png"
+  },
+  {
+    "step": "7",
+    "action": "Viewer writes module data; other organisation reads it",
+    "expected": "403 and 404",
+    "actual": "viewer 403, outsider 404",
+    "result": "pass",
+    "screenshot": ""
+  },
+  {
+    "step": "8",
+    "action": "Sign out",
+    "expected": "back on the login page; session ended",
+    "actual": "http://127.0.0.1:47812/login?next=%2Fdashboard",
+    "result": "pass",
+    "screenshot": "uat/screenshots/12-signed-out.png"
+  },
+  {
+    "step": "9",
+    "action": "Console and network log",
+    "expected": "no console errors; only expected 401/403/404/409 (and the known billing 501)",
+    "actual": "{\"console\": [], \"unexpected\": [], \"expected\": 19, \"after_sign_out\": 13}",
+    "result": "pass",
+    "screenshot": ""
+  }
+]

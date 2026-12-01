@@ -1,0 +1,214 @@
+/*
+ * PracSphere design tokens (suite-wide), v1.
+ *
+ * One token set for every PracSphere app. Values originally from pracROC's
+ * styles/global.css.
+ *
+ * Canonical copy: pracappsdesign/src/tokens.css. Every app carries a
+ * verbatim copy at frontend/src/styles/tokens.css (apps cannot import across
+ * folders: each frontend builds from its own Docker context). Do not edit an
+ * app's copy. Change pracappsdesign/src/tokens.css and theme.ts together,
+ * then run: python pracappsdesign/scripts/sync.py sync --all
+ * See pracappsdesign/DESIGN.md.
+ *
+ * Plain CSS on purpose: no Tailwind, no build step, so any Vite app can
+ * import it. Shell sizes (sidebar, top bar) are tokens; the shell rules are
+ * in pracappsdesign/src/shell.css.
+ */
+
+:root {
+  /* ---------- Brand and interaction ---------- */
+  --pr-primary: #1463ff;
+  --pr-primary-strong: #0f52d9;
+  --pr-primary-soft: #e8f0ff;
+  --pr-primary-border: #cfe0ff; /* border of a selected soft item */
+  --pr-row-hover: #f5f8ff;
+
+  /* ---------- Navy (product rail / dark sidebar) ---------- */
+  --pr-navy: #0b1b3b;
+  --pr-navy-raised: #132a55;
+  --pr-navy-border: #1f3566;
+  --pr-navy-text: #dbe4f5;
+  --pr-navy-muted: #8fa3c8;
+  --pr-navy-rule: #23396a;       /* nested-nav guide line */
+  --pr-navy-scrollbar: #24406f;  /* sidebar scrollbar thumb */
+  --pr-navy-child-active: rgba(26, 109, 255, 0.28); /* active child item */
+  --pr-on-dark: #ffffff;         /* text and icons on navy, primary, red */
+  /* Active item on a navy sidebar/rail: blue gradient pill, white text. */
+  --pr-nav-active: linear-gradient(90deg, #1a6dff 0%, #0f52d9 100%);
+
+  /* ---------- Neutrals ---------- */
+  --pr-bg: #f5f7fb;
+  --pr-surface: #ffffff;
+  --pr-surface-muted: #f8fafc;
+  --pr-border: #e6ebf3;
+  --pr-border-strong: #d9e0ec;
+  --pr-border-hover: #c9d5ea;   /* hovered search / input border */
+
+  --pr-text: #0f172a;
+  --pr-text-secondary: #475569;
+  --pr-text-muted: #5f6f85;
+
+  /* ---------- Semantic tones ----------
+   * Each tone: strong (icons, chart marks, borders), -bg (tint for tags,
+   * stat cards, icon circles), -fg (text on the tint; darker than strong
+   * so it passes WCAG AA 4.5:1 on the -bg tint).
+   */
+  --pr-blue: #1463ff;
+  --pr-blue-bg: #eaf2ff;
+  --pr-blue-fg: #1454d6;
+
+  --pr-green: #16a34a;
+  --pr-green-bg: #e9f9ef;
+  --pr-green-fg: #15803d;
+
+  --pr-orange: #ea8a0c;
+  --pr-orange-bg: #fff4e1;
+  --pr-orange-fg: #b45309;
+
+  --pr-red: #e02d3c;
+  --pr-red-bg: #ffecec;
+  --pr-red-fg: #c81e2b;
+
+  --pr-purple: #7c3aed;
+  --pr-purple-bg: #f2ecff;
+  --pr-purple-fg: #6d28d9;
+
+  --pr-teal: #0d9488;
+  --pr-teal-bg: #e3f7f4;
+  --pr-teal-fg: #0f766e;
+
+  --pr-slate: #64748b;
+  --pr-slate-bg: #f1f5f9;
+  --pr-slate-fg: #475569;
+
+  /* ---------- Chart series (lighter than the strong tones) ---------- */
+  --pr-chart-1: #1463ff; /* blue */
+  --pr-chart-2: #22c08a; /* green */
+  --pr-chart-3: #f6b73c; /* orange */
+  --pr-chart-4: #f25c5c; /* red */
+  --pr-chart-5: #8b5cf6; /* purple */
+  --pr-chart-6: #14b8a6; /* teal */
+  --pr-chart-7: #94a3b8; /* slate */
+
+  /* ---------- Typography ---------- */
+  --pr-font: 'Inter Variable', Inter, -apple-system, BlinkMacSystemFont,
+    'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  --pr-font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+
+  --pr-text-xs: 12px;     /* tags, captions, breadcrumbs */
+  --pr-text-sm: 13px;     /* table cells, sub-nav, helper text */
+  --pr-text-base: 14px;   /* body, inputs, nav items */
+  --pr-text-card: 15px;   /* card and section titles */
+  --pr-text-lg: 18px;     /* sub-page / drawer titles */
+  --pr-text-page: 26px;   /* page title, stat value */
+
+  --pr-weight-regular: 400;
+  --pr-weight-medium: 500;
+  --pr-weight-semibold: 600;
+  --pr-weight-bold: 700;
+
+  /* ---------- Spacing (4px base) ---------- */
+  --pr-space-1: 4px;
+  --pr-space-2: 8px;
+  --pr-space-3: 12px;
+  --pr-space-4: 16px;
+  --pr-space-5: 20px;
+  --pr-space-6: 24px;
+  --pr-space-8: 32px;
+
+  --pr-gap-section: 16px; /* between page sections and cards */
+  --pr-gap-stat: 14px;    /* between stat cards */
+  --pr-gap-actions: 10px; /* between header buttons */
+
+  /* ---------- App shell (see DESIGN.md section 4) ---------- */
+  --pr-sidebar-width: 224px;
+  --pr-sidebar-collapsed-width: 68px;
+  --pr-topbar-height: 56px;
+
+  /* ---------- Shape and elevation ---------- */
+  --pr-radius-xs: 5px;   /* tags, chips */
+  --pr-radius-sm: 6px;   /* small icon buttons */
+  --pr-radius-control: 8px; /* buttons, inputs, selects (antd borderRadius) */
+  --pr-radius: 10px;     /* cards, stat cards */
+  --pr-radius-lg: 12px;  /* modals, drawers */
+  --pr-radius-pill: 999px;
+
+  --pr-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
+  --pr-shadow-raised: 0 8px 24px rgba(15, 23, 42, 0.08);
+
+  --pr-control-height: 36px;
+
+  /* ---------- Data grids: every table is a spreadsheet-style grid (DESIGN.md section 6) ---------- */
+  --pr-grid-cell-py: 4px;       /* cell padding, top and bottom */
+  --pr-grid-cell-px: 8px;       /* cell padding, left and right */
+  --pr-grid-line: var(--pr-border-strong); /* ruled lines between cells */
+  --pr-grid-control-height: 24px; /* buttons, inputs and tags inside a cell */
+
+  /* ---------- Focus ---------- */
+  --pr-focus-ring: 2px solid var(--pr-primary);
+  --pr-focus-offset: 2px;
+}
+
+/*
+ * Dark mode (v1.16, Sai 2026-11-20). Applied when <html data-theme="dark"> is set, which only the shell's
+ * ThemeModeProvider does (Account menu > Theme: Light, Dark, System). Apps without the provider never get it.
+ * Same names as :root; only colours change. theme.ts `darkTokens` mirrors these values for antd.
+ */
+[data-theme="dark"] {
+  color-scheme: dark;
+
+  --pr-primary: #4d8dff;
+  --pr-primary-strong: #6ea2ff;
+  --pr-primary-soft: #172a4f;
+  --pr-primary-border: #2a4479;
+  --pr-row-hover: #17233d;
+
+  --pr-navy: #070f22;
+  --pr-navy-raised: #10203f;
+  --pr-navy-border: #1a2b50;
+  --pr-navy-rule: #1d3160;
+  --pr-navy-scrollbar: #22385f;
+
+  --pr-bg: #0b1220;
+  --pr-surface: #111a2e;
+  --pr-surface-muted: #16213a;
+  --pr-border: #24314d;
+  --pr-border-strong: #2e3d5c;
+  --pr-border-hover: #3b4d72;
+
+  --pr-text: #e6ebf5;
+  --pr-text-secondary: #b4c0d6;
+  --pr-text-muted: #8a99b5;
+
+  --pr-blue: #4d8dff;
+  --pr-blue-bg: #15264a;
+  --pr-blue-fg: #9cc0ff;
+
+  --pr-green: #34c26b;
+  --pr-green-bg: #12301f;
+  --pr-green-fg: #7ddc9f;
+
+  --pr-orange: #f0a43a;
+  --pr-orange-bg: #33240f;
+  --pr-orange-fg: #f7c77f;
+
+  --pr-red: #f2555f;
+  --pr-red-bg: #3a1619;
+  --pr-red-fg: #ff9aa1;
+
+  --pr-purple: #9b6dff;
+  --pr-purple-bg: #251a45;
+  --pr-purple-fg: #c4a8ff;
+
+  --pr-teal: #2cc0b0;
+  --pr-teal-bg: #0f2f2c;
+  --pr-teal-fg: #7fe0d5;
+
+  --pr-slate: #94a3b8;
+  --pr-slate-bg: #1e283b;
+  --pr-slate-fg: #c3cddc;
+
+  --pr-shadow: 0 1px 2px rgba(0, 0, 0, 0.4);
+  --pr-shadow-raised: 0 8px 24px rgba(0, 0, 0, 0.45);
+}

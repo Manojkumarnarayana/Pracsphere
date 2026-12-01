@@ -1,0 +1,114 @@
+[
+ {
+  "step": 1,
+  "action": "Sign in as tenant A employee (local form)",
+  "expected": "lands in the app",
+  "actual": "url /dashboard",
+  "result": "pass",
+  "screenshot": "uat/screenshots/01-a-employee-signed-in.png"
+ },
+ {
+  "step": 2,
+  "action": "Create request UAT-GAP1-P0-04-T1, add watcher, escalate (tenant A)",
+  "expected": "request, watcher and escalation saved; request page shows it",
+  "actual": "ticket 201 INC0000003, watcher 201, escalation 201",
+  "result": "pass",
+  "screenshot": "uat/screenshots/02-a-request-detail.png"
+ },
+ {
+  "step": 3,
+  "action": "Tenant A agent opens Escalations",
+  "expected": "escalation on INC0000003 listed",
+  "actual": "INC0000003 listed",
+  "result": "pass",
+  "screenshot": "uat/screenshots/03-a-agent-escalations.png"
+ },
+ {
+  "step": 4,
+  "action": "Tenant A agent opens Notifications",
+  "expected": "screen loads; API 200",
+  "actual": "API 200",
+  "result": "pass",
+  "screenshot": "uat/screenshots/04-a-agent-notifications.png"
+ },
+ {
+  "step": 5,
+  "action": "Tenant A agent opens Status page",
+  "expected": "screen loads",
+  "actual": "url /status",
+  "result": "pass",
+  "screenshot": "uat/screenshots/05-a-agent-status.png"
+ },
+ {
+  "step": 6,
+  "action": "Tenant B agent opens Escalations",
+  "expected": "no INC0000003",
+  "actual": "not listed",
+  "result": "pass",
+  "screenshot": "uat/screenshots/06-b-agent-escalations.png"
+ },
+ {
+  "step": 7,
+  "action": "Tenant B agent opens Requests",
+  "expected": "no INC0000003",
+  "actual": "not listed",
+  "result": "pass",
+  "screenshot": "uat/screenshots/07-b-agent-requests.png"
+ },
+ {
+  "step": 8,
+  "action": "Tenant B agent opens A's request URL directly",
+  "expected": "'not found' screen",
+  "actual": "This request was not found.",
+  "result": "pass",
+  "screenshot": "uat/screenshots/08-b-agent-direct-url-not-found.png"
+ },
+ {
+  "step": 9,
+  "action": "Tenant B via API: A's request, watchers, escalations, teams, notifications, acknowledge",
+  "expected": "404 for A's ids; lists without A's rows",
+  "actual": "{\"request\": 404, \"watchers\": 404, \"escalations\": true, \"teams_status\": 200, \"notifications\": true, \"escalation_ack\": 404}",
+  "result": "pass",
+  "screenshot": ""
+ },
+ {
+  "step": 10,
+  "action": "User without a tenant membership",
+  "expected": "API refuses (403)",
+  "actual": "API 403; UI signed in shell",
+  "result": "pass",
+  "screenshot": "uat/screenshots/09-noaccess-refused.png"
+ },
+ {
+  "step": 11,
+  "action": "Upload a staged attachment and abandon it; wait for the cleanup pass",
+  "expected": "the staged file is gone (delete answers 404)",
+  "actual": "upload 201, after 150s delete -> 404",
+  "result": "pass",
+  "screenshot": ""
+ },
+ {
+  "step": 12,
+  "action": "Sign out, then open a protected page",
+  "expected": "back at sign-in",
+  "actual": "url /login",
+  "result": "pass",
+  "screenshot": "uat/screenshots/10-signed-out.png"
+ },
+ {
+  "step": 13,
+  "action": "Network log",
+  "expected": "no 4xx/5xx except expected denials",
+  "actual": "clean",
+  "result": "pass",
+  "screenshot": ""
+ },
+ {
+  "step": 14,
+  "action": "Console",
+  "expected": "no console errors",
+  "actual": "clean",
+  "result": "pass",
+  "screenshot": ""
+ }
+]

@@ -1,0 +1,41 @@
+{
+ "batch": "P1-05",
+ "step": 3,
+ "results": [
+  {
+   "step": "03a",
+   "action": "PracSupport as UAT P105 Agent: open request UAT-GAP1-P1-05-T; PracWorkOS job card: paste the job id, Link job",
+   "expected": "The card lists 'UAT-GAP1-P1-05 Job' with the job's status and checklist progress read from PracWorkOS",
+   "actual": "linked; job status tag 'NOT STARTED', checklist shown, sync ok",
+   "result": "pass",
+   "screenshot": "uat/screenshots/03a-pracsupport-ticket-linked-job.png"
+  },
+  {
+   "step": "03b",
+   "action": "PracWorkOS as UAT P105 Workos Member: open job 'UAT-GAP1-P1-05 Job' (Details tab)",
+   "expected": "'Support tickets (PracSupport)' card lists UAT-GAP1-P1-05-T with its PracSupport status",
+   "actual": "ticket listed with status tag 'In Progress'",
+   "result": "pass",
+   "screenshot": "uat/screenshots/03b-pracworkos-job-support-ticket.png"
+  },
+  {
+   "step": "03c",
+   "action": "PracSupport as UAT P105 Employee (no support.read): open the request and call the job-links API; PracWorkOS as UAT P105 Outsider (not in the job's workspace): open the job and call its support-links API",
+   "expected": "Refused on screen (no job card / no ticket) and by the API (403 / 404)",
+   "actual": "PracSupport API GET 403, POST 403, card shown 0; pracworkos API 404, page job/links answers [404], ticket shown 0",
+   "result": "pass",
+   "screenshot": "uat/screenshots/03c-pracsupport-employee-refused.png, uat/screenshots/03c-pracworkos-outsider-refused.png"
+  },
+  {
+   "step": "03d",
+   "action": "Console and network over steps 03a-03c",
+   "expected": "No console errors; no 4xx/5xx except the expected denials; nothing sent outside 127.0.0.1",
+   "actual": "0 console error(s); 0 unexpected 4xx/5xx; 0 request(s) to other hosts aborted (none)",
+   "result": "pass",
+   "screenshot": null
+  }
+ ],
+ "console_errors": [],
+ "unexpected_http": [],
+ "aborted_hosts": []
+}

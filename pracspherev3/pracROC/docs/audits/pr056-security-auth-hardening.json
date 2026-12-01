@@ -1,0 +1,1370 @@
+{
+  "generated_at": "2026-10-31T15:15:16.381972+00:00",
+  "auth_files": [
+    {
+      "file": "backend/app/api/v1/access.py",
+      "tenant_context": true,
+      "membership_marker": true,
+      "token_marker": true,
+      "password_marker": true
+    },
+    {
+      "file": "backend/app/api/v1/ai_compliance.py",
+      "tenant_context": true,
+      "membership_marker": false,
+      "token_marker": false,
+      "password_marker": false
+    },
+    {
+      "file": "backend/app/api/v1/ai_drafting.py",
+      "tenant_context": true,
+      "membership_marker": false,
+      "token_marker": false,
+      "password_marker": false
+    },
+    {
+      "file": "backend/app/api/v1/ai_extraction.py",
+      "tenant_context": true,
+      "membership_marker": false,
+      "token_marker": false,
+      "password_marker": false
+    },
+    {
+      "file": "backend/app/api/v1/ai_form_checker.py",
+      "tenant_context": true,
+      "membership_marker": false,
+      "token_marker": false,
+      "password_marker": false
+    },
+    {
+      "file": "backend/app/api/v1/annual_filings.py",
+      "tenant_context": true,
+      "membership_marker": false,
+      "token_marker": false,
+      "password_marker": false
+    },
+    {
+      "file": "backend/app/api/v1/auth.py",
+      "tenant_context": false,
+      "membership_marker": true,
+      "token_marker": true,
+      "password_marker": true
+    },
+    {
+      "file": "backend/app/api/v1/automation.py",
+      "tenant_context": true,
+      "membership_marker": false,
+      "token_marker": false,
+      "password_marker": false
+    },
+    {
+      "file": "backend/app/api/v1/billing.py",
+      "tenant_context": true,
+      "membership_marker": false,
+      "token_marker": false,
+      "password_marker": false
+    },
+    {
+      "file": "backend/app/api/v1/charges.py",
+      "tenant_context": true,
+      "membership_marker": false,
+      "token_marker": false,
+      "password_marker": false
+    },
+    {
+      "file": "backend/app/api/v1/client_portal.py",
+      "tenant_context": true,
+      "membership_marker": false,
+      "token_marker": false,
+      "password_marker": false
+    },
+    {
+      "file": "backend/app/api/v1/clients.py",
+      "tenant_context": true,
+      "membership_marker": true,
+      "token_marker": false,
+      "password_marker": false
+    },
+    {
+      "file": "backend/app/api/v1/communications.py",
+      "tenant_context": true,
+      "membership_marker": false,
+      "token_marker": false,
+      "password_marker": false
+    },
+    {
+      "file": "backend/app/api/v1/company_master.py",
+      "tenant_context": true,
+      "membership_marker": false,
+      "token_marker": false,
+      "password_marker": false
+    },
+    {
+      "file": "backend/app/api/v1/company_masters.py",
+      "tenant_context": true,
+      "membership_marker": true,
+      "token_marker": false,
+      "password_marker": false
+    },
+    {
+      "file": "backend/app/api/v1/company_reference.py",
+      "tenant_context": true,
+      "membership_marker": false,
+      "token_marker": false,
+      "password_marker": false
+    },
+    {
+      "file": "backend/app/api/v1/compliance.py",
+      "tenant_context": true,
+      "membership_marker": true,
+      "token_marker": false,
+      "password_marker": false
+    },
+    {
+      "file": "backend/app/api/v1/compliance_calendar.py",
+      "tenant_context": true,
+      "membership_marker": false,
+      "token_marker": false,
+      "password_marker": false
+    },
+    {
+      "file": "backend/app/api/v1/directors_kmp.py",
+      "tenant_context": true,
+      "membership_marker": false,
+      "token_marker": false,
+      "password_marker": false
+    },
+    {
+      "file": "backend/app/api/v1/document_templates.py",
+      "tenant_context": true,
+      "membership_marker": false,
+      "token_marker": false,
+      "password_marker": false
+    },
+    {
+      "file": "backend/app/api/v1/documents.py",
+      "tenant_context": true,
+      "membership_marker": false,
+      "token_marker": false,
+      "password_marker": false
+    },
+    {
+      "file": "backend/app/api/v1/dsc.py",
+      "tenant_context": true,
+      "membership_marker": false,
+      "token_marker": true,
+      "password_marker": false
+    },
+    {
+      "file": "backend/app/api/v1/entities.py",
+      "tenant_context": true,
+      "membership_marker": false,
+      "token_marker": false,
+      "password_marker": false
+    },
+    {
+      "file": "backend/app/api/v1/entity_party.py",
+      "tenant_context": true,
+      "membership_marker": true,
+      "token_marker": false,
+      "password_marker": false
+    },
+    {
+      "file": "backend/app/api/v1/event_filing_work_orders.py",
+      "tenant_context": true,
+      "membership_marker": true,
+      "token_marker": false,
+      "password_marker": false
+    },
+    {
+      "file": "backend/app/api/v1/event_filings.py",
+      "tenant_context": true,
+      "membership_marker": false,
+      "token_marker": false,
+      "password_marker": false
+    },
+    {
+      "file": "backend/app/api/v1/filing_references.py",
+      "tenant_context": true,
+      "membership_marker": false,
+      "token_marker": false,
+      "password_marker": false
+    },
+    {
+      "file": "backend/app/api/v1/filings.py",
+      "tenant_context": true,
+      "membership_marker": false,
+      "token_marker": false,
+      "password_marker": false
+    },
+    {
+      "file": "backend/app/api/v1/financial_statements.py",
+      "tenant_context": true,
+      "membership_marker": false,
+      "token_marker": false,
+      "password_marker": false
+    },
+    {
+      "file": "backend/app/api/v1/financial_years.py",
+      "tenant_context": true,
+      "membership_marker": false,
+      "token_marker": false,
+      "password_marker": false
+    },
+    {
+      "file": "backend/app/api/v1/fixed_assets.py",
+      "tenant_context": true,
+      "membership_marker": false,
+      "token_marker": false,
+      "password_marker": false
+    },
+    {
+      "file": "backend/app/api/v1/health.py",
+      "tenant_context": false,
+      "membership_marker": false,
+      "token_marker": false,
+      "password_marker": false
+    },
+    {
+      "file": "backend/app/api/v1/incorporation_import.py",
+      "tenant_context": true,
+      "membership_marker": false,
+      "token_marker": false,
+      "password_marker": false
+    },
+    {
+      "file": "backend/app/api/v1/incorporations.py",
+      "tenant_context": true,
+      "membership_marker": true,
+      "token_marker": false,
+      "password_marker": false
+    },
+    {
+      "file": "backend/app/api/v1/integration_api.py",
+      "tenant_context": false,
+      "membership_marker": false,
+      "token_marker": true,
+      "password_marker": false
+    },
+    {
+      "file": "backend/app/api/v1/integration_clients.py",
+      "tenant_context": true,
+      "membership_marker": true,
+      "token_marker": false,
+      "password_marker": false
+    },
+    {
+      "file": "backend/app/api/v1/integrations.py",
+      "tenant_context": true,
+      "membership_marker": false,
+      "token_marker": false,
+      "password_marker": false
+    },
+    {
+      "file": "backend/app/api/v1/intelligence.py",
+      "tenant_context": true,
+      "membership_marker": true,
+      "token_marker": false,
+      "password_marker": false
+    },
+    {
+      "file": "backend/app/api/v1/llp_compliance.py",
+      "tenant_context": true,
+      "membership_marker": false,
+      "token_marker": false,
+      "password_marker": false
+    },
+    {
+      "file": "backend/app/api/v1/llp_master.py",
+      "tenant_context": true,
+      "membership_marker": false,
+      "token_marker": false,
+      "password_marker": false
+    },
+    {
+      "file": "backend/app/api/v1/mca_forms.py",
+      "tenant_context": true,
+      "membership_marker": false,
+      "token_marker": false,
+      "password_marker": false
+    },
+    {
+      "file": "backend/app/api/v1/mca_integration.py",
+      "tenant_context": true,
+      "membership_marker": false,
+      "token_marker": false,
+      "password_marker": false
+    },
+    {
+      "file": "backend/app/api/v1/mca_intelligence.py",
+      "tenant_context": true,
+      "membership_marker": false,
+      "token_marker": false,
+      "password_marker": false
+    },
+    {
+      "file": "backend/app/api/v1/meetings.py",
+      "tenant_context": true,
+      "membership_marker": false,
+      "token_marker": false,
+      "password_marker": false
+    },
+    {
+      "file": "backend/app/api/v1/notifications.py",
+      "tenant_context": true,
+      "membership_marker": false,
+      "token_marker": false,
+      "password_marker": false
+    },
+    {
+      "file": "backend/app/api/v1/observability.py",
+      "tenant_context": true,
+      "membership_marker": true,
+      "token_marker": false,
+      "password_marker": false
+    },
+    {
+      "file": "backend/app/api/v1/preferences.py",
+      "tenant_context": true,
+      "membership_marker": false,
+      "token_marker": false,
+      "password_marker": false
+    },
+    {
+      "file": "backend/app/api/v1/production_readiness.py",
+      "tenant_context": true,
+      "membership_marker": false,
+      "token_marker": false,
+      "password_marker": false
+    },
+    {
+      "file": "backend/app/api/v1/professionals.py",
+      "tenant_context": true,
+      "membership_marker": true,
+      "token_marker": false,
+      "password_marker": false
+    },
+    {
+      "file": "backend/app/api/v1/public_documents.py",
+      "tenant_context": true,
+      "membership_marker": false,
+      "token_marker": false,
+      "password_marker": false
+    },
+    {
+      "file": "backend/app/api/v1/rbac.py",
+      "tenant_context": true,
+      "membership_marker": true,
+      "token_marker": false,
+      "password_marker": false
+    },
+    {
+      "file": "backend/app/api/v1/regulatory_updates.py",
+      "tenant_context": true,
+      "membership_marker": false,
+      "token_marker": false,
+      "password_marker": false
+    },
+    {
+      "file": "backend/app/api/v1/release_acceptance.py",
+      "tenant_context": true,
+      "membership_marker": false,
+      "token_marker": false,
+      "password_marker": false
+    },
+    {
+      "file": "backend/app/api/v1/reports.py",
+      "tenant_context": true,
+      "membership_marker": false,
+      "token_marker": false,
+      "password_marker": false
+    },
+    {
+      "file": "backend/app/api/v1/resolutions.py",
+      "tenant_context": true,
+      "membership_marker": false,
+      "token_marker": false,
+      "password_marker": false
+    },
+    {
+      "file": "backend/app/api/v1/schemes.py",
+      "tenant_context": true,
+      "membership_marker": false,
+      "token_marker": false,
+      "password_marker": false
+    },
+    {
+      "file": "backend/app/api/v1/search.py",
+      "tenant_context": true,
+      "membership_marker": false,
+      "token_marker": false,
+      "password_marker": false
+    },
+    {
+      "file": "backend/app/api/v1/security.py",
+      "tenant_context": true,
+      "membership_marker": true,
+      "token_marker": false,
+      "password_marker": false
+    },
+    {
+      "file": "backend/app/api/v1/settings.py",
+      "tenant_context": true,
+      "membership_marker": true,
+      "token_marker": true,
+      "password_marker": true
+    },
+    {
+      "file": "backend/app/api/v1/share_capital.py",
+      "tenant_context": true,
+      "membership_marker": false,
+      "token_marker": false,
+      "password_marker": false
+    },
+    {
+      "file": "backend/app/api/v1/share_certificates.py",
+      "tenant_context": true,
+      "membership_marker": false,
+      "token_marker": false,
+      "password_marker": false
+    },
+    {
+      "file": "backend/app/api/v1/shareholders.py",
+      "tenant_context": true,
+      "membership_marker": true,
+      "token_marker": false,
+      "password_marker": false
+    },
+    {
+      "file": "backend/app/api/v1/statutory_registers.py",
+      "tenant_context": true,
+      "membership_marker": false,
+      "token_marker": false,
+      "password_marker": false
+    },
+    {
+      "file": "backend/app/api/v1/tenant_context.py",
+      "tenant_context": true,
+      "membership_marker": true,
+      "token_marker": false,
+      "password_marker": false
+    },
+    {
+      "file": "backend/app/api/v1/tenants.py",
+      "tenant_context": false,
+      "membership_marker": true,
+      "token_marker": false,
+      "password_marker": false
+    },
+    {
+      "file": "backend/app/api/v1/validation.py",
+      "tenant_context": true,
+      "membership_marker": false,
+      "token_marker": false,
+      "password_marker": false
+    },
+    {
+      "file": "backend/app/api/v1/work.py",
+      "tenant_context": true,
+      "membership_marker": true,
+      "token_marker": false,
+      "password_marker": false
+    },
+    {
+      "file": "backend/app/api/v1/xbrl.py",
+      "tenant_context": true,
+      "membership_marker": false,
+      "token_marker": false,
+      "password_marker": false
+    },
+    {
+      "file": "backend/app/core/config.py",
+      "tenant_context": false,
+      "membership_marker": false,
+      "token_marker": true,
+      "password_marker": true
+    },
+    {
+      "file": "backend/app/core/database.py",
+      "tenant_context": false,
+      "membership_marker": false,
+      "token_marker": false,
+      "password_marker": false
+    },
+    {
+      "file": "backend/app/core/exceptions.py",
+      "tenant_context": false,
+      "membership_marker": false,
+      "token_marker": true,
+      "password_marker": true
+    },
+    {
+      "file": "backend/app/core/logging.py",
+      "tenant_context": false,
+      "membership_marker": false,
+      "token_marker": true,
+      "password_marker": true
+    },
+    {
+      "file": "backend/app/core/mail.py",
+      "tenant_context": false,
+      "membership_marker": false,
+      "token_marker": false,
+      "password_marker": true
+    },
+    {
+      "file": "backend/app/core/middleware.py",
+      "tenant_context": false,
+      "membership_marker": false,
+      "token_marker": true,
+      "password_marker": false
+    },
+    {
+      "file": "backend/app/core/permissions.py",
+      "tenant_context": true,
+      "membership_marker": true,
+      "token_marker": false,
+      "password_marker": false
+    },
+    {
+      "file": "backend/app/core/pii.py",
+      "tenant_context": false,
+      "membership_marker": false,
+      "token_marker": true,
+      "password_marker": false
+    },
+    {
+      "file": "backend/app/core/rate_limit.py",
+      "tenant_context": false,
+      "membership_marker": false,
+      "token_marker": false,
+      "password_marker": false
+    },
+    {
+      "file": "backend/app/core/rbac.py",
+      "tenant_context": false,
+      "membership_marker": true,
+      "token_marker": false,
+      "password_marker": false
+    },
+    {
+      "file": "backend/app/core/security.py",
+      "tenant_context": false,
+      "membership_marker": false,
+      "token_marker": true,
+      "password_marker": true
+    },
+    {
+      "file": "backend/app/core/service_auth.py",
+      "tenant_context": true,
+      "membership_marker": true,
+      "token_marker": true,
+      "password_marker": false
+    },
+    {
+      "file": "backend/app/core/tenancy.py",
+      "tenant_context": true,
+      "membership_marker": true,
+      "token_marker": false,
+      "password_marker": false
+    }
+  ],
+  "route_guards": [
+    {
+      "file": "backend/app/api/v1/access.py",
+      "mutating_routes": 9,
+      "guard_marker": true,
+      "tenant_context": true,
+      "tenant_context_exemption": null
+    },
+    {
+      "file": "backend/app/api/v1/ai_compliance.py",
+      "mutating_routes": 6,
+      "guard_marker": true,
+      "tenant_context": true,
+      "tenant_context_exemption": null
+    },
+    {
+      "file": "backend/app/api/v1/ai_drafting.py",
+      "mutating_routes": 5,
+      "guard_marker": true,
+      "tenant_context": true,
+      "tenant_context_exemption": null
+    },
+    {
+      "file": "backend/app/api/v1/ai_extraction.py",
+      "mutating_routes": 5,
+      "guard_marker": true,
+      "tenant_context": true,
+      "tenant_context_exemption": null
+    },
+    {
+      "file": "backend/app/api/v1/ai_form_checker.py",
+      "mutating_routes": 5,
+      "guard_marker": true,
+      "tenant_context": true,
+      "tenant_context_exemption": null
+    },
+    {
+      "file": "backend/app/api/v1/annual_filings.py",
+      "mutating_routes": 5,
+      "guard_marker": true,
+      "tenant_context": true,
+      "tenant_context_exemption": null
+    },
+    {
+      "file": "backend/app/api/v1/auth.py",
+      "mutating_routes": 12,
+      "guard_marker": false,
+      "tenant_context": false,
+      "tenant_context_exemption": "Identity endpoints run before a tenant is selected. Login, refresh, logout, the sign-in mode (auth config), the PracAuth MFA ticket exchange, password reset and invitation lookup/acceptance are public by design (an invitation acts only on the tenant named by its hashed one-time token); every other route must authenticate the caller and act only on that caller."
+    },
+    {
+      "file": "backend/app/api/v1/automation.py",
+      "mutating_routes": 5,
+      "guard_marker": true,
+      "tenant_context": true,
+      "tenant_context_exemption": null
+    },
+    {
+      "file": "backend/app/api/v1/billing.py",
+      "mutating_routes": 8,
+      "guard_marker": true,
+      "tenant_context": true,
+      "tenant_context_exemption": null
+    },
+    {
+      "file": "backend/app/api/v1/charges.py",
+      "mutating_routes": 6,
+      "guard_marker": true,
+      "tenant_context": true,
+      "tenant_context_exemption": null
+    },
+    {
+      "file": "backend/app/api/v1/client_portal.py",
+      "mutating_routes": 7,
+      "guard_marker": true,
+      "tenant_context": true,
+      "tenant_context_exemption": null
+    },
+    {
+      "file": "backend/app/api/v1/clients.py",
+      "mutating_routes": 8,
+      "guard_marker": true,
+      "tenant_context": true,
+      "tenant_context_exemption": null
+    },
+    {
+      "file": "backend/app/api/v1/communications.py",
+      "mutating_routes": 6,
+      "guard_marker": true,
+      "tenant_context": true,
+      "tenant_context_exemption": null
+    },
+    {
+      "file": "backend/app/api/v1/company_master.py",
+      "mutating_routes": 5,
+      "guard_marker": true,
+      "tenant_context": true,
+      "tenant_context_exemption": null
+    },
+    {
+      "file": "backend/app/api/v1/company_masters.py",
+      "mutating_routes": 4,
+      "guard_marker": true,
+      "tenant_context": true,
+      "tenant_context_exemption": null
+    },
+    {
+      "file": "backend/app/api/v1/compliance.py",
+      "mutating_routes": 5,
+      "guard_marker": true,
+      "tenant_context": true,
+      "tenant_context_exemption": null
+    },
+    {
+      "file": "backend/app/api/v1/compliance_calendar.py",
+      "mutating_routes": 4,
+      "guard_marker": true,
+      "tenant_context": true,
+      "tenant_context_exemption": null
+    },
+    {
+      "file": "backend/app/api/v1/directors_kmp.py",
+      "mutating_routes": 9,
+      "guard_marker": true,
+      "tenant_context": true,
+      "tenant_context_exemption": null
+    },
+    {
+      "file": "backend/app/api/v1/document_templates.py",
+      "mutating_routes": 9,
+      "guard_marker": true,
+      "tenant_context": true,
+      "tenant_context_exemption": null
+    },
+    {
+      "file": "backend/app/api/v1/documents.py",
+      "mutating_routes": 7,
+      "guard_marker": true,
+      "tenant_context": true,
+      "tenant_context_exemption": null
+    },
+    {
+      "file": "backend/app/api/v1/dsc.py",
+      "mutating_routes": 5,
+      "guard_marker": true,
+      "tenant_context": true,
+      "tenant_context_exemption": null
+    },
+    {
+      "file": "backend/app/api/v1/entities.py",
+      "mutating_routes": 11,
+      "guard_marker": true,
+      "tenant_context": true,
+      "tenant_context_exemption": null
+    },
+    {
+      "file": "backend/app/api/v1/entity_party.py",
+      "mutating_routes": 3,
+      "guard_marker": true,
+      "tenant_context": true,
+      "tenant_context_exemption": null
+    },
+    {
+      "file": "backend/app/api/v1/event_filing_work_orders.py",
+      "mutating_routes": 14,
+      "guard_marker": true,
+      "tenant_context": true,
+      "tenant_context_exemption": null
+    },
+    {
+      "file": "backend/app/api/v1/event_filings.py",
+      "mutating_routes": 5,
+      "guard_marker": true,
+      "tenant_context": true,
+      "tenant_context_exemption": null
+    },
+    {
+      "file": "backend/app/api/v1/filing_references.py",
+      "mutating_routes": 3,
+      "guard_marker": true,
+      "tenant_context": true,
+      "tenant_context_exemption": null
+    },
+    {
+      "file": "backend/app/api/v1/filings.py",
+      "mutating_routes": 8,
+      "guard_marker": true,
+      "tenant_context": true,
+      "tenant_context_exemption": null
+    },
+    {
+      "file": "backend/app/api/v1/financial_statements.py",
+      "mutating_routes": 7,
+      "guard_marker": true,
+      "tenant_context": true,
+      "tenant_context_exemption": null
+    },
+    {
+      "file": "backend/app/api/v1/financial_years.py",
+      "mutating_routes": 3,
+      "guard_marker": true,
+      "tenant_context": true,
+      "tenant_context_exemption": null
+    },
+    {
+      "file": "backend/app/api/v1/fixed_assets.py",
+      "mutating_routes": 6,
+      "guard_marker": true,
+      "tenant_context": true,
+      "tenant_context_exemption": null
+    },
+    {
+      "file": "backend/app/api/v1/incorporation_import.py",
+      "mutating_routes": 5,
+      "guard_marker": true,
+      "tenant_context": true,
+      "tenant_context_exemption": null
+    },
+    {
+      "file": "backend/app/api/v1/incorporations.py",
+      "mutating_routes": 15,
+      "guard_marker": true,
+      "tenant_context": true,
+      "tenant_context_exemption": null
+    },
+    {
+      "file": "backend/app/api/v1/integration_api.py",
+      "mutating_routes": 1,
+      "guard_marker": false,
+      "tenant_context": false,
+      "tenant_context_exemption": "Machine API for other PracSphere products (PR-065). Callers are OAuth2 client-credentials service clients, not users, so there is no X-Tenant-ID membership to resolve. The token endpoint is public by design; every other route resolves get_service_context, which accepts only type=service tokens of an active client and takes the tenant from the token, checks its scope with require_scope, and never takes a tenant from the request."
+    },
+    {
+      "file": "backend/app/api/v1/integration_clients.py",
+      "mutating_routes": 2,
+      "guard_marker": true,
+      "tenant_context": true,
+      "tenant_context_exemption": null
+    },
+    {
+      "file": "backend/app/api/v1/integrations.py",
+      "mutating_routes": 4,
+      "guard_marker": true,
+      "tenant_context": true,
+      "tenant_context_exemption": null
+    },
+    {
+      "file": "backend/app/api/v1/intelligence.py",
+      "mutating_routes": 4,
+      "guard_marker": true,
+      "tenant_context": true,
+      "tenant_context_exemption": null
+    },
+    {
+      "file": "backend/app/api/v1/llp_compliance.py",
+      "mutating_routes": 5,
+      "guard_marker": true,
+      "tenant_context": true,
+      "tenant_context_exemption": null
+    },
+    {
+      "file": "backend/app/api/v1/llp_master.py",
+      "mutating_routes": 5,
+      "guard_marker": true,
+      "tenant_context": true,
+      "tenant_context_exemption": null
+    },
+    {
+      "file": "backend/app/api/v1/mca_forms.py",
+      "mutating_routes": 11,
+      "guard_marker": true,
+      "tenant_context": true,
+      "tenant_context_exemption": null
+    },
+    {
+      "file": "backend/app/api/v1/mca_integration.py",
+      "mutating_routes": 8,
+      "guard_marker": true,
+      "tenant_context": true,
+      "tenant_context_exemption": null
+    },
+    {
+      "file": "backend/app/api/v1/meetings.py",
+      "mutating_routes": 7,
+      "guard_marker": true,
+      "tenant_context": true,
+      "tenant_context_exemption": null
+    },
+    {
+      "file": "backend/app/api/v1/notifications.py",
+      "mutating_routes": 4,
+      "guard_marker": false,
+      "tenant_context": true,
+      "tenant_context_exemption": null
+    },
+    {
+      "file": "backend/app/api/v1/observability.py",
+      "mutating_routes": 7,
+      "guard_marker": true,
+      "tenant_context": true,
+      "tenant_context_exemption": null
+    },
+    {
+      "file": "backend/app/api/v1/preferences.py",
+      "mutating_routes": 2,
+      "guard_marker": false,
+      "tenant_context": true,
+      "tenant_context_exemption": null
+    },
+    {
+      "file": "backend/app/api/v1/production_readiness.py",
+      "mutating_routes": 5,
+      "guard_marker": true,
+      "tenant_context": true,
+      "tenant_context_exemption": null
+    },
+    {
+      "file": "backend/app/api/v1/professionals.py",
+      "mutating_routes": 6,
+      "guard_marker": true,
+      "tenant_context": true,
+      "tenant_context_exemption": null
+    },
+    {
+      "file": "backend/app/api/v1/public_documents.py",
+      "mutating_routes": 3,
+      "guard_marker": true,
+      "tenant_context": true,
+      "tenant_context_exemption": null
+    },
+    {
+      "file": "backend/app/api/v1/rbac.py",
+      "mutating_routes": 7,
+      "guard_marker": true,
+      "tenant_context": true,
+      "tenant_context_exemption": null
+    },
+    {
+      "file": "backend/app/api/v1/regulatory_updates.py",
+      "mutating_routes": 5,
+      "guard_marker": true,
+      "tenant_context": true,
+      "tenant_context_exemption": null
+    },
+    {
+      "file": "backend/app/api/v1/release_acceptance.py",
+      "mutating_routes": 5,
+      "guard_marker": true,
+      "tenant_context": true,
+      "tenant_context_exemption": null
+    },
+    {
+      "file": "backend/app/api/v1/reports.py",
+      "mutating_routes": 7,
+      "guard_marker": true,
+      "tenant_context": true,
+      "tenant_context_exemption": null
+    },
+    {
+      "file": "backend/app/api/v1/resolutions.py",
+      "mutating_routes": 7,
+      "guard_marker": true,
+      "tenant_context": true,
+      "tenant_context_exemption": null
+    },
+    {
+      "file": "backend/app/api/v1/schemes.py",
+      "mutating_routes": 7,
+      "guard_marker": true,
+      "tenant_context": true,
+      "tenant_context_exemption": null
+    },
+    {
+      "file": "backend/app/api/v1/security.py",
+      "mutating_routes": 5,
+      "guard_marker": true,
+      "tenant_context": true,
+      "tenant_context_exemption": null
+    },
+    {
+      "file": "backend/app/api/v1/settings.py",
+      "mutating_routes": 8,
+      "guard_marker": true,
+      "tenant_context": true,
+      "tenant_context_exemption": null
+    },
+    {
+      "file": "backend/app/api/v1/share_capital.py",
+      "mutating_routes": 8,
+      "guard_marker": true,
+      "tenant_context": true,
+      "tenant_context_exemption": null
+    },
+    {
+      "file": "backend/app/api/v1/share_certificates.py",
+      "mutating_routes": 7,
+      "guard_marker": true,
+      "tenant_context": true,
+      "tenant_context_exemption": null
+    },
+    {
+      "file": "backend/app/api/v1/shareholders.py",
+      "mutating_routes": 11,
+      "guard_marker": true,
+      "tenant_context": true,
+      "tenant_context_exemption": null
+    },
+    {
+      "file": "backend/app/api/v1/statutory_registers.py",
+      "mutating_routes": 5,
+      "guard_marker": true,
+      "tenant_context": true,
+      "tenant_context_exemption": null
+    },
+    {
+      "file": "backend/app/api/v1/tenants.py",
+      "mutating_routes": 1,
+      "guard_marker": false,
+      "tenant_context": false,
+      "tenant_context_exemption": "Tenant directory used to choose a tenant before an X-Tenant-ID exists. Every route authenticates the caller, and a route that addresses a tenant by path verifies the caller's active membership."
+    },
+    {
+      "file": "backend/app/api/v1/validation.py",
+      "mutating_routes": 6,
+      "guard_marker": true,
+      "tenant_context": true,
+      "tenant_context_exemption": null
+    },
+    {
+      "file": "backend/app/api/v1/work.py",
+      "mutating_routes": 7,
+      "guard_marker": true,
+      "tenant_context": true,
+      "tenant_context_exemption": null
+    },
+    {
+      "file": "backend/app/api/v1/xbrl.py",
+      "mutating_routes": 6,
+      "guard_marker": true,
+      "tenant_context": true,
+      "tenant_context_exemption": null
+    }
+  ],
+  "pattern_hits": [],
+  "token_files": [
+    "backend/app/platform/service_keys.py",
+    "backend/app/services/pracauth.py",
+    "backend/app/services/auth.py",
+    "backend/app/services/llm.py",
+    "backend/app/services/password_reset.py",
+    "backend/app/services/invitations.py",
+    "backend/app/services/roc_offices.py",
+    "backend/app/services/integration_auth.py",
+    "backend/app/schemas/integration.py",
+    "backend/app/schemas/access.py",
+    "backend/app/schemas/auth.py",
+    "backend/app/schemas/settings.py",
+    "backend/app/schemas/dsc.py",
+    "backend/app/api/deps.py",
+    "backend/app/models/dsc_certificate.py",
+    "backend/app/models/__init__.py",
+    "backend/app/models/password_reset.py",
+    "backend/app/models/plugin_token.py",
+    "backend/app/models/invitation.py",
+    "backend/app/models/auth_session.py",
+    "backend/app/models/user.py",
+    "backend/app/core/pii.py",
+    "backend/app/core/config.py",
+    "backend/app/core/service_auth.py",
+    "backend/app/core/middleware.py",
+    "backend/app/core/exceptions.py",
+    "backend/app/core/security.py",
+    "backend/app/core/logging.py",
+    "backend/app/forms/mapping.py",
+    "backend/app/services/plugin/application.py",
+    "backend/app/services/plugin/oauth.py",
+    "backend/app/services/plugin/tools.py",
+    "backend/app/services/plugin/catalogue.py",
+    "backend/app/services/fill_data/service.py",
+    "backend/app/services/fill_data/bindings.py",
+    "backend/app/services/fill_data/vault.py",
+    "backend/app/services/incorporation_import/parsers.py",
+    "backend/app/api/v1/access.py",
+    "backend/app/api/v1/auth.py",
+    "backend/app/api/v1/settings.py",
+    "backend/app/api/v1/dsc.py",
+    "backend/app/api/v1/integration_api.py",
+    "backend/app/vendor/pracauth_client/client.py",
+    "backend/app/vendor/pracauth_client/testing.py",
+    "backend/app/vendor/pracauth_client/fastapi_deps.py"
+  ],
+  "password_files": [
+    "backend/app/services/pracauth.py",
+    "backend/app/services/auth.py",
+    "backend/app/services/password_reset.py",
+    "backend/app/schemas/auth.py",
+    "backend/app/schemas/settings.py",
+    "backend/app/api/deps.py",
+    "backend/app/models/__init__.py",
+    "backend/app/models/password_reset.py",
+    "backend/app/models/user.py",
+    "backend/app/core/config.py",
+    "backend/app/core/mail.py",
+    "backend/app/core/exceptions.py",
+    "backend/app/core/security.py",
+    "backend/app/core/logging.py",
+    "backend/app/services/filings/recorded.py",
+    "backend/app/services/plugin/oauth.py",
+    "backend/app/services/plugin/catalogue.py",
+    "backend/app/services/incorporation_import/pdf_text.py",
+    "backend/app/services/incorporation/importer.py",
+    "backend/app/api/v1/access.py",
+    "backend/app/api/v1/auth.py",
+    "backend/app/api/v1/settings.py",
+    "backend/app/vendor/pracauth_client/client.py",
+    "backend/app/vendor/pracauth_client/testing.py"
+  ],
+  "privileged_bypass_files": [
+    "backend/app/services/pracauth.py",
+    "backend/app/core/rbac.py",
+    "backend/app/core/tenancy.py",
+    "backend/app/core/permissions.py",
+    "backend/app/services/scheduler/common.py",
+    "backend/app/services/plugin/actions.py",
+    "backend/app/services/plugin/oauth.py",
+    "backend/app/api/v1/incorporations.py",
+    "backend/app/api/v1/access.py",
+    "backend/app/api/v1/rbac.py",
+    "backend/app/api/v1/event_filing_work_orders.py",
+    "backend/app/api/v1/settings.py",
+    "backend/app/api/v1/integration_clients.py",
+    "backend/app/api/v1/intelligence.py",
+    "backend/app/api/v1/observability.py",
+    "backend/app/api/v1/entities.py",
+    "backend/app/api/v1/security.py",
+    "backend/app/api/v1/tenants.py",
+    "backend/app/vendor/pracauth_client/governance.py",
+    "backend/app/vendor/pracauth_client/testing.py",
+    "backend/app/vendor/pracauth_client/fastapi_deps.py"
+  ],
+  "findings": [
+    {
+      "severity": "INFO",
+      "category": "TENANT_IDENTITY",
+      "path": "backend/app/api/v1/auth.py",
+      "message": "Tenant-context exemption applied; replacement control verified.",
+      "evidence": "Identity endpoints run before a tenant is selected. Login, refresh, logout, the sign-in mode (auth config), the PracAuth MFA ticket exchange, password reset and invitation lookup/acceptance are public by design (an invitation acts only on the tenant named by its hashed one-time token); every other route must authenticate the caller and act only on that caller."
+    },
+    {
+      "severity": "INFO",
+      "category": "TENANT_IDENTITY",
+      "path": "backend/app/api/v1/integration_api.py",
+      "message": "Tenant-context exemption applied; replacement control verified.",
+      "evidence": "Machine API for other PracSphere products (PR-065). Callers are OAuth2 client-credentials service clients, not users, so there is no X-Tenant-ID membership to resolve. The token endpoint is public by design; every other route resolves get_service_context, which accepts only type=service tokens of an active client and takes the tenant from the token, checks its scope with require_scope, and never takes a tenant from the request."
+    },
+    {
+      "severity": "INFO",
+      "category": "OWNER_SCOPED",
+      "path": "backend/app/api/v1/notifications.py",
+      "message": "Self-service module; owner-scope control verified.",
+      "evidence": "The caller's own notification inbox. Reads, read/unread marks and read-all are limited to rows of the caller's user in the current tenant."
+    },
+    {
+      "severity": "INFO",
+      "category": "OWNER_SCOPED",
+      "path": "backend/app/api/v1/preferences.py",
+      "message": "Self-service module; owner-scope control verified.",
+      "evidence": "The caller's own saved screen preferences. Every route reads or writes only the caller's rows in the current tenant."
+    },
+    {
+      "severity": "INFO",
+      "category": "TENANT_IDENTITY",
+      "path": "backend/app/api/v1/tenants.py",
+      "message": "Tenant-context exemption applied; replacement control verified.",
+      "evidence": "Tenant directory used to choose a tenant before an X-Tenant-ID exists. Every route authenticates the caller, and a route that addresses a tenant by path verifies the caller's active membership."
+    },
+    {
+      "severity": "LOW",
+      "category": "PASSWORD",
+      "path": "backend/app/services/password_reset.py",
+      "message": "Password-related source has no obvious password-hash marker; review manually.",
+      "evidence": null
+    },
+    {
+      "severity": "LOW",
+      "category": "PASSWORD",
+      "path": "backend/app/api/deps.py",
+      "message": "Password-related source has no obvious password-hash marker; review manually.",
+      "evidence": null
+    },
+    {
+      "severity": "LOW",
+      "category": "PASSWORD",
+      "path": "backend/app/models/__init__.py",
+      "message": "Password-related source has no obvious password-hash marker; review manually.",
+      "evidence": null
+    },
+    {
+      "severity": "LOW",
+      "category": "PASSWORD",
+      "path": "backend/app/models/password_reset.py",
+      "message": "Password-related source has no obvious password-hash marker; review manually.",
+      "evidence": null
+    },
+    {
+      "severity": "LOW",
+      "category": "PASSWORD",
+      "path": "backend/app/core/mail.py",
+      "message": "Password-related source has no obvious password-hash marker; review manually.",
+      "evidence": null
+    },
+    {
+      "severity": "LOW",
+      "category": "PASSWORD",
+      "path": "backend/app/core/exceptions.py",
+      "message": "Password-related source has no obvious password-hash marker; review manually.",
+      "evidence": null
+    },
+    {
+      "severity": "LOW",
+      "category": "PASSWORD",
+      "path": "backend/app/core/logging.py",
+      "message": "Password-related source has no obvious password-hash marker; review manually.",
+      "evidence": null
+    },
+    {
+      "severity": "LOW",
+      "category": "PASSWORD",
+      "path": "backend/app/services/filings/recorded.py",
+      "message": "Password-related source has no obvious password-hash marker; review manually.",
+      "evidence": null
+    },
+    {
+      "severity": "LOW",
+      "category": "PASSWORD",
+      "path": "backend/app/services/plugin/oauth.py",
+      "message": "Password-related source has no obvious password-hash marker; review manually.",
+      "evidence": null
+    },
+    {
+      "severity": "LOW",
+      "category": "PASSWORD",
+      "path": "backend/app/services/plugin/catalogue.py",
+      "message": "Password-related source has no obvious password-hash marker; review manually.",
+      "evidence": null
+    },
+    {
+      "severity": "LOW",
+      "category": "PASSWORD",
+      "path": "backend/app/services/incorporation_import/pdf_text.py",
+      "message": "Password-related source has no obvious password-hash marker; review manually.",
+      "evidence": null
+    },
+    {
+      "severity": "LOW",
+      "category": "PASSWORD",
+      "path": "backend/app/services/incorporation/importer.py",
+      "message": "Password-related source has no obvious password-hash marker; review manually.",
+      "evidence": null
+    },
+    {
+      "severity": "LOW",
+      "category": "PASSWORD",
+      "path": "backend/app/api/v1/access.py",
+      "message": "Password-related source has no obvious password-hash marker; review manually.",
+      "evidence": null
+    },
+    {
+      "severity": "LOW",
+      "category": "PASSWORD",
+      "path": "backend/app/api/v1/settings.py",
+      "message": "Password-related source has no obvious password-hash marker; review manually.",
+      "evidence": null
+    },
+    {
+      "severity": "LOW",
+      "category": "PASSWORD",
+      "path": "backend/app/vendor/pracauth_client/client.py",
+      "message": "Password-related source has no obvious password-hash marker; review manually.",
+      "evidence": null
+    },
+    {
+      "severity": "LOW",
+      "category": "PASSWORD",
+      "path": "backend/app/vendor/pracauth_client/testing.py",
+      "message": "Password-related source has no obvious password-hash marker; review manually.",
+      "evidence": null
+    },
+    {
+      "severity": "INFO",
+      "category": "AUTHORIZATION",
+      "path": "backend/app/core/rbac.py",
+      "message": "Privileged membership-role bypass/guard present; confirm this is intentional.",
+      "evidence": null
+    },
+    {
+      "severity": "INFO",
+      "category": "AUTHORIZATION",
+      "path": "backend/app/core/tenancy.py",
+      "message": "Privileged membership-role bypass/guard present; confirm this is intentional.",
+      "evidence": null
+    },
+    {
+      "severity": "INFO",
+      "category": "AUTHORIZATION",
+      "path": "backend/app/core/permissions.py",
+      "message": "Privileged membership-role bypass/guard present; confirm this is intentional.",
+      "evidence": null
+    },
+    {
+      "severity": "INFO",
+      "category": "AUTHORIZATION",
+      "path": "backend/app/services/plugin/actions.py",
+      "message": "Privileged membership-role bypass/guard present; confirm this is intentional.",
+      "evidence": null
+    },
+    {
+      "severity": "INFO",
+      "category": "AUTHORIZATION",
+      "path": "backend/app/services/plugin/oauth.py",
+      "message": "Privileged membership-role bypass/guard present; confirm this is intentional.",
+      "evidence": null
+    },
+    {
+      "severity": "INFO",
+      "category": "AUTHORIZATION",
+      "path": "backend/app/api/v1/incorporations.py",
+      "message": "Privileged membership-role bypass/guard present; confirm this is intentional.",
+      "evidence": null
+    },
+    {
+      "severity": "INFO",
+      "category": "AUTHORIZATION",
+      "path": "backend/app/api/v1/access.py",
+      "message": "Privileged membership-role bypass/guard present; confirm this is intentional.",
+      "evidence": null
+    },
+    {
+      "severity": "INFO",
+      "category": "AUTHORIZATION",
+      "path": "backend/app/api/v1/rbac.py",
+      "message": "Privileged membership-role bypass/guard present; confirm this is intentional.",
+      "evidence": null
+    },
+    {
+      "severity": "INFO",
+      "category": "AUTHORIZATION",
+      "path": "backend/app/api/v1/event_filing_work_orders.py",
+      "message": "Privileged membership-role bypass/guard present; confirm this is intentional.",
+      "evidence": null
+    },
+    {
+      "severity": "INFO",
+      "category": "AUTHORIZATION",
+      "path": "backend/app/api/v1/settings.py",
+      "message": "Privileged membership-role bypass/guard present; confirm this is intentional.",
+      "evidence": null
+    },
+    {
+      "severity": "INFO",
+      "category": "AUTHORIZATION",
+      "path": "backend/app/api/v1/integration_clients.py",
+      "message": "Privileged membership-role bypass/guard present; confirm this is intentional.",
+      "evidence": null
+    },
+    {
+      "severity": "INFO",
+      "category": "AUTHORIZATION",
+      "path": "backend/app/api/v1/intelligence.py",
+      "message": "Privileged membership-role bypass/guard present; confirm this is intentional.",
+      "evidence": null
+    },
+    {
+      "severity": "INFO",
+      "category": "AUTHORIZATION",
+      "path": "backend/app/api/v1/observability.py",
+      "message": "Privileged membership-role bypass/guard present; confirm this is intentional.",
+      "evidence": null
+    },
+    {
+      "severity": "INFO",
+      "category": "AUTHORIZATION",
+      "path": "backend/app/api/v1/security.py",
+      "message": "Privileged membership-role bypass/guard present; confirm this is intentional.",
+      "evidence": null
+    }
+  ],
+  "summary": {
+    "severity_counts": {
+      "CRITICAL": 0,
+      "HIGH": 0,
+      "MEDIUM": 0,
+      "LOW": 16,
+      "INFO": 19
+    },
+    "blocking_findings": 0,
+    "status": "PASS_WITH_REVIEW"
+  }
+}

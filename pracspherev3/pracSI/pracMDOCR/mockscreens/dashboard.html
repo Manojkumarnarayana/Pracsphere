@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dashboard - PracMDOCR (mockscreen)</title>
+<style>
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,"Noto Sans",sans-serif;font-size:14px;color:rgba(0,0,0,.88);background:#f5f5f5;line-height:1.5715}
+a{color:#1677ff;text-decoration:none}
+.layout{display:flex;min-height:100vh}
+.sider{width:220px;flex:0 0 220px;background:#fff;border-right:1px solid rgba(5,5,5,.06)}
+.logo{height:56px;display:flex;align-items:center;gap:10px;padding:0 20px;font-weight:700;font-size:16px}
+.logo .mark{width:26px;height:26px;border-radius:6px;background:#1677ff;color:#fff;display:flex;align-items:center;justify-content:center;font-size:12px}
+.menu{list-style:none;margin:4px 0;padding:0 4px}
+.menu li a{display:flex;align-items:center;gap:10px;height:40px;padding:0 16px;margin:4px 0;border-radius:8px;color:rgba(0,0,0,.88)}
+.menu li a:hover{background:rgba(0,0,0,.04)}
+.menu li.sel a{background:#e6f4ff;color:#1677ff;font-weight:500}
+.menu .ic{width:16px;text-align:center;opacity:.75;font-size:13px}
+.menu .badge{margin-left:auto;background:#ff4d4f;color:#fff;border-radius:10px;font-size:12px;line-height:20px;min-width:20px;padding:0 6px;text-align:center}
+.menu .sep{height:1px;background:rgba(5,5,5,.06);margin:8px 12px}
+.main{flex:1;min-width:0;display:flex;flex-direction:column}
+.header{height:56px;background:#fff;border-bottom:1px solid rgba(5,5,5,.06);display:flex;align-items:center;padding:0 20px;gap:12px}
+.crumb{color:rgba(0,0,0,.45)}.crumb b{color:rgba(0,0,0,.88);font-weight:400}
+.header .sp{flex:1}
+.tenant{padding:2px 10px;border:1px solid #d9d9d9;border-radius:6px;font-size:13px;color:rgba(0,0,0,.65)}
+.user{display:flex;align-items:center;gap:8px}
+.avatar{width:24px;height:24px;border-radius:50%;background:#1677ff;color:#fff;display:flex;align-items:center;justify-content:center;font-size:12px}
+.muted{color:rgba(0,0,0,.45)}.small{font-size:12px}
+.content{padding:20px;min-width:0}
+.ptitle{display:flex;align-items:center;gap:12px;margin-bottom:16px}
+.ptitle h1{font-size:20px;font-weight:600;margin:0;white-space:nowrap}
+.ptitle .sp{flex:1}
+.card{background:#fff;border-radius:8px;border:1px solid #f0f0f0;margin-bottom:16px}
+.card>.ch{display:flex;align-items:center;gap:8px;padding:0 16px;min-height:48px;border-bottom:1px solid #f0f0f0;font-weight:600}
+.card>.ch .sp{flex:1}.card>.ch .x{font-weight:400}
+.card>.cb{padding:16px}
+.card>.cb.np{padding:0}
+.row{display:flex;gap:16px}.row>*{flex:1;min-width:0}
+.grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.stat .lbl{color:rgba(0,0,0,.45);font-size:13px}.stat .val{font-size:26px;font-weight:600;margin-top:2px}
+.btn{display:inline-flex;align-items:center;gap:6px;height:32px;padding:0 15px;border-radius:6px;border:1px solid #d9d9d9;background:#fff;color:rgba(0,0,0,.88);font-size:14px;cursor:pointer;white-space:nowrap;font-family:inherit}
+.btn.pri{background:#1677ff;border-color:#1677ff;color:#fff}
+.btn.dng{color:#ff4d4f;border-color:#ff4d4f}
+.btn.sm{height:24px;padding:0 7px;font-size:13px;border-radius:4px}
+.btn.lnk{border:0;background:none;color:#1677ff;padding:0 4px}
+.btn[disabled]{background:#f5f5f5;color:rgba(0,0,0,.25);border-color:#d9d9d9;cursor:not-allowed}
+.tag{display:inline-block;font-size:12px;line-height:20px;padding:0 7px;border-radius:4px;border:1px solid #d9d9d9;background:#fafafa;color:rgba(0,0,0,.88);white-space:nowrap}
+.t-blue{color:#0958d9;background:#e6f4ff;border-color:#91caff}
+.t-green{color:#389e0d;background:#f6ffed;border-color:#b7eb8f}
+.t-gold{color:#d48806;background:#fffbe6;border-color:#ffe58f}
+.t-orange{color:#d46b08;background:#fff7e6;border-color:#ffd591}
+.t-red{color:#cf1322;background:#fff1f0;border-color:#ffa39e}
+.t-purple{color:#531dab;background:#f9f0ff;border-color:#d3adf7}
+.t-cyan{color:#08979c;background:#e6fffb;border-color:#87e8de}
+.t-grey{color:rgba(0,0,0,.45);background:#fafafa;border-color:#d9d9d9}
+.t-magenta{color:#c41d7f;background:#fff0f6;border-color:#ffadd2}
+table.tb{width:100%;border-collapse:collapse}
+.tb th{background:#fafafa;text-align:left;font-weight:600;padding:10px 12px;border-bottom:1px solid #f0f0f0;font-size:13px;white-space:nowrap}
+.tb td{padding:10px 12px;border-bottom:1px solid #f0f0f0;vertical-align:middle}
+.tb tr:hover td{background:#fafafa}
+.tb tr.hl td{background:#fffbe6}
+.tb tr.hl2 td{background:#fff1f0}
+.mono{font-family:ui-monospace,SFMono-Regular,Consolas,"Liberation Mono",monospace;font-size:13px}
+.alert{display:flex;gap:10px;padding:9px 14px;border-radius:8px;border:1px solid;margin-bottom:16px;align-items:flex-start}
+.alert .ai{font-weight:700}
+.a-warn{background:#fffbe6;border-color:#ffe58f}
+.a-err{background:#fff2f0;border-color:#ffccc7}
+.a-info{background:#e6f4ff;border-color:#91caff}
+.a-ok{background:#f6ffed;border-color:#b7eb8f}
+.field{margin-bottom:14px}.field label{display:block;margin-bottom:6px}
+.field label .req{color:#ff4d4f;margin-right:4px}
+.input,.select{height:32px;border:1px solid #d9d9d9;border-radius:6px;padding:4px 11px;background:#fff;width:100%;display:flex;align-items:center;gap:6px;color:rgba(0,0,0,.88)}
+.select:after{content:"\25BE";margin-left:auto;color:rgba(0,0,0,.25)}
+.input.ph{color:rgba(0,0,0,.25)}
+.textarea{border:1px solid #d9d9d9;border-radius:6px;padding:8px 11px;background:#fff;min-height:80px}
+.help{font-size:12px;color:rgba(0,0,0,.45);margin-top:4px}
+.err-text{font-size:12px;color:#ff4d4f;margin-top:4px}
+.chip{display:inline-flex;align-items:center;gap:4px;background:rgba(0,0,0,.06);border-radius:4px;padding:0 6px;font-size:12px;line-height:22px}
+.switch{display:inline-block;width:44px;height:22px;border-radius:11px;background:rgba(0,0,0,.25);position:relative;vertical-align:middle}
+.switch:after{content:"";position:absolute;top:2px;left:2px;width:18px;height:18px;border-radius:50%;background:#fff}
+.switch.on{background:#1677ff}.switch.on:after{left:24px}
+.prog{height:6px;background:rgba(0,0,0,.06);border-radius:3px;overflow:hidden;min-width:60px}
+.prog i{display:block;height:100%;background:#1677ff}
+.prog i.g{background:#52c41a}.prog i.r{background:#ff4d4f}.prog i.o{background:#faad14}
+.pcell{display:flex;align-items:center;gap:8px}.pcell .prog{flex:1}
+.ck{list-style:none;margin:0;padding:0}
+.ck li{display:flex;gap:10px;padding:10px 16px;border-bottom:1px solid #f0f0f0;align-items:flex-start}
+.ck li:last-child{border-bottom:0}
+.box{width:18px;height:18px;flex:0 0 18px;border-radius:4px;border:1px solid #d9d9d9;background:#fff;display:flex;align-items:center;justify-content:center;font-size:12px;margin-top:2px;color:#fff}
+.box.done{background:#52c41a;border-color:#52c41a}
+.box.fail{background:#ff4d4f;border-color:#ff4d4f}
+.box.run{border-color:#1677ff;background:#e6f4ff;color:#1677ff}
+.box.wait{border-color:#faad14;background:#fffbe6;color:#d48806}
+.box.skip{background:#b7eb8f;border-color:#b7eb8f}
+.ck li.done .nm{color:#389e0d}
+.ck .nm{font-weight:500}.ck .bd{flex:1;min-width:0}.ck .ac{display:flex;gap:6px;align-items:center}
+.kv{display:grid;grid-template-columns:150px 1fr;gap:6px 12px;font-size:13px}
+.kv dt{color:rgba(0,0,0,.45)}.kv dd{margin:0}
+.dropzone{border:1px dashed #d9d9d9;border-radius:8px;background:#fafafa;padding:28px;text-align:center}
+.dropzone .big{font-size:36px;color:#1677ff;line-height:1}
+.empty{text-align:center;padding:40px 20px;color:rgba(0,0,0,.45)}
+.tabs{display:flex;gap:24px;border-bottom:1px solid #f0f0f0;padding:0 16px}
+.tabs>span{padding:12px 0;cursor:pointer}.tabs>span.on{color:#1677ff;border-bottom:2px solid #1677ff;margin-bottom:-1px}
+.filters{display:flex;gap:8px;flex-wrap:wrap;align-items:center;padding:12px 16px;border-bottom:1px solid #f0f0f0}
+.filters .select,.filters .input{width:auto;min-width:130px}
+.pager{display:flex;justify-content:flex-end;gap:6px;padding:12px 16px;align-items:center}
+.pager span{min-width:32px;height:32px;display:inline-flex;align-items:center;justify-content:center;border-radius:6px}
+.pager span.on{border:1px solid #1677ff;color:#1677ff}
+.dot{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:6px;vertical-align:middle}
+.d-g{background:#52c41a}.d-r{background:#ff4d4f}.d-o{background:#faad14}.d-b{background:#1677ff}.d-x{background:#bfbfbf}
+</style></head>
+<body><div class="layout">
+<aside class="sider"><div class="logo"><span class="mark">MD</span>PracMDOCR</div><ul class="menu"><li class="sel"><a href="dashboard.html"><span class="ic">&#9632;</span>Dashboard</a></li><li><a href="new-job.html"><span class="ic">&#10133;</span>New job</a></li><li><a href="jobs.html"><span class="ic">&#9776;</span>Jobs</a></li><li><a href="job-review.html"><span class="ic">&#9998;</span>Review queue<span class="badge">6</span></a></li><li class="sep"></li><li><a href="doc-types.html"><span class="ic">&#9636;</span>Doc types</a></li><li><a href="field-rules.html"><span class="ic">&#10070;</span>Field rules</a></li><li><a href="settings-privacy.html"><span class="ic">&#9881;</span>Retention &amp; privacy</a></li><li><a href="audit-log.html"><span class="ic">&#9783;</span>Audit log</a></li><li><a href="integrations.html"><span class="ic">&#8644;</span>Integrations</a></li></ul></aside>
+<div class="main">
+<header class="header"><span class="crumb"><b>Dashboard</b></span><span class="sp"></span>
+<span class="tenant">Sai &amp; Associates</span>
+<span class="user"><span class="avatar">P</span>Priya S. <span class="muted small">manager</span></span></header>
+<main class="content">
+<div class="ptitle"><h1>Dashboard</h1><span class="muted">Thursday, 30-10-2026</span><span class="sp"></span><a class="btn" href="jobs.html">All jobs</a><a class="btn pri" href="new-job.html">+ New job</a></div>
+<div class="grid4"><div class="card"><div class="cb stat"><div class="lbl">Queued</div><div class="val">4</div><div class="small muted">&nbsp;</div></div></div><div class="card"><div class="cb stat"><div class="lbl">Running</div><div class="val">2</div><div class="small muted">1 worker busy, page 7 / 12&nbsp;</div></div></div><div class="card"><div class="cb stat"><div class="lbl">Waiting for human</div><div class="val">6</div><div class="small muted">oldest 2 h 10 min&nbsp;</div></div></div><div class="card"><div class="cb stat"><div class="lbl">Completed today</div><div class="val">38</div><div class="small muted">this week 211&nbsp;</div></div></div></div>
+<div class="row">
+ <div style="flex:1.4">
+  <div class="card"><div class="ch">Review queue <span class="tag t-gold">6 waiting</span><span class="sp"></span><a class="x" href="jobs.html">Open queue</a></div>
+   <div class="cb np"><table class="tb"><tr><th>Job</th><th>Doc type</th><th>Why it needs a person</th><th>Waiting</th></tr><tr><td><a href="job-review.html">OCR/2026-27/000431</a><div class="small muted">DIR-3_KYC_Ramesh_Reddy.pdf</div></td><td><span class="tag t-cyan">dir3_kyc</span></td><td class="small">PAN failed check digit; DIN 0.62</td><td class="small muted">2 h 10 min</td></tr><tr><td><a href="job-review.html">OCR/2026-27/000436</a><div class="small muted">COI_Sahyadri_Agro.pdf</div></td><td><span class="tag t-cyan">coi</span></td><td class="small">Doc type unsure (0.64)</td><td class="small muted">1 h 42 min</td></tr><tr><td><a href="job-review.html">OCR/2026-27/000438</a><div class="small muted">HDFC_stmt_Sep-2026.pdf</div></td><td><span class="tag t-cyan">bank_statement</span></td><td class="small">Account number missing</td><td class="small muted">58 min</td></tr><tr><td><a href="job-review.html">OCR/2026-27/000440</a><div class="small muted">Invoice_KT-2026-114.jpg</div></td><td><span class="tag t-cyan">invoice</span></td><td class="small">AI-sourced fields (2)</td><td class="small muted">31 min</td></tr><tr><td><a href="job-review.html">OCR/2026-27/000441</a><div class="small muted">BR_Allotment_15-10-2026.pdf</div></td><td><span class="tag t-cyan">board_resolution</span></td><td class="small">Required review (doc type)</td><td class="small muted">12 min</td></tr></table></div></div>
+  <div class="card"><div class="ch">Pages processed per day <span class="muted x small">last 14 days, 4,246 pages, 61% from the PDF text layer</span></div><div class="cb"><svg viewBox="0 0 700 200" width="100%" height="200" role="img" aria-label="Pages processed per day"><line x1="36" x2="690" y1="170" y2="170" stroke="#f0f0f0"/><text x="30" y="174" font-size="11" text-anchor="end" fill="rgba(0,0,0,.45)">0</text><line x1="36" x2="690" y1="98" y2="98" stroke="#f0f0f0"/><text x="30" y="102" font-size="11" text-anchor="end" fill="rgba(0,0,0,.45)">250</text><line x1="36" x2="690" y1="26" y2="26" stroke="#f0f0f0"/><text x="30" y="30" font-size="11" text-anchor="end" fill="rgba(0,0,0,.45)">500</text><rect x="46" y="109" width="28" height="61" rx="3" fill="#1677ff"/><text x="60" y="188" font-size="11" text-anchor="middle" fill="rgba(0,0,0,.45)">17</text><rect x="92" y="72" width="28" height="98" rx="3" fill="#1677ff"/><text x="106" y="188" font-size="11" text-anchor="middle" fill="rgba(0,0,0,.45)">18</text><rect x="138" y="170" width="28" height="0" rx="3" fill="#1677ff"/><text x="152" y="188" font-size="11" text-anchor="middle" fill="rgba(0,0,0,.45)">19</text><rect x="184" y="52" width="28" height="118" rx="3" fill="#1677ff"/><text x="198" y="188" font-size="11" text-anchor="middle" fill="rgba(0,0,0,.45)">20</text><rect x="230" y="58" width="28" height="112" rx="3" fill="#1677ff"/><text x="244" y="188" font-size="11" text-anchor="middle" fill="rgba(0,0,0,.45)">21</text><rect x="276" y="85" width="28" height="85" rx="3" fill="#1677ff"/><text x="290" y="188" font-size="11" text-anchor="middle" fill="rgba(0,0,0,.45)">22</text><rect x="322" y="37" width="28" height="133" rx="3" fill="#1677ff"/><text x="336" y="188" font-size="11" text-anchor="middle" fill="rgba(0,0,0,.45)">23</text><rect x="368" y="135" width="28" height="35" rx="3" fill="#1677ff"/><text x="382" y="188" font-size="11" text-anchor="middle" fill="rgba(0,0,0,.45)">24</text><rect x="414" y="170" width="28" height="0" rx="3" fill="#1677ff"/><text x="428" y="188" font-size="11" text-anchor="middle" fill="rgba(0,0,0,.45)">25</text><rect x="460" y="24" width="28" height="146" rx="3" fill="#1677ff"/><text x="474" y="188" font-size="11" text-anchor="middle" fill="rgba(0,0,0,.45)">26</text><rect x="506" y="63" width="28" height="107" rx="3" fill="#1677ff"/><text x="520" y="188" font-size="11" text-anchor="middle" fill="rgba(0,0,0,.45)">27</text><rect x="552" y="49" width="28" height="121" rx="3" fill="#1677ff"/><text x="566" y="188" font-size="11" text-anchor="middle" fill="rgba(0,0,0,.45)">28</text><rect x="598" y="86" width="28" height="84" rx="3" fill="#1677ff"/><text x="612" y="188" font-size="11" text-anchor="middle" fill="rgba(0,0,0,.45)">29</text><rect x="644" y="102" width="28" height="68" rx="3" fill="#1677ff"/><text x="658" y="188" font-size="11" text-anchor="middle" fill="rgba(0,0,0,.45)">30</text></svg></div></div>
+ </div>
+ <div>
+  <div class="card"><div class="ch">Worker and engines</div><div class="cb">
+   <div style="margin-bottom:8px"><span class="dot d-g"></span>Worker <span class="mono">app.worker</span> on 127.0.0.1:8372, 1 / 1 alive, lease 10 min</div>
+   <div style="margin-bottom:8px"><span class="dot d-g"></span>Tesseract 5.5.0 <span class="muted small">languages: eng, osd</span></div>
+   <div style="margin-bottom:8px"><span class="dot d-g"></span>pypdfium2 4.30 renderer, 300 dpi</div>
+   <div style="margin-bottom:8px"><span class="dot d-g"></span>pracAI vault reachable <span class="muted small">p95 84 ms</span></div>
+   <div style="margin-bottom:8px"><span class="dot d-x"></span>pracAI extract <span class="muted small">switched off in tenant settings</span></div>
+   <div><span class="dot d-o"></span>Webhook backlog: 1 delivery retrying (pracgst, HTTP 503)</div>
+  </div></div>
+  <div class="card"><div class="ch">Recent failures</div><div class="cb np"><table class="tb">
+   <tr><td><a href="job-error.html">OCR/2026-27/000429</a><div class="small muted">Sahyadri_MOA_AOA_scan.pdf</div></td><td class="small"><span class="tag t-red">ocr</span> page 3 of 12<br><span class="tag t-red">vault</span> vault timeout</td></tr>
+   <tr><td><a href="job-error.html">OCR/2026-27/000422</a><div class="small muted">HDFC_stmt_Aug-2026.pdf</div></td><td class="small"><span class="tag t-red">extract</span> rule bank.acct_col hit the 50 ms pattern timeout</td></tr>
+  </table></div></div>
+  <div class="card"><div class="ch">Due for purge in 7 days<span class="sp"></span><a class="x" href="settings-privacy.html">Retention settings</a></div><div class="cb">
+   <div class="stat"><div class="val">27 jobs</div><div class="small muted">source files, page images, text and Markdown; 2 jobs on legal hold are skipped</div></div></div></div>
+ </div>
+</div>
+</main>
+</div></div></body></html>

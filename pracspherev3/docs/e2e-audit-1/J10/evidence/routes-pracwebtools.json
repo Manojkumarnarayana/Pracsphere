@@ -1,0 +1,13 @@
+{
+ "app": "pracwebtools",
+ "pass": "local",
+ "date": "2026-11-09 20:06",
+ "anomalies": [],
+ "mode": "direct API",
+ "started": [
+  "backend"
+ ],
+ "start_rc": 0,
+ "result": "BLOCKED: API did not serve an OpenAPI document",
+ "logs": "end-1  | INFO:     127.0.0.1:39164 - \"GET /health HTTP/1.1\" 200 OK\nbackend-1  | INFO:     127.0.0.1:42920 - \"GET /health HTTP/1.1\" 200 OK\nbackend-1  | INFO:     127.0.0.1:36024 - \"GET /health HTTP/1.1\" 200 OK\nbackend-1  | INFO:     Shutting down\nbackend-1  | INFO:     Waiting for application shutdown.\nbackend-1  | INFO:     Application shutdown complete.\nbackend-1  | INFO:     Finished server process [1]\nbackend-1  | /usr/local/lib/python3.13/site-packages/fitz/__init__.py:17: FutureWarning: The `fitz` API is deprecated and will be removed in future. Use `import pymupdf` instead.\nbackend-1  |   warnings.warn(\nbackend-1  | INFO:     Started server process [1]\nbackend-1  | INFO:     Waiting for application startup.\nbackend-1  | INFO:     Application startup complete.\nbackend-1  | INFO:     Uvicorn running on http://0.0.0.0:8100 (Press CTRL+C to quit)\nbackend-1  | INFO:     127.0.0.1:47346 - \"GET /health HTTP/1.1\" 200 OK\nbackend-1  | INFO:     127.0.0.1:53670 - \"GET /health HTTP/1.1\" 200 OK\nbackend-1  | INFO:     127.0.0.1:44826 - \"GET /health HTTP/1.1\" 200 OK\nbackend-1  | INFO:     127.0.0.1:33104 - \"GET /health HTTP/1.1\" 200 OK\nbackend-1  | INFO:     127.0.0.1:33896 - \"GET /health HTTP/1.1\" 200 OK\nbackend-1  | INFO:     127.0.0.1:55610 - \"GET /health HTTP/1.1\" 200 OK\nbackend-1  | INFO:     127.0.0.1:52724 - \"GET /health HTTP/1.1\" 200 OK\nbackend-1  | INFO:     127.0.0.1:41212 - \"GET /health HTTP/1.1\" 200 OK\nbackend-1  | INFO:     127.0.0.1:57824 - \"GET /health HTTP/1.1\" 200 OK\n"
+}

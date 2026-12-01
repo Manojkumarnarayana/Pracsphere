@@ -1,0 +1,199 @@
+{
+ "app": "pracbrowser",
+ "pass": "local",
+ "viewer_ready": true,
+ "rows": [
+  {
+   "m": "POST",
+   "path": "/api/auth/exchange",
+   "code": 422
+  },
+  {
+   "m": "POST",
+   "path": "/api/auth/logout",
+   "code": 204
+  },
+  {
+   "m": "POST",
+   "path": "/api/auth/refresh",
+   "code": 422
+  },
+  {
+   "m": "POST",
+   "path": "/api/desktop/activity",
+   "code": 401
+  },
+  {
+   "m": "DELETE",
+   "path": "/api/desktop/devices/{device_id}",
+   "code": 404
+  },
+  {
+   "m": "POST",
+   "path": "/api/desktop/files",
+   "code": 401
+  },
+  {
+   "m": "POST",
+   "path": "/api/desktop/logout",
+   "code": 401
+  },
+  {
+   "m": "POST",
+   "path": "/api/desktop/pairings",
+   "code": 200
+  },
+  {
+   "m": "POST",
+   "path": "/api/desktop/pairings/code/{code}/approve",
+   "code": 404
+  },
+  {
+   "m": "POST",
+   "path": "/api/desktop/pairings/code/{code}/deny",
+   "code": 404
+  },
+  {
+   "m": "POST",
+   "path": "/api/desktop/vault/fill",
+   "code": 401
+  },
+  {
+   "m": "PUT",
+   "path": "/api/integrations/{app_key}",
+   "code": 403
+  },
+  {
+   "m": "DELETE",
+   "path": "/api/integrations/{app_key}",
+   "code": 403
+  },
+  {
+   "m": "POST",
+   "path": "/api/jobs",
+   "code": 403
+  },
+  {
+   "m": "POST",
+   "path": "/api/jobs/{job_id}/cancel",
+   "code": 403
+  },
+  {
+   "m": "POST",
+   "path": "/api/jobs/{job_id}/live/click",
+   "code": 403
+  },
+  {
+   "m": "POST",
+   "path": "/api/jobs/{job_id}/live/continue",
+   "code": 403
+  },
+  {
+   "m": "POST",
+   "path": "/api/jobs/{job_id}/live/key",
+   "code": 403
+  },
+  {
+   "m": "POST",
+   "path": "/api/jobs/{job_id}/live/type",
+   "code": 403
+  },
+  {
+   "m": "POST",
+   "path": "/api/jobs/{job_id}/retry",
+   "code": 403
+  },
+  {
+   "m": "POST",
+   "path": "/api/jobs/{job_id}/steps/{sid}/mark-done",
+   "code": 403
+  },
+  {
+   "m": "POST",
+   "path": "/api/jobs/{job_id}/steps/{sid}/retry",
+   "code": 403
+  },
+  {
+   "m": "POST",
+   "path": "/api/mcp",
+   "code": 200
+  },
+  {
+   "m": "POST",
+   "path": "/api/playbooks/refresh",
+   "code": 403
+  },
+  {
+   "m": "POST",
+   "path": "/api/schedules",
+   "code": 403
+  },
+  {
+   "m": "PATCH",
+   "path": "/api/schedules/{sid}",
+   "code": 403
+  },
+  {
+   "m": "DELETE",
+   "path": "/api/schedules/{sid}",
+   "code": 403
+  },
+  {
+   "m": "POST",
+   "path": "/api/schedules/{sid}/run-now",
+   "code": 403
+  },
+  {
+   "m": "POST",
+   "path": "/api/sessions",
+   "code": 403
+  },
+  {
+   "m": "POST",
+   "path": "/api/sessions/{sid}/resign",
+   "code": 403
+  },
+  {
+   "m": "POST",
+   "path": "/api/sessions/{sid}/revoke",
+   "code": 403
+  },
+  {
+   "m": "PUT",
+   "path": "/api/settings",
+   "code": 403
+  }
+ ],
+ "not_refused": [
+  {
+   "m": "DELETE",
+   "path": "/api/desktop/devices/{device_id}",
+   "code": 404,
+   "body": "{\"detail\":{\"code\":\"device_not_found\",\"message\":\"No such device\"}}"
+  },
+  {
+   "m": "POST",
+   "path": "/api/desktop/pairings",
+   "code": 200,
+   "body": "{\"pairing_id\":\"BHcgCfPXNZh_hFHmQ9pNDOpFwn2FFqffbhZRKEFKEPo\",\"user_code\":\"8166-2400\",\"verify_url\":\"http://127.0.0.1:15380/desktop/connect?code=8166-2400\",\"expire"
+  },
+  {
+   "m": "POST",
+   "path": "/api/desktop/pairings/code/{code}/approve",
+   "code": 404,
+   "body": "{\"detail\":{\"code\":\"pairing_not_found\",\"message\":\"No pairing with this code\"}}"
+  },
+  {
+   "m": "POST",
+   "path": "/api/desktop/pairings/code/{code}/deny",
+   "code": 404,
+   "body": "{\"detail\":{\"code\":\"pairing_not_found\",\"message\":\"No pairing with this code\"}}"
+  },
+  {
+   "m": "POST",
+   "path": "/api/mcp",
+   "code": 200,
+   "body": "{\"jsonrpc\":\"2.0\",\"id\":null,\"error\":{\"code\":-32600,\"message\":\"Invalid Request\"}}"
+  }
+ ]
+}

@@ -1,0 +1,9 @@
+{
+  "_comment": "DEV BUILD ONLY (npm run build:dev -> dist-dev). Merged over manifest.json by vite.config.ts. Adds the local synthetic mock portal host and a public key that pins the dev extension id (the private key was not kept: Chrome needs only the public key to load unpacked). Never shipped (decision D-16).",
+  "name": "PracAgent for Chrome (DEV - mock portal)",
+  "key": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAnP9wF3Q38EUBVxqZlO7gz5MhsdvkrB/Pa8RGuNs+aTnmcyT+NjdDd6Nb5I0G6jMK58vJIK0VaiVC1fN0lme74A7dwwhe1Pn7L8aIop0l/Xqxplr3vNkdSE09J5J8uupiLfRI8oIa+Flm+vzwLDKh+ksbymD4ukWfJorRB3xctaCbJz/B8zOdu+WSDo5jIr+qX9yAk40DBQm8YXh6HEz2QQhzsWNKUGelwuET6rBCcuBZJUDPBOxTKWUg+6eUYan638ULZdmQag8XPxfFM55vpPZOblnLeGQFn1CAueu5ViRWslKHpV6Oyrt2PkPcqtIHaqSy/0FbpYXhds3HUP2+yQIDAQAB",
+  "extra_host_permissions": [
+    "http://127.0.0.1:8393/*"
+  ],
+  "dev_extension_id": "pkbcpabdondncefckalgcmibaccccehd"
+}

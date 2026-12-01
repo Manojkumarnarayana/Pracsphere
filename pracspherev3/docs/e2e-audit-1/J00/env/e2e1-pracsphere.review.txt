@@ -1,0 +1,2 @@
+e2e1-pracsphere: items to check before starting (generated)
+- none

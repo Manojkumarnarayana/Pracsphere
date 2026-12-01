@@ -1,0 +1,15 @@
+# Throwaway PostgreSQL for the P0-02 tests and Pass A UAT. Synthetic data only; never point it at a real database.
+#   cd D:\pracspherev3-gap1\p0-02; docker compose -p gap1p002 -f docs/gap-implementation-1/P0-02/uat/docker-compose.uat.yml up -d
+#   cd D:\pracspherev3-gap1\p0-02; docker compose -p gap1p002 -f docs/gap-implementation-1/P0-02/uat/docker-compose.uat.yml down -v
+services:
+  db:
+    image: postgres:16-alpine
+    network_mode: bridge  # the host has no free address pool for a new compose network
+    environment:
+      POSTGRES_USER: uat
+      POSTGRES_PASSWORD: uat-throwaway
+      POSTGRES_DB: pracfinance_uat
+    ports:
+      - "127.0.0.1:47620:5432"
+    tmpfs:
+      - /var/lib/postgresql/data

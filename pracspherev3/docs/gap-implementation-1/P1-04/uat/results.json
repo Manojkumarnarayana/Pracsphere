@@ -1,0 +1,150 @@
+{
+  "results": [
+    {
+      "step": 1,
+      "name": "gst-record-notice",
+      "action": "PracGST: Notices > Record notice DRC-01 UAT-GAP1-P1-04-GST, reply due in 5 days",
+      "expected": "Notice listed with reply due in 5 days; copied to the PracHub register",
+      "actual": "as expected",
+      "result": "pass",
+      "screenshot": "uat/screenshots/01-gst-record-notice.png"
+    },
+    {
+      "step": 2,
+      "name": "tax-record-notice",
+      "action": "PracTax: Notices > Add notice u/s 143(2) UAT-GAP1-P1-04-IT with a hearing in 12 days",
+      "expected": "Notice listed with the hearing date",
+      "actual": "as expected",
+      "result": "pass",
+      "screenshot": "uat/screenshots/02-tax-record-notice.png"
+    },
+    {
+      "step": 3,
+      "name": "hub-register",
+      "action": "PracHub (UAT Admin): Notices; filters Due in 7 days and Due in 30 days",
+      "expected": "Both notices listed; 7 days shows only the GST notice; 30 days shows both",
+      "actual": "all=2, due7=1, due30=2",
+      "result": "pass",
+      "screenshot": "uat/screenshots/03-hub-register.png"
+    },
+    {
+      "step": 4,
+      "name": "hub-filter-authority",
+      "action": "Filter authority = GST",
+      "expected": "Only the GST notice",
+      "actual": "as expected",
+      "result": "pass",
+      "screenshot": "uat/screenshots/04-hub-filter-authority.png"
+    },
+    {
+      "step": 5,
+      "name": "hub-notice-detail",
+      "action": "Open the GST notice",
+      "expected": "Dates, stage Received, read-only banner, Open in PracGST button",
+      "actual": "link <gst>/notices?focus=80e12a25-2d99-4cd7-91b7-65d893b80c93",
+      "result": "pass",
+      "screenshot": "uat/screenshots/05-hub-notice-detail.png"
+    },
+    {
+      "step": 6,
+      "name": "link-back",
+      "action": "Follow Open in PracGST",
+      "expected": "PracGST opens the same notice (focused)",
+      "actual": "as expected",
+      "result": "pass",
+      "screenshot": "uat/screenshots/06-link-back.png"
+    },
+    {
+      "step": 7,
+      "name": "bell",
+      "action": "PracHub bell (lead days 7)",
+      "expected": "Unread count shown; centre lists the GST reply due, not the hearing in 12 days",
+      "actual": "1 unread",
+      "result": "pass",
+      "screenshot": "uat/screenshots/07-bell.png"
+    },
+    {
+      "step": 8,
+      "name": "digest-preview",
+      "action": "Digest preview with e-mail not configured",
+      "expected": "Preview lists the GST reply due; 'nothing is sent' notice",
+      "actual": "as expected",
+      "result": "pass",
+      "screenshot": "uat/screenshots/08-digest-preview.png"
+    },
+    {
+      "step": 9,
+      "name": "lead-days",
+      "action": "Settings: lead days 14, save",
+      "expected": "Digest preview and notifications now include the IT hearing in 12 days",
+      "actual": "as expected",
+      "result": "pass",
+      "screenshot": "uat/screenshots/09-lead-days.png"
+    },
+    {
+      "step": 10,
+      "name": "mark-read",
+      "action": "Open one notification, then Mark all read",
+      "expected": "Unread count drops to 0",
+      "actual": "as expected",
+      "result": "pass",
+      "screenshot": "uat/screenshots/10-mark-read.png"
+    },
+    {
+      "step": 11,
+      "name": "change-in-app",
+      "action": "PracGST: set the GST notice status to Reply filed",
+      "expected": "PracHub detail shows stage Reply filed after one sync",
+      "actual": "as expected",
+      "result": "pass",
+      "screenshot": "uat/screenshots/11-change-in-app.png"
+    },
+    {
+      "step": 12,
+      "name": "manual-roc",
+      "action": "PracHub: Record a notice (ROC / MCA, UAT-GAP1-P1-04-ROC), then edit its stage to Hearing",
+      "expected": "Manual entry kept in PracHub, editable; stage Hearing",
+      "actual": "as expected",
+      "result": "pass",
+      "screenshot": "uat/screenshots/12-manual-roc.png"
+    },
+    {
+      "step": 13,
+      "name": "viewer-read-only",
+      "action": "UAT Viewer: Notices; API POST /api/notices",
+      "expected": "List visible, no Record button; API 403",
+      "actual": "no Record button; API 403",
+      "result": "pass",
+      "screenshot": "uat/screenshots/13-viewer-read-only.png"
+    },
+    {
+      "step": 14,
+      "name": "other-app-denied",
+      "action": "UAT Other App (PracGST grant only): nav, /notices, API",
+      "expected": "No Notices in nav; 403 page; API 403",
+      "actual": "nav hidden, bell hidden, page 403, API 403/403",
+      "result": "pass",
+      "screenshot": "uat/screenshots/14-other-app-denied.png"
+    },
+    {
+      "step": 15,
+      "name": "sign-out",
+      "action": "UAT Admin: avatar menu > Sign out",
+      "expected": "Back on the hosted sign-in page",
+      "actual": "as expected",
+      "result": "pass",
+      "screenshot": "uat/screenshots/15-sign-out.png"
+    },
+    {
+      "step": 16,
+      "name": "console-and-network",
+      "action": "Console errors and API 4xx/5xx over the run",
+      "expected": "None except expected denials",
+      "actual": "0 console errors; no unexpected 4xx/5xx",
+      "result": "pass",
+      "screenshot": null
+    }
+  ],
+  "console_errors": [],
+  "bad_responses": []
+}

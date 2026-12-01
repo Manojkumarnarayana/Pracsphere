@@ -1,0 +1,14 @@
+name: kimi-code-delegate
+repo: https://link-removed.invalid
+sha: 72c741cc166ec1db2aec4cd5316f7b7281a74b40
+description: Delegate-only, fail-closed Kimi Code ACP integration for PracAgent Lite
+maintainer: s-a-s-k-i-a
+tier: community
+category: tools
+docs_url: https://link-removed.invalid
+capabilities:
+  provides_tools:
+  - kimi_code_delegate
+  provides_hooks: []
+  provides_middleware: []
+  requires_env: []

@@ -1,0 +1,90 @@
+[
+  {
+    "step": "A1",
+    "action": "pracROC: sign in, Compliance Review, ask a question on UAT-GAP1-P0-06",
+    "expected": "answer drafted via pracAI, review pending",
+    "actual": "answer drafted through pracAI (stub local model) and waiting for review; banner names pracAI",
+    "result": "pass",
+    "screenshot": "uat/screenshots/A1.png"
+  },
+  {
+    "step": "A2",
+    "action": "pracROC: browser network log",
+    "expected": "only the pracROC origin is called, never a model host; no console errors",
+    "actual": "only 127.0.0.1:18611 contacted; no 4xx/5xx; no console errors",
+    "result": "pass",
+    "screenshot": "uat/screenshots/A2.png"
+  },
+  {
+    "step": "B1",
+    "action": "PracSync: sign in, Assistant, ask a question",
+    "expected": "reply via pracAI",
+    "actual": "Assistant reply came back through pracAI",
+    "result": "pass",
+    "screenshot": "uat/screenshots/B1.png"
+  },
+  {
+    "step": "B2",
+    "action": "PracSync: browser network log",
+    "expected": "no model host; only the PracSync origin",
+    "actual": "only 127.0.0.1:18621 contacted by the browser (Tally-offline 503s of other widgets are expected: Tally is pointed at a closed port)",
+    "result": "pass",
+    "screenshot": "uat/screenshots/B2.png"
+  },
+  {
+    "step": "C0",
+    "action": "PracFinance: sign in, switch AI processing on for the UAT org",
+    "expected": "setting saved",
+    "actual": "AI processing switched on for the UAT organisation (sent to pracAI only)",
+    "result": "pass",
+    "screenshot": "uat/screenshots/C0.png"
+  },
+  {
+    "step": "C1",
+    "action": "PracFinance AutoMate: upload synthetic invoice uat-gap1-p0-06-invoice-up3.pdf",
+    "expected": "fields filled, AI via pracAI",
+    "actual": "fields extracted; AI status names pracai; the taxable value the rules missed was filled by the AI (via pracAI), marked AI",
+    "result": "pass",
+    "screenshot": "uat/screenshots/C1.png"
+  },
+  {
+    "step": "E1",
+    "action": "pracAI console: sign in (PracAuth hosted sign-in), open Runs",
+    "expected": "the three callers' requests with their data class",
+    "actual": "Runs screen lists the pracroc, pracfinance and pracsync runs with data class client_confidential",
+    "result": "pass",
+    "screenshot": "uat/screenshots/E1.png"
+  },
+  {
+    "step": "E2",
+    "action": "pracAI console: sign out",
+    "expected": "back to the sign-in page",
+    "actual": "signed out; now at 127.0.0.1:18664/login",
+    "result": "pass",
+    "screenshot": "uat/screenshots/E2.png"
+  },
+  {
+    "step": "E3",
+    "action": "pracAI console: a person without the grant",
+    "expected": "refused",
+    "actual": "a person without app:pracai:* sees no-access and no runs",
+    "result": "pass",
+    "screenshot": "uat/screenshots/E3.png"
+  },
+  {
+    "step": "E4",
+    "action": "pracAI API without / with a wrong service key",
+    "expected": "401",
+    "actual": "no key -> 401, wrong key -> 401 (nothing reaches a model)",
+    "result": "pass",
+    "screenshot": ""
+  },
+  {
+    "step": "E5",
+    "action": "PracFinance: a person without the grant",
+    "expected": "refused",
+    "actual": "PracFinance user without an AutoMate grant sees no-access",
+    "result": "pass",
+    "screenshot": "uat/screenshots/E5.png"
+  }
+]

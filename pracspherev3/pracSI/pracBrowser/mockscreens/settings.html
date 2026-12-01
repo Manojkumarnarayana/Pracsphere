@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PracBrowser - Settings</title><style>
+*{box-sizing:border-box}body{margin:0;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;font-size:14px;color:rgba(0,0,0,.88);background:#f5f5f5}
+a{color:#1677ff;text-decoration:none}
+.layout{display:flex;min-height:100vh}
+.sider{width:220px;flex:0 0 220px;background:#fff;border-right:1px solid rgba(5,5,5,.06)}
+.logo{height:56px;display:flex;align-items:center;padding:0 20px;font-weight:700;font-size:16px;gap:8px}
+.logo .dot{width:22px;height:22px;border-radius:6px;background:#1677ff;color:#fff;display:inline-flex;align-items:center;justify-content:center;font-size:12px}
+.menu{list-style:none;margin:0;padding:4px 0}
+.menu li a{display:flex;align-items:center;gap:10px;height:40px;margin:4px 8px;padding:0 16px;border-radius:8px;color:rgba(0,0,0,.88)}
+.menu li a:hover{background:rgba(0,0,0,.04)}
+.menu li a.sel{background:#e6f4ff;color:#1677ff;font-weight:500}
+.menu .ic{width:16px;text-align:center;opacity:.75}
+.menu .badge{margin-left:auto;background:#faad14;color:#fff;border-radius:10px;font-size:12px;padding:0 7px;line-height:18px}
+.main{flex:1;min-width:0;display:flex;flex-direction:column}
+.header{height:56px;background:#fff;border-bottom:1px solid rgba(5,5,5,.06);display:flex;align-items:center;padding:0 16px;gap:12px}
+.header .sp{flex:1}.avatar{width:24px;height:24px;border-radius:50%;background:#1677ff;color:#fff;display:inline-flex;align-items:center;justify-content:center;font-size:12px}
+.muted{color:rgba(0,0,0,.45)}.small{font-size:12px}
+.content{padding:20px}
+h1{font-size:20px;font-weight:600;margin:0 0 4px}
+.sub{color:rgba(0,0,0,.45);margin:0 0 16px}
+.row{display:flex;gap:16px;flex-wrap:wrap}.col{flex:1;min-width:0}
+.card{background:#fff;border-radius:8px;border:1px solid #f0f0f0;margin-bottom:16px}
+.card-h{padding:12px 16px;border-bottom:1px solid #f0f0f0;font-weight:600;display:flex;align-items:center;gap:8px}
+.card-h .sp{flex:1}.card-b{padding:16px}
+.stat{padding:16px}.stat .t{color:rgba(0,0,0,.45);font-size:13px}.stat .v{font-size:28px;font-weight:600;margin-top:4px}
+table{width:100%;border-collapse:collapse}th{background:#fafafa;text-align:left;font-weight:600;padding:10px 12px;border-bottom:1px solid #f0f0f0;font-size:13px;white-space:nowrap}
+td{padding:10px 12px;border-bottom:1px solid #f0f0f0;vertical-align:top}tr:hover td{background:#fafafa}
+.tag{display:inline-block;padding:0 7px;font-size:12px;line-height:20px;border-radius:4px;border:1px solid #d9d9d9;background:#fafafa;white-space:nowrap}
+.t-blue{color:#0958d9;background:#e6f4ff;border-color:#91caff}.t-green{color:#389e0d;background:#f6ffed;border-color:#b7eb8f}
+.t-red{color:#cf1322;background:#fff1f0;border-color:#ffa39e}.t-gold{color:#d46b08;background:#fff7e6;border-color:#ffd591}
+.t-grey{color:rgba(0,0,0,.65)}.t-purple{color:#531dab;background:#f9f0ff;border-color:#d3adf7}.t-cyan{color:#08979c;background:#e6fffb;border-color:#87e8de}
+.btn{display:inline-flex;align-items:center;gap:6px;height:32px;padding:0 15px;border-radius:6px;border:1px solid #d9d9d9;background:#fff;color:rgba(0,0,0,.88);font-size:14px;cursor:pointer;white-space:nowrap}
+.btn-p{background:#1677ff;border-color:#1677ff;color:#fff}.btn-d{color:#ff4d4f;border-color:#ff4d4f}.btn-s{height:24px;padding:0 7px;font-size:13px;border-radius:4px}
+.btn-link{border:0;background:none;color:#1677ff;padding:0 4px}
+.tabs{display:flex;gap:28px;border-bottom:1px solid #f0f0f0;margin-bottom:16px;padding:0 4px}
+.tabs a{padding:10px 0;color:rgba(0,0,0,.88)}.tabs a.sel{color:#1677ff;border-bottom:2px solid #1677ff;font-weight:500}
+.tabs .cnt{background:#f0f0f0;border-radius:10px;padding:0 7px;font-size:12px;margin-left:6px;color:rgba(0,0,0,.65)}
+.toolbar{display:flex;gap:8px;margin-bottom:12px;align-items:center;flex-wrap:wrap}
+.input,.select{height:32px;border:1px solid #d9d9d9;border-radius:6px;padding:4px 11px;background:#fff;font-size:14px;color:rgba(0,0,0,.88);min-width:160px;display:inline-flex;align-items:center}
+.select:after{content:'\25BE';margin-left:auto;padding-left:10px;color:rgba(0,0,0,.25)}
+.ph{color:rgba(0,0,0,.25)}
+.form .fi{margin-bottom:16px}.form label{display:block;margin-bottom:6px}.form label .req{color:#ff4d4f;margin-right:4px}
+.form .input,.form .select{width:100%}.help{color:rgba(0,0,0,.45);font-size:12px;margin-top:4px}
+.alert{border-radius:8px;padding:10px 14px;margin-bottom:16px;border:1px solid}
+.a-info{background:#e6f4ff;border-color:#91caff}.a-warn{background:#fffbe6;border-color:#ffe58f}.a-err{background:#fff2f0;border-color:#ffccc7}.a-ok{background:#f6ffed;border-color:#b7eb8f}
+.check{display:flex;gap:12px;padding:10px 0;border-bottom:1px solid #f0f0f0;align-items:flex-start}
+.box{width:20px;height:20px;border-radius:4px;border:1px solid #d9d9d9;flex:0 0 20px;display:flex;align-items:center;justify-content:center;font-size:13px;margin-top:1px}
+.box.ok{background:#52c41a;border-color:#52c41a;color:#fff}.box.fail{background:#ff4d4f;border-color:#ff4d4f;color:#fff}.box.wait{background:#faad14;border-color:#faad14;color:#fff}
+.check.done .ttl{color:#389e0d}
+.thumb{width:132px;height:82px;border:1px solid #f0f0f0;border-radius:4px;background:linear-gradient(#f0f5ff 0 14px,#fff 14px);position:relative;flex:0 0 132px;overflow:hidden}
+.thumb:before{content:'';position:absolute;left:8px;right:40px;top:22px;height:6px;background:#e8e8e8;box-shadow:0 12px 0 #e8e8e8,0 24px 0 #f0f0f0,0 36px 0 #e8e8e8}
+.thumb .lbl{position:absolute;right:4px;bottom:3px;font-size:10px;color:rgba(0,0,0,.45)}
+.progress{height:8px;background:#f0f0f0;border-radius:4px;overflow:hidden}.progress span{display:block;height:100%;background:#52c41a}
+.kv{display:grid;grid-template-columns:150px 1fr;gap:8px 12px}.kv .k{color:rgba(0,0,0,.45)}
+.log{font-family:Consolas,'Courier New',monospace;font-size:12px;background:#141414;color:#d9d9d9;border-radius:6px;padding:12px;line-height:1.7;white-space:pre-wrap}
+.screen{border:1px solid #d9d9d9;border-radius:8px;overflow:hidden;background:#fff}
+.chrome{height:32px;background:#f0f0f0;display:flex;align-items:center;gap:6px;padding:0 10px;font-size:12px;color:rgba(0,0,0,.65)}
+.chrome i{width:10px;height:10px;border-radius:50%;background:#d9d9d9;display:inline-block}
+.chrome .url{background:#fff;border-radius:12px;padding:2px 12px;margin-left:8px;flex:1}
+.portal{padding:0}.portal .ph1{background:#1a3a6b;color:#fff;padding:12px 18px;font-weight:600;display:flex;justify-content:space-between}
+.portal .pb{padding:22px 28px}
+.pfield{margin-bottom:14px}.pfield label{display:block;font-size:13px;margin-bottom:4px;color:#333}
+.pfield .pi{border:1px solid #bbb;height:32px;border-radius:3px;padding:6px 8px;font-size:13px;background:#fff}
+.captcha{display:inline-block;width:150px;height:46px;background:repeating-linear-gradient(45deg,#dfe8f5 0 6px,#eef3fa 6px 12px);border:1px solid #bbb;font:italic 700 24px Georgia,serif;letter-spacing:6px;color:#3a4f7a;text-align:center;line-height:46px;text-decoration:line-through}
+.focus{outline:2px solid #faad14;outline-offset:2px}
+.steps-mini{font-size:13px}.steps-mini div{padding:4px 0}
+.pill{display:inline-block;border-radius:10px;padding:0 8px;font-size:12px;line-height:20px;background:#f0f0f0}
+.switch{display:inline-block;width:44px;height:22px;border-radius:11px;background:#1677ff;position:relative;vertical-align:middle}.switch:after{content:'';position:absolute;right:2px;top:2px;width:18px;height:18px;border-radius:50%;background:#fff}
+.switch.off{background:rgba(0,0,0,.25)}.switch.off:after{right:auto;left:2px}
+.desc{font-size:12px;color:rgba(0,0,0,.45)}
+.foot{color:rgba(0,0,0,.35);font-size:12px;padding:8px 20px 16px}
+</style></head>
+<body><div class="layout">
+<aside class="sider"><div class="logo"><span class="dot">PB</span>PracBrowser</div><ul class="menu"><li><a href="dashboard.html" class=""><span class="ic">&#9635;</span>Dashboard</a></li><li><a href="jobs.html" class=""><span class="ic">&#9776;</span>Jobs<span class="badge">2</span></a></li><li><a href="new-job.html" class=""><span class="ic">&#43;</span>New job</a></li><li><a href="sessions.html" class=""><span class="ic">&#128273;</span>Sessions</a></li><li><a href="schedules.html" class=""><span class="ic">&#128197;</span>Schedules</a></li><li><a href="downloads.html" class=""><span class="ic">&#8681;</span>Downloads</a></li><li><a href="audit-log.html" class=""><span class="ic">&#128221;</span>Audit log</a></li><li><a href="settings.html" class="sel"><span class="ic">&#9881;</span>Settings</a></li></ul></aside>
+<div class="main">
+<div class="header"><span class="muted">&#9776;</span><span class="muted small">Sai &amp; Associates, Hyderabad</span><div class="sp"></div>
+<span class="tag t-gold">2 waiting for you</span>
+<span class="avatar">H</span><span>Hema Jasti</span><span class="muted small">manager</span></div>
+<div class="content"><h1>Settings</h1><p class="sub">Firm-wide runner settings (admin). Portal conduct rules from the pracSI suite cannot be switched off here.</p><div class="row"><div class="col"><div class="card"><div class="card-h">Pacing and concurrency</div><div class="card-b form"><div class="row"><div class="col fi"><label>Delay between actions, minimum (s)</label><span class="input">1.0</span><div class="help">Cannot be below 1.0 s.</div></div><div class="col fi"><label>Delay between actions, maximum (s)</label><span class="input">3.0</span></div></div><div class="row"><div class="col fi"><label>Concurrency per session</label><span class="input" style="background:#f5f5f5;color:rgba(0,0,0,.45)">1 (fixed)</span><div class="help">One running job per portal login, by suite rule.</div></div><div class="col fi"><label>Worker slots (different sessions)</label><span class="select">2</span></div></div><div class="row"><div class="col fi"><label>Jobs per session per hour</label><span class="input">30</span></div><div class="col fi"><label>Hold browser for a human step (min)</label><span class="input">10</span></div></div><div class="row"><div class="col fi"><label>Max attempts</label><span class="input">3</span></div><div class="col fi"><label>Backoff base (s)</label><span class="input">60</span></div></div></div></div><div class="card"><div class="card-h">Retention</div><div class="card-b form"><div class="fi"><label>Delete files and evidence after (days from job close)</label><span class="input">90</span></div></div></div></div><div class="col"><div class="card"><div class="card-h">Allowed portals</div><div class="card-b"><div style="display:flex;align-items:center;gap:12px;padding:8px 0;border-bottom:1px solid #f0f0f0"><span class="switch "></span><div style="flex:1">MCA (www.mca.gov.in)<div class="desc"></div></div></div><div style="display:flex;align-items:center;gap:12px;padding:8px 0;border-bottom:1px solid #f0f0f0"><span class="switch "></span><div style="flex:1">GST (services.gst.gov.in)<div class="desc"></div></div></div><div style="display:flex;align-items:center;gap:12px;padding:8px 0;border-bottom:1px solid #f0f0f0"><span class="switch "></span><div style="flex:1">Income Tax e-filing (eportal.incometax.gov.in)<div class="desc"></div></div></div><div style="display:flex;align-items:center;gap:12px;padding:8px 0;border-bottom:1px solid #f0f0f0"><span class="switch "></span><div style="flex:1">TRACES (www.tdscpc.gov.in)<div class="desc"></div></div></div><div style="display:flex;align-items:center;gap:12px;padding:8px 0;border-bottom:1px solid #f0f0f0"><span class="switch off"></span><div style="flex:1">Bank portals<div class="desc">Off until a named bank is approved (Q-07)</div></div></div></div></div><div class="card"><div class="card-h">Fixed by suite rules</div><div class="card-b small"><ul style="margin:0;padding-left:18px;line-height:1.9"><li>No captcha solving or captcha services: captcha, OTP, DSC, final submit and payment are human steps.</li><li>No stealth plugins, fingerprint spoofing or proxy rotation.</li><li>Read-only jobs only; playbooks with write steps are refused.</li><li>Portal passwords are never stored; sessions are encrypted and revocable.</li></ul></div></div><div class="card"><div class="card-h">Playbooks</div><div class="card-b kv small"><div class="k">Source</div><div>pracAgentChromeEX /api/playbooks</div><div class="k">Cached</div><div>14 valid, 1 refused (gst.gstr3b_file: write step)</div><div class="k">Last fetch</div><div>30-10-2026 13:00</div></div><div class="card-b" style="padding-top:0"><span class="btn">Refresh now</span></div></div></div></div><span class="btn btn-p">Save settings</span></div>
+<div class="foot">Mockscreen (static). Requirements: SET-01, RUN-02, RUN-04, FIL-03, SEC-01, PBK-01, PBK-03. Not built yet.</div>
+</div></div></body></html>

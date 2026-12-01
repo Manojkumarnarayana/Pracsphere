@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PracAgent for Chrome: mockscreens</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;font-size:14px;color:rgba(0,0,0,.88);background:#f5f5f5;line-height:1.57}
+.wrap{max-width:1100px;margin:0 auto;padding:24px 16px}
+h1{font-size:22px;margin:0 0 4px}h2{font-size:16px;margin:24px 0 10px}
+.muted{color:rgba(0,0,0,.45)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px}
+a.card{display:block;background:#fff;border:1px solid #f0f0f0;border-radius:8px;padding:12px 14px;color:inherit;text-decoration:none}
+a.card:hover{border-color:#1f4e79}
+.card b{display:block;color:#1f4e79}
+.ids{font-family:Consolas,monospace;font-size:12px;color:rgba(0,0,0,.65)}
+.note{background:#fffbe6;border:1px solid #ffe58f;border-radius:8px;padding:9px 12px;margin-top:12px}
+</style></head>
+<body><div class="wrap">
+<h1>PracAgent for Chrome: mockscreens</h1>
+<div class="muted">Spec v0.1, 2026-10-30. Static designs (Ant Design 6 look, Indian sample data, all names fictional). Requirement IDs: <code>spec/02-FUNCTIONAL-REQUIREMENTS.md</code>.</div>
+<div class="note">Human steps (captcha, OTP, DSC, final submit, payment) are always done by the person. The screens show where PracAgent stops and waits.</div>
+
+<h2>Extension side panel (400 px)</h2>
+<div class="grid">
+<a class="card" href="ext-signin.html"><b>1. Sign in / connect</b>Not connected; pairing through the console; what the extension can access.<div class="ids">EXT-02..05, SEC-01</div></a>
+<a class="card" href="ext-pick.html"><b>2. Pick company and form</b>Assigned run requests, entity search, forms for this portal, source and purpose.<div class="ids">SEL-01..04, PBK-05</div></a>
+<a class="card" href="ext-run-checklist.html"><b>3. Run checklist</b>"5 / 9 done", green ticks, a failed step with Retry / Done by hand.<div class="ids">RUN-02..05, RUN-07, RUN-10</div></a>
+<a class="card" href="ext-human-step.html"><b>4. Waiting for human</b>"Enter the captcha and click Continue", verify failed message.<div class="ids">HUM-01..03, HUM-05</div></a>
+<a class="card" href="ext-preview.html"><b>5. Field diff preview</b>Page value vs value to fill, same / differs / missing, PII masked until reveal.<div class="ids">FIL-01..03, FIL-07, PII-01..03</div></a>
+<a class="card" href="ext-results.html"><b>6. Results captured</b>SRN, challan, amount, files; confirm sends the webhook to PracROC.<div class="ids">RES-01..05</div></a>
+</div>
+
+<h2>Admin console (1440 px)</h2>
+<div class="grid">
+<a class="card" href="console-runs.html"><b>7. Runs</b>Filters, progress "n / total done", status, results.<div class="ids">CON-01, RUN-11</div></a>
+<a class="card" href="console-run-detail.html"><b>8. Run detail</b>Checklist with screenshots per step, results, webhook deliveries.<div class="ids">CON-02, RUN-05, RUN-09, RES-04</div></a>
+<a class="card" href="console-playbooks.html"><b>9. Playbooks library</b>Versions, review status, selector health, engines.<div class="ids">CON-03, PBK-05, PBK-06, PBK-08, PBK-09</div></a>
+<a class="card" href="console-playbook-editor.html"><b>10. Playbook editor</b>Outline, field mappings, lint blocking a submit click.<div class="ids">CON-04, PBK-02..04, PBK-07</div></a>
+<a class="card" href="console-portals.html"><b>11. Portals and permissions</b>Portals, extension permissions, sessions, connections, service keys.<div class="ids">CON-05, EXT-02, EXT-04, SEC-04, SRC-03</div></a>
+<a class="card" href="console-audit.html"><b>12. Audit log</b>Tenant-scoped actions including PII reveals with purpose.<div class="ids">CON-06, AUD-01..03, PII-04</div></a>
+</div>
+<p class="muted">PNG renders: <code>png/</code> (side panel 400x800, console 1440x900).</p>
+</div></body></html>

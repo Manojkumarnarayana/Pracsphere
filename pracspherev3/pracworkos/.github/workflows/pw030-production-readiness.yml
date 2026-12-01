@@ -1,0 +1,30 @@
+name: PW-030 Production Readiness
+
+on:
+  pull_request:
+    paths:
+      - 'pracworkos/backend/**'
+      - 'pracworkos/scripts/Verify-PW030.ps1'
+      - 'pracworkos/.github/workflows/pw030-production-readiness.yml'
+  push:
+    branches: [main]
+    paths:
+      - 'pracworkos/backend/**'
+
+jobs:
+  backend-readiness:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: pracworkos/backend
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - run: pip install -e '.[dev]'
+      - run: pytest tests/test_pw030_production_readiness.py
+      - run: python scripts/check_production_readiness.py
+        env:
+          PRACWORKOS_ENV: development
+          PRACWORKOS_RELEASE: ci

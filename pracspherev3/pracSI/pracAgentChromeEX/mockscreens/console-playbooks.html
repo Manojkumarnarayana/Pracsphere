@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=1440">
+<title>Console: playbooks</title>
+<style>
+*{box-sizing:border-box}
+:root{--p:#1f4e79;--p2:#e8f0f8;--ok:#52c41a;--okbg:#f6ffed;--okbd:#b7eb8f;--warn:#faad14;--warnbg:#fffbe6;--warnbd:#ffe58f;
+--err:#ff4d4f;--errbg:#fff2f0;--errbd:#ffccc7;--info:#1677ff;--infobg:#e6f4ff;--infobd:#91caff;--tx:rgba(0,0,0,.88);
+--tx2:rgba(0,0,0,.65);--tx3:rgba(0,0,0,.45);--bd:#d9d9d9;--bd2:#f0f0f0;--bg:#f5f5f5}
+body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,"Noto Sans",sans-serif;
+font-size:14px;color:var(--tx);background:var(--bg);line-height:1.5715}
+h1,h2,h3,h4,h5{margin:0 0 8px;font-weight:600;color:var(--tx)}
+h3{font-size:20px}h4{font-size:16px}h5{font-size:14px}
+a{color:var(--p);text-decoration:none}
+.muted{color:var(--tx3)}.sec{color:var(--tx2)}.small{font-size:12px}.mono{font-family:Consolas,"SFMono-Regular",Menlo,monospace;font-size:12px}
+.row{display:flex;gap:8px;align-items:center}.col{display:flex;flex-direction:column;gap:8px}.between{justify-content:space-between}
+.grow{flex:1}.wrap{flex-wrap:wrap}.gap12{gap:12px}.gap16{gap:16px}.mt8{margin-top:8px}.mt12{margin-top:12px}.mt16{margin-top:16px}
+.card{background:#fff;border:1px solid var(--bd2);border-radius:8px}
+.card-h{padding:10px 14px;border-bottom:1px solid var(--bd2);font-weight:600;display:flex;justify-content:space-between;align-items:center;gap:8px}
+.card-b{padding:12px 14px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;height:32px;padding:0 15px;border-radius:6px;border:1px solid var(--bd);
+background:#fff;color:var(--tx);font-size:14px;white-space:nowrap;cursor:pointer}
+.btn.sm{height:24px;padding:0 7px;font-size:12px;border-radius:4px}
+.btn.pri{background:var(--p);border-color:var(--p);color:#fff}
+.btn.danger{color:var(--err);border-color:var(--err)}
+.btn.link{border:0;background:none;color:var(--p);padding:0 4px}
+.btn.block{width:100%}.btn.dis{opacity:.45;cursor:not-allowed}
+.tag{display:inline-flex;align-items:center;gap:4px;height:22px;padding:0 7px;font-size:12px;border-radius:4px;border:1px solid var(--bd);
+background:#fafafa;color:var(--tx);white-space:nowrap}
+.tag.ok{background:var(--okbg);border-color:var(--okbd);color:#389e0d}
+.tag.warn{background:var(--warnbg);border-color:var(--warnbd);color:#d48806}
+.tag.err{background:var(--errbg);border-color:var(--errbd);color:#cf1322}
+.tag.info{background:var(--infobg);border-color:var(--infobd);color:#0958d9}
+.tag.pri{background:var(--p2);border-color:#a9c4de;color:var(--p)}
+.alert{border-radius:8px;padding:9px 12px;border:1px solid;display:flex;gap:8px;align-items:flex-start}
+.alert.info{background:var(--infobg);border-color:var(--infobd)}.alert.warn{background:var(--warnbg);border-color:var(--warnbd)}
+.alert.ok{background:var(--okbg);border-color:var(--okbd)}.alert.err{background:var(--errbg);border-color:var(--errbd)}
+.alert b{display:block}
+.ico{display:inline-flex;width:16px;height:16px;border-radius:50%;align-items:center;justify-content:center;font-size:11px;color:#fff;flex:none;font-weight:700}
+.ico.ok{background:var(--ok)}.ico.warn{background:var(--warn)}.ico.err{background:var(--err)}.ico.info{background:var(--info)}
+input.in,select.in,textarea.in{height:32px;border:1px solid var(--bd);border-radius:6px;padding:4px 11px;font-size:14px;width:100%;background:#fff;color:var(--tx);font-family:inherit}
+label.lb{font-size:13px;color:var(--tx2);display:block;margin-bottom:4px}
+table.t{width:100%;border-collapse:separate;border-spacing:0;font-size:13px;background:#fff}
+table.t th{background:#fafafa;text-align:left;font-weight:600;padding:8px 10px;border-bottom:1px solid var(--bd2);white-space:nowrap}
+table.t td{padding:8px 10px;border-bottom:1px solid var(--bd2);vertical-align:top}
+table.t tr.sel td{background:var(--p2)}
+.chk{display:inline-flex;width:16px;height:16px;border:1px solid var(--bd);border-radius:4px;background:#fff;align-items:center;justify-content:center;font-size:11px;color:#fff;flex:none}
+.chk.on{background:var(--p);border-color:var(--p)}
+.progress{height:8px;background:#f0f0f0;border-radius:4px;overflow:hidden}.progress i{display:block;height:100%;background:var(--ok)}
+.seg{display:inline-flex;background:#f0f0f0;border-radius:6px;padding:2px}.seg span{padding:2px 10px;border-radius:4px;font-size:13px}
+.seg span.on{background:#fff;box-shadow:0 1px 2px rgba(0,0,0,.08)}
+.kv{display:grid;grid-template-columns:auto 1fr;gap:4px 12px;font-size:13px;margin:0}.kv dt{color:var(--tx3)}.kv dd{margin:0}
+.divider{height:1px;background:var(--bd2);margin:10px 0}
+.steps{list-style:none;margin:0;padding:0}
+.step{display:flex;gap:10px;padding:9px 12px;border-bottom:1px solid var(--bd2);align-items:flex-start;background:#fff}
+.step:last-child{border-bottom:0}
+.step .st{width:18px;height:18px;border-radius:4px;border:1px solid var(--bd);display:flex;align-items:center;justify-content:center;font-size:12px;color:#fff;flex:none;margin-top:2px}
+.step.done .st,.step.hand .st{background:var(--ok);border-color:var(--ok)}
+.step.done,.step.hand{background:#fcfff8}
+.step.wait .st{background:var(--warn);border-color:var(--warn)}
+.step.wait{background:var(--warnbg)}
+.step.fail .st{background:var(--err);border-color:var(--err)}
+.step.fail{background:var(--errbg)}
+.step .tt{font-weight:500}
+.step .meta{font-size:12px;color:var(--tx3)}
+.typ{font-size:11px;padding:0 5px;border-radius:3px;background:#f0f0f0;color:var(--tx2);font-family:Consolas,monospace}
+.typ.human{background:#fff1b8;color:#ad6800}
+.panel{width:400px;height:100vh;min-height:600px;background:#fff;border-left:1px solid var(--bd);display:flex;flex-direction:column}
+.ph{height:48px;display:flex;align-items:center;gap:8px;padding:0 12px;border-bottom:1px solid var(--bd2);background:#fff}
+.logo{width:24px;height:24px;border-radius:6px;background:var(--p);color:#fff;font-weight:700;font-size:12px;display:flex;align-items:center;justify-content:center;flex:none}
+.pb{padding:12px;display:flex;flex-direction:column;gap:12px;flex:1;background:#fafafa;overflow-y:auto}
+.pf{padding:10px 12px;border-top:1px solid var(--bd2);background:#fff;display:flex;gap:8px}
+.avatar{width:24px;height:24px;border-radius:50%;background:#bfbfbf;color:#fff;font-size:11px;display:inline-flex;align-items:center;justify-content:center}
+.thumb{width:120px;height:72px;border-radius:4px;border:1px solid var(--bd2);background:repeating-linear-gradient(135deg,#f5f5f5 0 8px,#fafafa 8px 16px);
+display:flex;align-items:flex-end;padding:4px;font-size:10px;color:var(--tx3)}
+.mask{background:#262626;color:#262626;border-radius:2px;padding:0 2px}
+.app{display:flex;min-height:900px;width:1440px}
+.sider{width:220px;background:#fff;border-right:1px solid rgba(0,0,0,.06);flex:none}
+.sider .brand{height:56px;display:flex;align-items:center;padding:0 20px;font-weight:700;font-size:16px;gap:8px}
+.menu{list-style:none;padding:4px 8px;margin:0}.menu li{height:40px;display:flex;align-items:center;gap:10px;padding:0 16px;border-radius:8px;margin:4px 0;color:var(--tx)}
+.menu li.on{background:var(--p2);color:var(--p);font-weight:500}
+.main{flex:1;display:flex;flex-direction:column;min-width:0}
+.hdr{height:56px;background:#fff;border-bottom:1px solid rgba(0,0,0,.06);display:flex;align-items:center;padding:0 16px;gap:12px}
+.content{padding:20px;display:flex;flex-direction:column;gap:16px}
+.crumb{font-size:13px;color:var(--tx3)}
+.filters{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.filters .in{width:auto}
+.stat{background:#fff;border:1px solid var(--bd2);border-radius:8px;padding:12px 16px;flex:1}
+.stat .n{font-size:24px;font-weight:600}
+.tabs{display:flex;gap:24px;border-bottom:1px solid var(--bd2);padding:0 4px}.tabs span{padding:10px 0;color:var(--tx2)}
+.tabs span.on{color:var(--p);border-bottom:2px solid var(--p);font-weight:500}
+</style></head>
+<body><div class="app"><div class="sider"><div class="brand"><div class="logo">PA</div>PracAgent</div><ul class="menu"><li class=""><span>&#9654;</span>Runs</li><li class="on"><span>&#9776;</span>Playbooks</li><li class=""><span>&#9673;</span>Portals &amp; permissions</li><li class=""><span>&#9998;</span>Audit log</li></ul></div>
+<div class="main"><div class="hdr"><span class="muted">&#9776;</span><span class="crumb">Playbooks</span><div class="grow"></div>
+<span class="row"><span class="avatar" style="background:#5b8c5a">KR</span>Kiran Rao <span class="muted small">manager</span></span></div>
+<div class="content">
+<div class="row between"><h3 style="margin:0">Playbooks</h3><div class="row"><span class="btn">Import JSON</span><span class="btn pri">New playbook</span></div></div>
+<div class="alert info"><span class="ico info">i</span><div class="small">Playbooks are versioned data. pracBrowser reads published versions marked <span class="typ">browser</span> through <span class="mono">GET /api/playbooks</span> and stops at every human step.</div></div>
+<div class="filters"><input class="in" style="width:280px" placeholder="Key, form or title"><select class="in" style="width:140px"><option>All portals</option></select><select class="in" style="width:200px"><option>Any review status</option></select><span class="seg"><span class="on">Active</span><span>Retired</span></span></div>
+<div class="card" style="overflow:hidden"><table class="t"><tr><th>Key</th><th>Portal</th><th>Form</th><th>Version</th><th>Status</th><th>Review</th><th>Selector health (30 days)</th><th>Engines</th><th>Changed</th></tr>
+<tr><td class='mono'><a>mca.inc22</a></td><td>MCA</td><td><b>INC-22</b></td><td>v4</td><td><span class='tag ok'>published</span></td><td><span class="tag ok">reviewed</span></td><td><span class='tag ok'>98% (412/420)</span></td><td><span class='typ'>extension</span></td><td class='small'>21-10-2026</td></tr><tr><td class='mono'><a>mca.sh7</a></td><td>MCA</td><td><b>SH-7</b></td><td>v2</td><td><span class='tag ok'>published</span></td><td><span class="tag ok">reviewed</span></td><td><span class='tag ok'>100% (96/96)</span></td><td><span class='typ'>extension</span></td><td class='small'>12-10-2026</td></tr><tr><td class='mono'><a>mca.mgt7</a></td><td>MCA</td><td><b>MGT-7</b></td><td>v3</td><td><span class='tag ok'>published</span></td><td><span class="tag ok">reviewed</span></td><td><span class='tag ok'>95% (188/198)</span></td><td><span class='typ'>extension</span> <span class='typ'>browser</span></td><td class='small'>21-10-2026</td></tr><tr><td class='mono'><a>mca.aoc4</a></td><td>MCA</td><td><b>AOC-4</b></td><td>v1</td><td><span class='tag ok'>published</span></td><td><span class="tag warn">pending professional review</span></td><td><span class='tag err'>81% (130/160)</span></td><td><span class='typ'>extension</span></td><td class='small'>29-10-2026</td></tr><tr><td class='mono'><a>mca.dir3kyc.web</a></td><td>MCA</td><td><b>DIR-3 KYC (web)</b></td><td>v3</td><td><span class='tag ok'>published</span></td><td><span class="tag ok">reviewed</span></td><td><span class='tag ok'>100% (54/54)</span></td><td><span class='typ'>extension</span></td><td class='small'>02-10-2026</td></tr><tr><td class='mono'><a>mca.dir3kyc.eform</a></td><td>MCA</td><td><b>DIR-3 KYC e-form</b></td><td>v2</td><td><span class='tag ok'>published</span></td><td><span class="tag warn">pending professional review</span></td><td><span class='tag ok'>93% (70/75)</span></td><td><span class='typ'>extension</span></td><td class='small'>27-10-2026</td></tr><tr><td class='mono'><a>gst.reg01</a></td><td>GST</td><td><b>GST REG-01</b></td><td>v2 + draft v3</td><td><span class='tag ok'>published</span></td><td><span class="tag ok">reviewed</span></td><td><span class='tag err'>88% (220/250)</span></td><td><span class='typ'>extension</span> <span class='typ'>browser</span></td><td class='small'>30-10-2026</td></tr></table></div>
+<div class="alert warn"><span class="ico warn">!</span><div class="small"><b>gst.reg01 v2: 30 selector misses since 29-10-2026</b>Page signature "Part B / Business details" failed in 4 runs (portal_changed). Draft v3 has new selectors and is waiting for publish.</div></div>
+</div></div></div></body></html>

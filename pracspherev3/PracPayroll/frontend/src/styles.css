@@ -1,0 +1,26 @@
+body {
+  margin: 0;
+  background: var(--pr-bg);
+  color: var(--pr-text);
+  font-family: var(--pr-font);
+  font-size: var(--pr-text-base);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Command Center (pages/CommandCenterPage.tsx): compact lists inside SectionCards; tokens only. */
+.cc-actions, .cc-calendar, .cc-activity, .cc-checks { list-style: none; margin: 0; padding: 0; }
+.cc-actions > li, .cc-calendar > li, .cc-activity > li {
+  display: flex; align-items: flex-start; gap: var(--pr-space-3); padding: var(--pr-space-2) 0; border-bottom: 1px solid var(--pr-border);
+}
+.cc-actions > li:last-child, .cc-calendar > li:last-child, .cc-activity > li:last-child { border-bottom: 0; }
+.cc-actions__company { font-weight: 600; font-size: var(--pr-text-sm); }
+.cc-actions__note { color: var(--pr-orange-fg); font-size: var(--pr-text-xs); margin-top: 2px; }
+.cc-calendar__date { flex: 0 0 92px; white-space: nowrap; padding-top: 1px; color: var(--pr-text-secondary); font-size: var(--pr-text-sm); font-variant-numeric: tabular-nums; }
+.cc-activity > li { font-size: var(--pr-text-sm); }
+.cc-footnote { margin-top: var(--pr-space-3); color: var(--pr-text-muted); font-size: var(--pr-text-xs); }
+.cc-checks > li { display: flex; align-items: center; gap: var(--pr-space-2); padding: 3px 0; font-size: var(--pr-text-sm); }
+.cc-tick { color: var(--pr-green); }
+.cc-open { color: var(--pr-text-muted); }
+.cc-activity__when { flex: 0 0 130px; white-space: nowrap; color: var(--pr-text-secondary); font-variant-numeric: tabular-nums; }
+.cc-toolbar { overflow-x: auto; padding-bottom: var(--pr-space-2); margin-bottom: var(--pr-space-1); }
+.cc-toolbar--flush { padding: 0 var(--pr-space-4) var(--pr-space-3); margin: 0; }

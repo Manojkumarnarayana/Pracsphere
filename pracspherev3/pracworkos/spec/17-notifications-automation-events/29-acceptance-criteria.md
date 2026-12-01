@@ -1,0 +1,31 @@
+﻿# Notifications, Automation & Events Acceptance Criteria
+
+SPEC-023 is complete when:
+
+- Domain Events are defined,
+- Event Envelope is defined,
+- Event Registry is defined,
+- Transactional Outbox is defined,
+- Consumer Inbox/idempotency is defined,
+- Notification model is defined,
+- channels are defined,
+- preferences are defined,
+- templates are defined,
+- dedupe/group/digest behavior is defined,
+- Reminder model is defined,
+- Scheduler is defined,
+- Automation Definitions are defined,
+- triggers are defined,
+- conditions are defined,
+- actions are defined,
+- Automation Runs are defined,
+- retry/idempotency is defined,
+- loop prevention is defined,
+- rate limits/quotas are defined,
+- failure/dead-letter/recovery is defined,
+- permissions/execution identity are defined,
+- API requirements are defined,
+- mobile behavior is defined,
+- observability is defined,
+- retention is defined,
+- administration is defined.

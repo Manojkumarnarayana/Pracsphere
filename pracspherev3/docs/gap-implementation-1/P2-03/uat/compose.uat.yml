@@ -1,0 +1,43 @@
+# Pass A throwaway dependencies for gap1 P2-03 (UAT fixtures only, never production data).
+#   cd D:\pracspherev3-gap1\p2-03\docs\gap-implementation-1\P2-03\uat; docker compose -p gap1p203 -f compose.uat.yml up -d
+#   ... run the UAT ... then: docker compose -p gap1p203 -f compose.uat.yml down -v
+# Loopback ports 47601-47603 only; the network is pinned to a small unused subnet (host address pools are exhausted).
+name: gap1p203
+
+services:
+  postgres:
+    image: postgres:16
+    environment:
+      POSTGRES_DB: pracroc_uat
+      POSTGRES_USER: pracroc_uat
+      POSTGRES_PASSWORD: uat-only-not-secret
+    ports:
+      - "127.0.0.1:47601:5432"
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U pracroc_uat -d pracroc_uat"]
+      interval: 3s
+      timeout: 3s
+      retries: 30
+    networks: [uat]
+
+  redis:
+    image: redis:7-alpine
+    ports:
+      - "127.0.0.1:47602:6379"
+    networks: [uat]
+
+  minio:
+    image: bitnamilegacy/minio:latest
+    environment:
+      MINIO_ROOT_USER: uatminio
+      MINIO_ROOT_PASSWORD: uat-only-not-secret
+      MINIO_DEFAULT_BUCKETS: pracroc-uat
+    ports:
+      - "127.0.0.1:47603:9000"
+    networks: [uat]
+
+networks:
+  uat:
+    ipam:
+      config:
+        - subnet: 10.247.123.0/28

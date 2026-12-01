@@ -1,0 +1,24 @@
+/* PracSphere suite design system (pracappsdesign, RULE 4). Light mode only, as the suite.
+ * This page is embedded in the Go binary and its CSP allows same-origin styles only, so it cannot load an app's
+ * tokens.css: the --pr-* values below are copied from pracappsdesign/src/tokens.css and checked by
+ * `python pracappsdesign/scripts/sync.py check` (MIRRORS). Change them only together with tokens.css. */
+:root{color-scheme:light;
+--pr-bg:#f5f7fb;--pr-surface:#ffffff;--pr-border-strong:#d9e0ec;--pr-text:#0f172a;--pr-text-muted:#5f6f85;
+--pr-primary:#1463ff;--pr-primary-strong:#0f52d9;--pr-primary-soft:#e8f0ff;
+--bg:var(--pr-bg);--card:var(--pr-surface);--fg:var(--pr-text);--muted:var(--pr-text-muted);--line:var(--pr-border-strong);--accent:var(--pr-primary)}
+*{box-sizing:border-box}body{margin:0;min-height:100vh;display:grid;place-items:center;background:var(--bg);color:var(--fg);font:15px/1.5 system-ui,sans-serif;padding:16px}
+.card{width:100%;max-width:400px;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:28px}
+h1{font-size:20px;margin:0 0 4px}.sub,.hint{color:var(--muted);margin:0 0 16px}.hint{font-size:13px}
+label{display:block;font-weight:600;margin:12px 0 4px}input{width:100%;padding:9px 10px;border:1px solid var(--line);border-radius:6px;background:transparent;color:inherit;font:inherit}
+button{width:100%;padding:10px;border:0;border-radius:6px;background:var(--accent);color:var(--card);font:inherit;font-weight:600;cursor:pointer}button:disabled{opacity:.6}
+#msg{min-height:1.5em;margin:12px 0 0;color:var(--muted)}
+.brand{display:flex;align-items:center;gap:10px;font-weight:700;font-size:17px;margin:0 0 18px}
+.logo{display:grid;place-items:center;width:32px;height:32px;border-radius:8px;background:var(--accent);color:#fff;font-weight:800}
+.links{margin:14px 0 0;text-align:center;font-size:14px}.links a{color:var(--accent);text-decoration:none}.links a:hover{text-decoration:underline}
+.pw-wrap{position:relative}.pw-wrap input{padding-right:42px}
+.pw-toggle{position:absolute;top:50%;right:4px;transform:translateY(-50%);width:34px;height:30px;padding:0;display:grid;place-items:center;background:transparent;color:var(--muted);border-radius:5px;font-weight:400}
+.pw-toggle:hover{color:var(--fg);background:var(--line)}.pw-toggle:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
+input::-ms-reveal,input::-ms-clear{display:none}
+form button[type=submit]{margin-top:16px}
+button[type=submit]:hover:not(:disabled){background:var(--pr-primary-strong)}
+.pw-toggle:hover{background:var(--pr-primary-soft)}

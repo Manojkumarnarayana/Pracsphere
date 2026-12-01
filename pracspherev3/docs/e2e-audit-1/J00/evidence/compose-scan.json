@@ -1,0 +1,1925 @@
+{
+ "PracAuth": {
+  "name": "pracauth",
+  "files": [
+   "PracAuth\\docker-compose.yml",
+   "PracAuth\\docker-compose.override.yml"
+  ],
+  "services": {
+   "postgres": {
+    "image": "postgres:17",
+    "ports": [
+     "127.0.0.1:${PRACAUTH_DB_PORT:-6001}:5432"
+    ]
+   },
+   "redis": {
+    "image": "redis:7-alpine",
+    "ports": [
+     "127.0.0.1:${PRACAUTH_REDIS_PORT:-6002}:6379"
+    ]
+   },
+   "migrate": {
+    "image": "postgres:17"
+   },
+   "api": {
+    "image": "pracauth/api:latest",
+    "ports": [
+     "127.0.0.1:${PRACAUTH_API_PORT:-8001}:8001"
+    ],
+    "build": true,
+    "env_hosts": {
+     "DATABASE_URL": "postgres://pracauth:${POSTGRES_PASSWORD}@postgres:5432/pracauth?sslmode=disable"
+    },
+    "env_file": [
+     {
+      "path": ".env.docker",
+      "required": true
+     }
+    ]
+   }
+  },
+  "host_refs": [],
+  "external_nets": [
+   "pracsphere"
+  ],
+  "external_vols": []
+ },
+ "Prac2FA": {
+  "name": "prac2fa",
+  "files": [
+   "Prac2FA\\docker-compose.stack.yml"
+  ],
+  "services": {
+   "postgres": {
+    "image": "postgres:17",
+    "ports": [
+     "127.0.0.1:${PRAC2FA_DB_PORT:-6601}:5432"
+    ]
+   },
+   "redis": {
+    "image": "redis:7-alpine",
+    "ports": [
+     "127.0.0.1:${PRAC2FA_REDIS_PORT:-6602}:6379"
+    ]
+   },
+   "migrate": {
+    "image": "postgres:17"
+   },
+   "api": {
+    "image": "prac2fa/api:latest",
+    "ports": [
+     "127.0.0.1:${PRAC2FA_API_PORT:-8601}:8082"
+    ],
+    "build": true,
+    "env_hosts": {
+     "DATABASE_URL": "postgres://prac2fa:${POSTGRES_PASSWORD:-prac2fa_dev}@postgres:5432/prac2fa?sslmode=disable",
+     "HOSTED_AUTH_ORIGIN": "${WEB_ORIGIN:-http://localhost:5601}"
+    },
+    "env_file": [
+     {
+      "path": ".env.docker",
+      "required": true
+     }
+    ]
+   },
+   "worker": {
+    "image": "prac2fa/worker:latest",
+    "build": true,
+    "env_hosts": {
+     "DATABASE_URL": "postgres://prac2fa:${POSTGRES_PASSWORD:-prac2fa_dev}@postgres:5432/prac2fa?sslmode=disable",
+     "HOSTED_AUTH_ORIGIN": "${WEB_ORIGIN:-http://localhost:5601}"
+    },
+    "env_file": [
+     {
+      "path": ".env.docker",
+      "required": true
+     }
+    ]
+   },
+   "web": {
+    "image": "prac2fa/web:latest",
+    "ports": [
+     "127.0.0.1:${PRAC2FA_WEB_PORT:-5601}:5182"
+    ],
+    "build": true,
+    "env_hosts": {
+     "HOSTED_AUTH_ORIGIN": "${WEB_ORIGIN:-http://localhost:5601}"
+    }
+   }
+  },
+  "host_refs": [],
+  "external_nets": [
+   "pracsphere"
+  ],
+  "external_vols": []
+ },
+ "PracHub": {
+  "name": "prachub",
+  "files": [
+   "PracHub\\docker-compose.yml"
+  ],
+  "services": {
+   "db": {
+    "image": "postgres:16-alpine",
+    "ports": [
+     "127.0.0.1:${PRACHUB_DB_PORT:-6931}:5432"
+    ]
+   },
+   "migrate": {
+    "build": true,
+    "env_hosts": {
+     "DATABASE_URL": "postgresql+psycopg://prachub:${PRACHUB_DB_PASSWORD}@db:5432/prachub"
+    },
+    "env_file": ".env.docker"
+   },
+   "api": {
+    "build": true,
+    "env_hosts": {
+     "DATABASE_URL": "postgresql+psycopg://prachub:${PRACHUB_DB_PASSWORD}@db:5432/prachub"
+    },
+    "env_file": ".env.docker"
+   },
+   "worker": {
+    "build": true,
+    "env_hosts": {
+     "DATABASE_URL": "postgresql+psycopg://prachub:${PRACHUB_DB_PASSWORD}@db:5432/prachub"
+    },
+    "env_file": ".env.docker"
+   },
+   "web": {
+    "ports": [
+     "127.0.0.1:${PRACHUB_WEB_PORT:-5930}:80"
+    ],
+    "build": true
+   }
+  },
+  "host_refs": [],
+  "external_nets": [
+   "pracsphere"
+  ],
+  "external_vols": []
+ },
+ "PracDevOps": {
+  "name": "pracdevops",
+  "files": [
+   "PracDevOps\\docker-compose.yml"
+  ],
+  "services": {
+   "db": {
+    "image": "postgres:16-alpine",
+    "ports": [
+     "127.0.0.1:${PRACDEVOPS_DB_PORT:-6941}:5432"
+    ]
+   },
+   "web": {
+    "ports": [
+     "127.0.0.1:${PRACDEVOPS_WEB_PORT:-5940}:80"
+    ],
+    "build": true
+   }
+  },
+  "host_refs": [
+   "host.docker.internal:host"
+  ],
+  "external_nets": [],
+  "external_vols": []
+ },
+ "pracROC": {
+  "name": "pracroc",
+  "files": [
+   "pracROC\\docker-compose.yml"
+  ],
+  "services": {
+   "migrate": {
+    "image": "pracroc/backend:latest",
+    "build": true,
+    "env_hosts": {
+     "DATABASE_URL": "postgresql+psycopg://pracroc:${PRACROC_POSTGRES_PASSWORD:-pracroc}@postgres:5432/pracroc",
+     "REDIS_URL": "redis://redis:6379/0",
+     "INTEGRATION_EVENTS_REDIS_URL": "redis://redis:6379/0",
+     "FRONTEND_BASE_URL": "${FRONTEND_BASE_URL:-https://pracroc.db2.in}",
+     "PRACROC_PLUGIN_PUBLIC_URL": "${PRACROC_PLUGIN_PUBLIC_URL:-https://pracroc.db2.in}"
+    },
+    "env_file": [
+     {
+      "path": ".env",
+      "required": false
+     }
+    ]
+   },
+   "api": {
+    "image": "pracroc/backend:latest",
+    "build": true,
+    "env_hosts": {
+     "DATABASE_URL": "postgresql+psycopg://pracroc:${PRACROC_POSTGRES_PASSWORD:-pracroc}@postgres:5432/pracroc",
+     "REDIS_URL": "redis://redis:6379/0",
+     "INTEGRATION_EVENTS_REDIS_URL": "redis://redis:6379/0",
+     "FRONTEND_BASE_URL": "${FRONTEND_BASE_URL:-https://pracroc.db2.in}",
+     "PRACROC_PLUGIN_PUBLIC_URL": "${PRACROC_PLUGIN_PUBLIC_URL:-https://pracroc.db2.in}"
+    },
+    "env_file": [
+     {
+      "path": ".env",
+      "required": false
+     }
+    ]
+   },
+   "connector": {
+    "image": "pracroc/backend:latest",
+    "build": true,
+    "env_hosts": {
+     "DATABASE_URL": "postgresql+psycopg://pracroc:${PRACROC_POSTGRES_PASSWORD:-pracroc}@postgres:5432/pracroc",
+     "REDIS_URL": "redis://redis:6379/0",
+     "INTEGRATION_EVENTS_REDIS_URL": "redis://redis:6379/0",
+     "FRONTEND_BASE_URL": "${FRONTEND_BASE_URL:-https://pracroc.db2.in}",
+     "PRACROC_PLUGIN_PUBLIC_URL": "${PRACROC_PLUGIN_PUBLIC_URL:-https://pracroc.db2.in}"
+    },
+    "env_file": [
+     {
+      "path": ".env",
+      "required": false
+     }
+    ]
+   },
+   "relay": {
+    "image": "pracroc/backend:latest",
+    "build": true,
+    "env_hosts": {
+     "DATABASE_URL": "postgresql+psycopg://pracroc:${PRACROC_POSTGRES_PASSWORD:-pracroc}@postgres:5432/pracroc",
+     "REDIS_URL": "redis://redis:6379/0",
+     "INTEGRATION_EVENTS_REDIS_URL": "redis://redis:6379/0",
+     "FRONTEND_BASE_URL": "${FRONTEND_BASE_URL:-https://pracroc.db2.in}",
+     "PRACROC_PLUGIN_PUBLIC_URL": "${PRACROC_PLUGIN_PUBLIC_URL:-https://pracroc.db2.in}"
+    },
+    "env_file": [
+     {
+      "path": ".env",
+      "required": false
+     }
+    ]
+   },
+   "scheduler": {
+    "image": "pracroc/backend:latest",
+    "build": true,
+    "env_hosts": {
+     "DATABASE_URL": "postgresql+psycopg://pracroc:${PRACROC_POSTGRES_PASSWORD:-pracroc}@postgres:5432/pracroc",
+     "REDIS_URL": "redis://redis:6379/0",
+     "INTEGRATION_EVENTS_REDIS_URL": "redis://redis:6379/0",
+     "FRONTEND_BASE_URL": "${FRONTEND_BASE_URL:-https://pracroc.db2.in}",
+     "PRACROC_PLUGIN_PUBLIC_URL": "${PRACROC_PLUGIN_PUBLIC_URL:-https://pracroc.db2.in}"
+    },
+    "env_file": [
+     {
+      "path": ".env",
+      "required": false
+     }
+    ]
+   },
+   "platform-sender": {
+    "image": "pracroc/backend:latest",
+    "build": true,
+    "env_hosts": {
+     "DATABASE_URL": "postgresql+psycopg://pracroc:${PRACROC_POSTGRES_PASSWORD:-pracroc}@postgres:5432/pracroc",
+     "REDIS_URL": "redis://redis:6379/0",
+     "INTEGRATION_EVENTS_REDIS_URL": "redis://redis:6379/0",
+     "FRONTEND_BASE_URL": "${FRONTEND_BASE_URL:-https://pracroc.db2.in}",
+     "PRACROC_PLUGIN_PUBLIC_URL": "${PRACROC_PLUGIN_PUBLIC_URL:-https://pracroc.db2.in}"
+    },
+    "env_file": [
+     {
+      "path": ".env",
+      "required": false
+     }
+    ]
+   },
+   "web": {
+    "image": "pracroc/web:latest",
+    "ports": [
+     "127.0.0.1:${PRACROC_WEB_PORT:-5110}:8080"
+    ],
+    "build": true
+   }
+  },
+  "host_refs": [],
+  "external_nets": [
+   "pracsphere"
+  ],
+  "external_vols": []
+ },
+ "pracworkos": {
+  "name": "pracworkos",
+  "files": [
+   "pracworkos\\docker-compose.yml"
+  ],
+  "services": {
+   "postgres": {
+    "image": "postgres:17",
+    "ports": [
+     "127.0.0.1:${PRACWORKOS_DB_PORT:-6201}:5432"
+    ]
+   },
+   "redis": {
+    "image": "redis:7",
+    "ports": [
+     "127.0.0.1:${PRACWORKOS_REDIS_PORT:-6202}:6379"
+    ]
+   },
+   "migrate": {
+    "image": "pracworkos/backend:latest",
+    "build": true,
+    "env_hosts": {
+     "DATABASE_URL": "postgresql+psycopg://${POSTGRES_USER:-pracworkos}:${POSTGRES_PASSWORD:-pracworkos}@postgres:5432/${POSTGRES_DB:-pracworkos}",
+     "MIGRATION_DATABASE_URL": "postgresql+psycopg://${POSTGRES_USER:-pracworkos}:${POSTGRES_PASSWORD:-pracworkos}@postgres:5432/${POSTGRES_DB:-pracworkos}",
+     "REDIS_URL": "redis://redis:6379/0",
+     "SECURITY_TRUSTED_ORIGINS": "${SECURITY_TRUSTED_ORIGINS:-http://localhost:5210,http://127.0.0.1:5210}",
+     "PRACWORKOS_PUBLIC_WEB_URL": "${PRACWORKOS_PUBLIC_WEB_URL:-https://workos.db2.in}"
+    },
+    "env_file": [
+     {
+      "path": ".env.docker",
+      "required": false
+     }
+    ]
+   },
+   "api": {
+    "image": "pracworkos/backend:latest",
+    "build": true,
+    "env_hosts": {
+     "DATABASE_URL": "postgresql+psycopg://${POSTGRES_USER:-pracworkos}:${POSTGRES_PASSWORD:-pracworkos}@postgres:5432/${POSTGRES_DB:-pracworkos}",
+     "MIGRATION_DATABASE_URL": "postgresql+psycopg://${POSTGRES_USER:-pracworkos}:${POSTGRES_PASSWORD:-pracworkos}@postgres:5432/${POSTGRES_DB:-pracworkos}",
+     "REDIS_URL": "redis://redis:6379/0",
+     "SECURITY_TRUSTED_ORIGINS": "${SECURITY_TRUSTED_ORIGINS:-http://localhost:5210,http://127.0.0.1:5210}",
+     "PRACWORKOS_PUBLIC_WEB_URL": "${PRACWORKOS_PUBLIC_WEB_URL:-https://workos.db2.in}"
+    },
+    "env_file": [
+     {
+      "path": ".env.docker",
+      "required": false
+     }
+    ]
+   },
+   "worker": {
+    "image": "pracworkos/backend:latest",
+    "build": true,
+    "env_hosts": {
+     "DATABASE_URL": "postgresql+psycopg://${POSTGRES_USER:-pracworkos}:${POSTGRES_PASSWORD:-pracworkos}@postgres:5432/${POSTGRES_DB:-pracworkos}",
+     "MIGRATION_DATABASE_URL": "postgresql+psycopg://${POSTGRES_USER:-pracworkos}:${POSTGRES_PASSWORD:-pracworkos}@postgres:5432/${POSTGRES_DB:-pracworkos}",
+     "REDIS_URL": "redis://redis:6379/0",
+     "SECURITY_TRUSTED_ORIGINS": "${SECURITY_TRUSTED_ORIGINS:-http://localhost:5210,http://127.0.0.1:5210}",
+     "PRACWORKOS_PUBLIC_WEB_URL": "${PRACWORKOS_PUBLIC_WEB_URL:-https://workos.db2.in}"
+    },
+    "env_file": [
+     {
+      "path": ".env.docker",
+      "required": false
+     }
+    ]
+   },
+   "web": {
+    "image": "pracworkos/web:latest",
+    "ports": [
+     "127.0.0.1:${PRACWORKOS_WEB_PORT:-5210}:8080"
+    ],
+    "build": true
+   }
+  },
+  "host_refs": [],
+  "external_nets": [
+   "pracsphere"
+  ],
+  "external_vols": []
+ },
+ "pracfinance": {
+  "name": "pracfinance",
+  "files": [
+   "pracfinance/infra/docker\\docker-compose.yml"
+  ],
+  "services": {
+   "db": {
+    "image": "postgres:16",
+    "ports": [
+     "127.0.0.1:${PRACFINANCE_DB_PORT:-6401}:5432"
+    ]
+   },
+   "migrate": {
+    "image": "postgres:16"
+   },
+   "api": {
+    "image": "pracfinance-backend",
+    "build": true,
+    "env_hosts": {
+     "PRACFINANCE_DATABASE_URL": "postgresql+asyncpg://${POSTGRES_USER:-pracfinance}:${POSTGRES_PASSWORD:-pracfinance}@db:5432/${POSTGRES_DB:-pracfinance}",
+     "PRACFINANCE_PUBLIC_BASE_URL": "${PRACFINANCE_PUBLIC_BASE_URL:-http://localhost:5410}",
+     "PRACFINANCE_PRACAI_URL": "${PRACFINANCE_PRACAI_URL:-http://pracai-api:8000}",
+     "PRACFINANCE_HUB_URL": "${PRACFINANCE_HUB_URL:-http://prachub-api:8000}"
+    }
+   },
+   "worker": {
+    "image": "pracfinance-backend",
+    "env_hosts": {
+     "PRACFINANCE_DATABASE_URL": "postgresql+asyncpg://${POSTGRES_USER:-pracfinance}:${POSTGRES_PASSWORD:-pracfinance}@db:5432/${POSTGRES_DB:-pracfinance}",
+     "PRACFINANCE_PUBLIC_BASE_URL": "${PRACFINANCE_PUBLIC_BASE_URL:-http://localhost:5410}",
+     "PRACFINANCE_PRACAI_URL": "${PRACFINANCE_PRACAI_URL:-http://pracai-api:8000}",
+     "PRACFINANCE_HUB_URL": "${PRACFINANCE_HUB_URL:-http://prachub-api:8000}"
+    }
+   },
+   "notification-worker": {
+    "image": "pracfinance-backend",
+    "env_hosts": {
+     "PRACFINANCE_DATABASE_URL": "postgresql+asyncpg://${POSTGRES_USER:-pracfinance}:${POSTGRES_PASSWORD:-pracfinance}@db:5432/${POSTGRES_DB:-pracfinance}",
+     "PRACFINANCE_PUBLIC_BASE_URL": "${PRACFINANCE_PUBLIC_BASE_URL:-http://localhost:5410}",
+     "PRACFINANCE_PRACAI_URL": "${PRACFINANCE_PRACAI_URL:-http://pracai-api:8000}",
+     "PRACFINANCE_HUB_URL": "${PRACFINANCE_HUB_URL:-http://prachub-api:8000}"
+    }
+   },
+   "hub-sender": {
+    "image": "pracfinance-backend",
+    "env_hosts": {
+     "PRACFINANCE_DATABASE_URL": "postgresql+asyncpg://${POSTGRES_USER:-pracfinance}:${POSTGRES_PASSWORD:-pracfinance}@db:5432/${POSTGRES_DB:-pracfinance}",
+     "PRACFINANCE_PUBLIC_BASE_URL": "${PRACFINANCE_PUBLIC_BASE_URL:-http://localhost:5410}",
+     "PRACFINANCE_PRACAI_URL": "${PRACFINANCE_PRACAI_URL:-http://pracai-api:8000}",
+     "PRACFINANCE_HUB_URL": "${PRACFINANCE_HUB_URL:-http://prachub-api:8000}"
+    }
+   },
+   "hrms-sender": {
+    "image": "pracfinance-backend",
+    "env_hosts": {
+     "PRACFINANCE_DATABASE_URL": "postgresql+asyncpg://${POSTGRES_USER:-pracfinance}:${POSTGRES_PASSWORD:-pracfinance}@db:5432/${POSTGRES_DB:-pracfinance}",
+     "PRACFINANCE_PUBLIC_BASE_URL": "${PRACFINANCE_PUBLIC_BASE_URL:-http://localhost:5410}",
+     "PRACFINANCE_PRACAI_URL": "${PRACFINANCE_PRACAI_URL:-http://pracai-api:8000}",
+     "PRACFINANCE_HUB_URL": "${PRACFINANCE_HUB_URL:-http://prachub-api:8000}"
+    }
+   },
+   "web": {
+    "image": "pracfinance-web",
+    "ports": [
+     "127.0.0.1:${PRACFINANCE_WEB_PORT:-5410}:80"
+    ],
+    "build": true
+   }
+  },
+  "host_refs": [],
+  "external_nets": [
+   "pracsphere"
+  ],
+  "external_vols": []
+ },
+ "PracSupport": {
+  "name": "pracsupport",
+  "files": [
+   "PracSupport\\docker-compose.yml"
+  ],
+  "services": {
+   "postgres": {
+    "image": "postgres:16"
+   },
+   "backend": {
+    "image": "pracsupport/pracsupport-backend:latest",
+    "build": true,
+    "env_hosts": {
+     "PRACSUPPORT_POSTGRES_URL": "postgresql+asyncpg://pracsupport:${PRACSUPPORT_POSTGRES_PASSWORD}@postgres:5432/pracsupport"
+    },
+    "env_file": [
+     "./backend/.env"
+    ]
+   },
+   "frontend": {
+    "image": "pracsupport/pracsupport-frontend:latest",
+    "ports": [
+     "127.0.0.1:${PRACSUPPORT_UI_PORT:-5510}:8080"
+    ],
+    "build": true,
+    "env_hosts": {
+     "BACKEND_URL": "http://backend:8200"
+    }
+   }
+  },
+  "host_refs": [],
+  "external_nets": [
+   "pracsphere"
+  ],
+  "external_vols": []
+ },
+ "PracGST": {
+  "name": "pracgst",
+  "files": [
+   "PracGST\\docker-compose.yml"
+  ],
+  "services": {
+   "db": {
+    "image": "postgres:16-alpine",
+    "env_file": [
+     {
+      "path": ".env.docker",
+      "required": true
+     }
+    ]
+   },
+   "migrate": {
+    "image": "pracgst/api:latest",
+    "build": true,
+    "env_file": [
+     {
+      "path": ".env.docker",
+      "required": true
+     }
+    ]
+   },
+   "api": {
+    "image": "pracgst/api:latest",
+    "build": true,
+    "env_file": [
+     {
+      "path": ".env.docker",
+      "required": false
+     }
+    ]
+   },
+   "worker": {
+    "image": "pracgst/api:latest",
+    "env_file": [
+     {
+      "path": ".env.docker",
+      "required": false
+     }
+    ]
+   },
+   "web": {
+    "image": "pracgst/web:latest",
+    "ports": [
+     "127.0.0.1:${PRACGST_WEB_PORT:-5702}:8080"
+    ],
+    "build": true
+   }
+  },
+  "host_refs": [],
+  "external_nets": [
+   "pracsphere"
+  ],
+  "external_vols": []
+ },
+ "PracTax": {
+  "name": "practax",
+  "files": [
+   "PracTax\\docker-compose.yml"
+  ],
+  "services": {
+   "api": {
+    "image": "practax/api:latest",
+    "build": true,
+    "env_file": [
+     {
+      "path": ".env.docker",
+      "required": false
+     }
+    ]
+   },
+   "worker": {
+    "image": "practax/api:latest",
+    "env_file": [
+     {
+      "path": ".env.docker",
+      "required": false
+     }
+    ]
+   },
+   "web": {
+    "image": "practax/web:latest",
+    "ports": [
+     "127.0.0.1:${PRACTAX_WEB_PORT:-5712}:8080"
+    ],
+    "build": true
+   }
+  },
+  "host_refs": [],
+  "external_nets": [
+   "pracsphere"
+  ],
+  "external_vols": []
+ },
+ "PracVault": {
+  "name": "pracvault",
+  "files": [
+   "PracVault\\docker-compose.yml"
+  ],
+  "services": {
+   "api": {
+    "image": "pracvault/api:latest",
+    "build": true,
+    "env_file": [
+     {
+      "path": ".env.docker",
+      "required": false
+     }
+    ]
+   },
+   "events": {
+    "image": "pracvault/api:latest",
+    "env_file": [
+     {
+      "path": ".env.docker",
+      "required": false
+     }
+    ]
+   },
+   "db": {
+    "image": "postgres:16"
+   },
+   "web": {
+    "image": "pracvault/web:latest",
+    "ports": [
+     "127.0.0.1:${PRACVAULT_WEB_PORT:-5722}:8080"
+    ],
+    "build": true
+   }
+  },
+  "host_refs": [],
+  "external_nets": [
+   "pracsphere"
+  ],
+  "external_vols": []
+ },
+ "PracAudit": {
+  "name": "pracaudit",
+  "files": [
+   "PracAudit\\docker-compose.yml"
+  ],
+  "services": {
+   "db": {
+    "image": "postgres:16-alpine",
+    "ports": [
+     "127.0.0.1:${PRACAUDIT_DB_PORT:-6731}:5432"
+    ]
+   },
+   "migrate": {
+    "build": true,
+    "env_hosts": {
+     "DATABASE_URL": "postgresql+psycopg://pracaudit:${PRACAUDIT_DB_PASSWORD}@db:5432/pracaudit"
+    },
+    "env_file": ".env.docker"
+   },
+   "api": {
+    "build": true,
+    "env_hosts": {
+     "DATABASE_URL": "postgresql+psycopg://pracaudit:${PRACAUDIT_DB_PASSWORD}@db:5432/pracaudit"
+    },
+    "env_file": ".env.docker"
+   },
+   "worker": {
+    "build": true,
+    "env_hosts": {
+     "DATABASE_URL": "postgresql+psycopg://pracaudit:${PRACAUDIT_DB_PASSWORD}@db:5432/pracaudit"
+    },
+    "env_file": ".env.docker"
+   },
+   "web": {
+    "ports": [
+     "127.0.0.1:${PRACAUDIT_WEB_PORT:-5732}:80"
+    ],
+    "build": true
+   }
+  },
+  "host_refs": [],
+  "external_nets": [
+   "pracsphere"
+  ],
+  "external_vols": []
+ },
+ "PracIPR": {
+  "name": "pracipr",
+  "files": [
+   "PracIPR\\docker-compose.yml"
+  ],
+  "services": {
+   "db": {
+    "image": "postgres:16-alpine",
+    "ports": [
+     "127.0.0.1:${PRACIPR_DB_PORT:-6741}:5432"
+    ]
+   },
+   "migrate": {
+    "build": true,
+    "env_hosts": {
+     "DATABASE_URL": "postgresql+psycopg://pracipr:${PRACIPR_DB_PASSWORD}@db:5432/pracipr"
+    },
+    "env_file": ".env.docker"
+   },
+   "api": {
+    "build": true,
+    "env_hosts": {
+     "DATABASE_URL": "postgresql+psycopg://pracipr:${PRACIPR_DB_PASSWORD}@db:5432/pracipr"
+    },
+    "env_file": ".env.docker"
+   },
+   "worker": {
+    "build": true,
+    "env_hosts": {
+     "DATABASE_URL": "postgresql+psycopg://pracipr:${PRACIPR_DB_PASSWORD}@db:5432/pracipr"
+    },
+    "env_file": ".env.docker"
+   },
+   "web": {
+    "ports": [
+     "127.0.0.1:${PRACIPR_WEB_PORT:-5742}:80"
+    ],
+    "build": true
+   }
+  },
+  "host_refs": [],
+  "external_nets": [
+   "pracsphere"
+  ],
+  "external_vols": []
+ },
+ "PracTDS": {
+  "name": "practds",
+  "files": [
+   "PracTDS\\docker-compose.yml"
+  ],
+  "services": {
+   "db": {
+    "image": "postgres:16-alpine",
+    "ports": [
+     "127.0.0.1:${PRACTDS_DB_PORT:-6751}:5432"
+    ]
+   },
+   "migrate": {
+    "build": true,
+    "env_hosts": {
+     "DATABASE_URL": "postgresql+psycopg://practds:${PRACTDS_DB_PASSWORD}@db:5432/practds"
+    },
+    "env_file": ".env.docker"
+   },
+   "api": {
+    "build": true,
+    "env_hosts": {
+     "DATABASE_URL": "postgresql+psycopg://practds:${PRACTDS_DB_PASSWORD}@db:5432/practds"
+    },
+    "env_file": ".env.docker"
+   },
+   "worker": {
+    "build": true,
+    "env_hosts": {
+     "DATABASE_URL": "postgresql+psycopg://practds:${PRACTDS_DB_PASSWORD}@db:5432/practds"
+    },
+    "env_file": ".env.docker"
+   },
+   "web": {
+    "ports": [
+     "127.0.0.1:${PRACTDS_WEB_PORT:-5752}:80"
+    ],
+    "build": true
+   }
+  },
+  "host_refs": [],
+  "external_nets": [
+   "pracsphere"
+  ],
+  "external_vols": []
+ },
+ "PracFEMA": {
+  "name": "pracfema",
+  "files": [
+   "PracFEMA\\docker-compose.yml"
+  ],
+  "services": {
+   "db": {
+    "image": "postgres:16-alpine",
+    "ports": [
+     "127.0.0.1:${PRACFEMA_DB_PORT:-6761}:5432"
+    ]
+   },
+   "migrate": {
+    "build": true,
+    "env_hosts": {
+     "DATABASE_URL": "postgresql+psycopg://pracfema:${PRACFEMA_DB_PASSWORD}@db:5432/pracfema"
+    },
+    "env_file": ".env.docker"
+   },
+   "api": {
+    "build": true,
+    "env_hosts": {
+     "DATABASE_URL": "postgresql+psycopg://pracfema:${PRACFEMA_DB_PASSWORD}@db:5432/pracfema"
+    },
+    "env_file": ".env.docker"
+   },
+   "worker": {
+    "build": true,
+    "env_hosts": {
+     "DATABASE_URL": "postgresql+psycopg://pracfema:${PRACFEMA_DB_PASSWORD}@db:5432/pracfema"
+    },
+    "env_file": ".env.docker"
+   },
+   "web": {
+    "ports": [
+     "127.0.0.1:${PRACFEMA_WEB_PORT:-5762}:80"
+    ],
+    "build": true
+   }
+  },
+  "host_refs": [],
+  "external_nets": [
+   "pracsphere"
+  ],
+  "external_vols": []
+ },
+ "PracLicenses": {
+  "name": "praclicenses",
+  "files": [
+   "PracLicenses\\docker-compose.yml"
+  ],
+  "services": {
+   "db": {
+    "image": "postgres:16-alpine",
+    "ports": [
+     "127.0.0.1:${PRACLICENSES_DB_PORT:-6771}:5432"
+    ]
+   },
+   "migrate": {
+    "build": true,
+    "env_hosts": {
+     "DATABASE_URL": "postgresql+psycopg://praclicenses:${PRACLICENSES_DB_PASSWORD}@db:5432/praclicenses"
+    },
+    "env_file": ".env.docker"
+   },
+   "api": {
+    "build": true,
+    "env_hosts": {
+     "DATABASE_URL": "postgresql+psycopg://praclicenses:${PRACLICENSES_DB_PASSWORD}@db:5432/praclicenses"
+    },
+    "env_file": ".env.docker"
+   },
+   "worker": {
+    "build": true,
+    "env_hosts": {
+     "DATABASE_URL": "postgresql+psycopg://praclicenses:${PRACLICENSES_DB_PASSWORD}@db:5432/praclicenses"
+    },
+    "env_file": ".env.docker"
+   },
+   "web": {
+    "ports": [
+     "127.0.0.1:${PRACLICENSES_WEB_PORT:-5772}:80"
+    ],
+    "build": true
+   }
+  },
+  "host_refs": [],
+  "external_nets": [
+   "pracsphere"
+  ],
+  "external_vols": []
+ },
+ "PracNGO": {
+  "name": "pracngo",
+  "files": [
+   "PracNGO\\docker-compose.yml"
+  ],
+  "services": {
+   "db": {
+    "image": "postgres:16-alpine",
+    "ports": [
+     "127.0.0.1:${PRACNGO_DB_PORT:-6781}:5432"
+    ]
+   },
+   "migrate": {
+    "build": true,
+    "env_hosts": {
+     "DATABASE_URL": "postgresql+psycopg://pracngo:${PRACNGO_DB_PASSWORD}@db:5432/pracngo"
+    },
+    "env_file": ".env.docker"
+   },
+   "api": {
+    "build": true,
+    "env_hosts": {
+     "DATABASE_URL": "postgresql+psycopg://pracngo:${PRACNGO_DB_PASSWORD}@db:5432/pracngo"
+    },
+    "env_file": ".env.docker"
+   },
+   "worker": {
+    "build": true,
+    "env_hosts": {
+     "DATABASE_URL": "postgresql+psycopg://pracngo:${PRACNGO_DB_PASSWORD}@db:5432/pracngo"
+    },
+    "env_file": ".env.docker"
+   },
+   "web": {
+    "ports": [
+     "127.0.0.1:${PRACNGO_WEB_PORT:-5782}:80"
+    ],
+    "build": true
+   }
+  },
+  "host_refs": [],
+  "external_nets": [
+   "pracsphere"
+  ],
+  "external_vols": []
+ },
+ "PracTrade": {
+  "name": "practrade",
+  "files": [
+   "PracTrade\\docker-compose.yml"
+  ],
+  "services": {
+   "db": {
+    "image": "postgres:16-alpine",
+    "ports": [
+     "127.0.0.1:${PRACTRADE_DB_PORT:-6791}:5432"
+    ]
+   },
+   "migrate": {
+    "build": true,
+    "env_hosts": {
+     "DATABASE_URL": "postgresql+psycopg://practrade:${PRACTRADE_DB_PASSWORD}@db:5432/practrade"
+    },
+    "env_file": ".env.docker"
+   },
+   "api": {
+    "build": true,
+    "env_hosts": {
+     "DATABASE_URL": "postgresql+psycopg://practrade:${PRACTRADE_DB_PASSWORD}@db:5432/practrade"
+    },
+    "env_file": ".env.docker"
+   },
+   "worker": {
+    "build": true,
+    "env_hosts": {
+     "DATABASE_URL": "postgresql+psycopg://practrade:${PRACTRADE_DB_PASSWORD}@db:5432/practrade"
+    },
+    "env_file": ".env.docker"
+   },
+   "web": {
+    "ports": [
+     "127.0.0.1:${PRACTRADE_WEB_PORT:-5792}:80"
+    ],
+    "build": true
+   }
+  },
+  "host_refs": [],
+  "external_nets": [
+   "pracsphere"
+  ],
+  "external_vols": []
+ },
+ "PracLabour": {
+  "name": "praclabour",
+  "files": [
+   "PracLabour\\docker-compose.yml"
+  ],
+  "services": {
+   "db": {
+    "image": "postgres:16-alpine",
+    "ports": [
+     "127.0.0.1:${PRACLABOUR_DB_PORT:-6861}:5432"
+    ]
+   },
+   "migrate": {
+    "build": true,
+    "env_hosts": {
+     "DATABASE_URL": "postgresql+psycopg://praclabour:${PRACLABOUR_DB_PASSWORD}@db:5432/praclabour"
+    },
+    "env_file": ".env.docker"
+   },
+   "api": {
+    "build": true,
+    "env_hosts": {
+     "DATABASE_URL": "postgresql+psycopg://praclabour:${PRACLABOUR_DB_PASSWORD}@db:5432/praclabour"
+    },
+    "env_file": ".env.docker"
+   },
+   "worker": {
+    "build": true,
+    "env_hosts": {
+     "DATABASE_URL": "postgresql+psycopg://praclabour:${PRACLABOUR_DB_PASSWORD}@db:5432/praclabour"
+    },
+    "env_file": ".env.docker"
+   },
+   "web": {
+    "ports": [
+     "127.0.0.1:${PRACLABOUR_WEB_PORT:-5870}:80"
+    ],
+    "build": true
+   }
+  },
+  "host_refs": [],
+  "external_nets": [
+   "pracsphere"
+  ],
+  "external_vols": []
+ },
+ "PracIBC": {
+  "name": "pracibc",
+  "files": [
+   "PracIBC\\docker-compose.yml"
+  ],
+  "services": {
+   "db": {
+    "image": "postgres:16-alpine",
+    "ports": [
+     "127.0.0.1:${PRACIBC_DB_PORT:-6871}:5432"
+    ]
+   },
+   "migrate": {
+    "build": true,
+    "env_hosts": {
+     "DATABASE_URL": "postgresql+psycopg://pracibc:${PRACIBC_DB_PASSWORD}@db:5432/pracibc"
+    },
+    "env_file": ".env.docker"
+   },
+   "api": {
+    "build": true,
+    "env_hosts": {
+     "DATABASE_URL": "postgresql+psycopg://pracibc:${PRACIBC_DB_PASSWORD}@db:5432/pracibc"
+    },
+    "env_file": ".env.docker"
+   },
+   "worker": {
+    "build": true,
+    "env_hosts": {
+     "DATABASE_URL": "postgresql+psycopg://pracibc:${PRACIBC_DB_PASSWORD}@db:5432/pracibc"
+    },
+    "env_file": ".env.docker"
+   },
+   "web": {
+    "ports": [
+     "127.0.0.1:${PRACIBC_WEB_PORT:-5880}:80"
+    ],
+    "build": true
+   }
+  },
+  "host_refs": [],
+  "external_nets": [
+   "pracsphere"
+  ],
+  "external_vols": []
+ },
+ "PracSEBI": {
+  "name": "pracsebi",
+  "files": [
+   "PracSEBI\\docker-compose.yml"
+  ],
+  "services": {
+   "db": {
+    "image": "postgres:16-alpine",
+    "ports": [
+     "127.0.0.1:${PRACSEBI_DB_PORT:-6881}:5432"
+    ]
+   },
+   "migrate": {
+    "build": true,
+    "env_hosts": {
+     "DATABASE_URL": "postgresql+psycopg://pracsebi:${PRACSEBI_DB_PASSWORD}@db:5432/pracsebi"
+    },
+    "env_file": ".env.docker"
+   },
+   "api": {
+    "build": true,
+    "env_hosts": {
+     "DATABASE_URL": "postgresql+psycopg://pracsebi:${PRACSEBI_DB_PASSWORD}@db:5432/pracsebi"
+    },
+    "env_file": ".env.docker"
+   },
+   "worker": {
+    "build": true,
+    "env_hosts": {
+     "DATABASE_URL": "postgresql+psycopg://pracsebi:${PRACSEBI_DB_PASSWORD}@db:5432/pracsebi"
+    },
+    "env_file": ".env.docker"
+   },
+   "web": {
+    "ports": [
+     "127.0.0.1:${PRACSEBI_WEB_PORT:-5890}:80"
+    ],
+    "build": true
+   }
+  },
+  "host_refs": [],
+  "external_nets": [
+   "pracsphere"
+  ],
+  "external_vols": []
+ },
+ "PracSIVault": {
+  "name": "pracsivault",
+  "files": [
+   "pracSI/PracSIVault\\docker-compose.yml"
+  ],
+  "services": {
+   "db": {
+    "image": "postgres:16-alpine",
+    "ports": [
+     "127.0.0.1:${PRACSIVAULT_DB_PORT:-6341}:5432"
+    ]
+   },
+   "migrate": {
+    "build": true,
+    "env_hosts": {
+     "DATABASE_URL": "postgresql+psycopg://pracsivault:${PRACSIVAULT_DB_PASSWORD}@db:5432/pracsivault"
+    },
+    "env_file": ".env.docker"
+   },
+   "api": {
+    "build": true,
+    "env_hosts": {
+     "DATABASE_URL": "postgresql+psycopg://pracsivault:${PRACSIVAULT_DB_PASSWORD}@db:5432/pracsivault"
+    },
+    "env_file": ".env.docker"
+   },
+   "worker": {
+    "build": true,
+    "env_hosts": {
+     "DATABASE_URL": "postgresql+psycopg://pracsivault:${PRACSIVAULT_DB_PASSWORD}@db:5432/pracsivault"
+    },
+    "env_file": ".env.docker"
+   },
+   "web": {
+    "ports": [
+     "127.0.0.1:${PRACSIVAULT_WEB_PORT:-5340}:80"
+    ],
+    "build": true
+   }
+  },
+  "host_refs": [],
+  "external_nets": [
+   "pracsphere"
+  ],
+  "external_vols": []
+ },
+ "pracAiSync": {
+  "name": "pracaisync",
+  "files": [
+   "pracSI/pracAiSync\\docker-compose.yml"
+  ],
+  "services": {
+   "db": {
+    "image": "postgres:16",
+    "ports": [
+     "127.0.0.1:${PRACAISYNC_DB_PORT:-6321}:5432"
+    ]
+   },
+   "api": {
+    "build": true,
+    "env_hosts": {
+     "DATABASE_URL": "postgresql+psycopg://pracaisync:${POSTGRES_PASSWORD}@db:5432/pracaisync"
+    },
+    "env_file": ".env.docker"
+   },
+   "worker": {
+    "build": true,
+    "env_hosts": {
+     "DATABASE_URL": "postgresql+psycopg://pracaisync:${POSTGRES_PASSWORD}@db:5432/pracaisync"
+    },
+    "env_file": ".env.docker"
+   },
+   "web": {
+    "ports": [
+     "127.0.0.1:${PRACAISYNC_WEB_PORT:-5320}:80"
+    ],
+    "build": true
+   }
+  },
+  "host_refs": [],
+  "external_nets": [
+   "pracsphere"
+  ],
+  "external_vols": []
+ },
+ "pracMCP": {
+  "name": "pracmcp",
+  "files": [
+   "pracSI/pracMCP\\docker-compose.yml"
+  ],
+  "services": {
+   "db": {
+    "image": "postgres:16-alpine",
+    "ports": [
+     "127.0.0.1:${PRACMCP_DB_PORT:-6331}:5432"
+    ]
+   },
+   "migrate": {
+    "build": true,
+    "env_hosts": {
+     "DATABASE_URL": "postgresql+psycopg://pracmcp:${PRACMCP_DB_PASSWORD}@db:5432/pracmcp"
+    },
+    "env_file": ".env.docker"
+   },
+   "api": {
+    "build": true,
+    "env_hosts": {
+     "DATABASE_URL": "postgresql+psycopg://pracmcp:${PRACMCP_DB_PASSWORD}@db:5432/pracmcp"
+    },
+    "env_file": ".env.docker"
+   },
+   "worker": {
+    "build": true,
+    "env_hosts": {
+     "DATABASE_URL": "postgresql+psycopg://pracmcp:${PRACMCP_DB_PASSWORD}@db:5432/pracmcp"
+    },
+    "env_file": ".env.docker"
+   },
+   "web": {
+    "ports": [
+     "127.0.0.1:${PRACMCP_WEB_PORT:-5330}:80"
+    ],
+    "build": true
+   }
+  },
+  "host_refs": [
+   "host.docker.internal:host"
+  ],
+  "external_nets": [
+   "pracsphere"
+  ],
+  "external_vols": []
+ },
+ "pracAI": {
+  "name": "pracai",
+  "files": [
+   "pracSI/pracAI\\docker-compose.yml"
+  ],
+  "services": {
+   "db": {
+    "image": "pgvector/pgvector:pg16",
+    "ports": [
+     "127.0.0.1:${PRACAI_DB_PORT:-6361}:5432"
+    ]
+   },
+   "migrate": {
+    "build": true,
+    "env_hosts": {
+     "DATABASE_URL": "postgresql+psycopg://pracai:${PRACAI_DB_PASSWORD}@db:5432/pracai"
+    },
+    "env_file": ".env.docker"
+   },
+   "api": {
+    "build": true,
+    "env_hosts": {
+     "DATABASE_URL": "postgresql+psycopg://pracai:${PRACAI_DB_PASSWORD}@db:5432/pracai"
+    },
+    "env_file": ".env.docker"
+   },
+   "worker": {
+    "build": true,
+    "env_hosts": {
+     "DATABASE_URL": "postgresql+psycopg://pracai:${PRACAI_DB_PASSWORD}@db:5432/pracai"
+    },
+    "env_file": ".env.docker"
+   },
+   "events": {
+    "build": true,
+    "env_hosts": {
+     "DATABASE_URL": "postgresql+psycopg://pracai:${PRACAI_DB_PASSWORD}@db:5432/pracai"
+    },
+    "env_file": ".env.docker"
+   },
+   "web": {
+    "ports": [
+     "127.0.0.1:${PRACAI_WEB_PORT:-5360}:80"
+    ],
+    "build": true
+   },
+   "llm": {
+    "image": "ghcr.io/ggml-org/llama.cpp:server",
+    "ports": [
+     "127.0.0.1:${PRACAI_LLM_PORT:-8363}:8080"
+    ]
+   }
+  },
+  "host_refs": [],
+  "external_nets": [
+   "pracsphere"
+  ],
+  "external_vols": []
+ },
+ "pracMDOCR": {
+  "name": "pracmdocr",
+  "files": [
+   "pracSI/pracMDOCR\\docker-compose.yml"
+  ],
+  "services": {
+   "db": {
+    "image": "postgres:16-alpine",
+    "ports": [
+     "127.0.0.1:${PRACMDOCR_DB_PORT:-6371}:5432"
+    ]
+   },
+   "migrate": {
+    "build": true,
+    "env_hosts": {
+     "DATABASE_URL": "postgresql+psycopg://pracmdocr:${PRACMDOCR_DB_PASSWORD}@db:5432/pracmdocr"
+    },
+    "env_file": ".env.docker"
+   },
+   "api": {
+    "build": true,
+    "env_hosts": {
+     "DATABASE_URL": "postgresql+psycopg://pracmdocr:${PRACMDOCR_DB_PASSWORD}@db:5432/pracmdocr"
+    },
+    "env_file": ".env.docker"
+   },
+   "events": {
+    "build": true,
+    "env_hosts": {
+     "DATABASE_URL": "postgresql+psycopg://pracmdocr:${PRACMDOCR_DB_PASSWORD}@db:5432/pracmdocr"
+    },
+    "env_file": ".env.docker"
+   },
+   "web": {
+    "ports": [
+     "127.0.0.1:${PRACMDOCR_WEB_PORT:-5370}:80"
+    ],
+    "build": true
+   }
+  },
+  "host_refs": [],
+  "external_nets": [
+   "pracsphere"
+  ],
+  "external_vols": []
+ },
+ "pracBrowser": {
+  "name": "pracbrowser",
+  "files": [
+   "pracSI/pracBrowser\\docker-compose.yml"
+  ],
+  "services": {
+   "db": {
+    "image": "postgres:16-alpine",
+    "ports": [
+     "127.0.0.1:${PRACBROWSER_DB_PORT:-6381}:5432"
+    ]
+   },
+   "migrate": {
+    "build": true,
+    "env_hosts": {
+     "DATABASE_URL": "postgresql+psycopg://pracbrowser:${PRACBROWSER_DB_PASSWORD}@db:5432/pracbrowser"
+    },
+    "env_file": ".env.docker"
+   },
+   "api": {
+    "ports": [
+     "127.0.0.1:${PRACBROWSER_API_PORT:-8380}:8000"
+    ],
+    "build": true,
+    "env_hosts": {
+     "DATABASE_URL": "postgresql+psycopg://pracbrowser:${PRACBROWSER_DB_PASSWORD}@db:5432/pracbrowser"
+    },
+    "env_file": ".env.docker"
+   },
+   "worker": {
+    "ports": [
+     "127.0.0.1:${PRACBROWSER_WORKER_PORT:-8382}:8382"
+    ],
+    "build": true,
+    "env_hosts": {
+     "DATABASE_URL": "postgresql+psycopg://pracbrowser:${PRACBROWSER_DB_PASSWORD}@db:5432/pracbrowser"
+    },
+    "env_file": ".env.docker"
+   },
+   "web": {
+    "ports": [
+     "127.0.0.1:${PRACBROWSER_WEB_PORT:-5380}:80"
+    ],
+    "build": true
+   }
+  },
+  "host_refs": [],
+  "external_nets": [
+   "pracsphere"
+  ],
+  "external_vols": []
+ },
+ "pracAgentChromeEX": {
+  "name": "pracagent",
+  "files": [
+   "pracSI/pracAgentChromeEX\\docker-compose.yml"
+  ],
+  "services": {
+   "db": {
+    "image": "postgres:16-alpine",
+    "ports": [
+     "127.0.0.1:${PRACAGENT_DB_PORT:-6391}:5432"
+    ]
+   },
+   "migrate": {
+    "build": true,
+    "env_hosts": {
+     "DATABASE_URL": "postgresql+psycopg://pracagent:${PRACAGENT_DB_PASSWORD}@db:5432/pracagent"
+    },
+    "env_file": ".env.docker"
+   },
+   "api": {
+    "build": true,
+    "env_hosts": {
+     "DATABASE_URL": "postgresql+psycopg://pracagent:${PRACAGENT_DB_PASSWORD}@db:5432/pracagent"
+    },
+    "env_file": ".env.docker"
+   },
+   "web": {
+    "ports": [
+     "127.0.0.1:${PRACAGENT_WEB_PORT:-5390}:80"
+    ],
+    "build": true
+   }
+  },
+  "host_refs": [],
+  "external_nets": [
+   "pracsphere"
+  ],
+  "external_vols": []
+ },
+ "pracAgentLite": {
+  "name": null,
+  "files": [
+   "pracSI/pracAgentLite\\docker-compose.yml"
+  ],
+  "services": {
+   "gateway": {
+    "image": "pracagent-lite",
+    "container_name": "pracagent",
+    "network_mode": "host",
+    "build": true
+   },
+   "dashboard": {
+    "image": "pracagent-lite",
+    "container_name": "pracagent-dashboard",
+    "network_mode": "host"
+   }
+  },
+  "host_refs": [],
+  "external_nets": [],
+  "external_vols": []
+ },
+ "PracSync": {
+  "name": "pracsync",
+  "files": [
+   "PracSync\\docker-compose.yml"
+  ],
+  "services": {
+   "postgres": {
+    "image": "postgres:17",
+    "ports": [
+     "127.0.0.1:${PRACSYNC_DB_PORT:-6801}:5432"
+    ]
+   },
+   "migrate": {
+    "image": "pracsync/app:latest",
+    "build": true,
+    "env_hosts": {
+     "DATABASE_URL": "postgresql+asyncpg://${POSTGRES_USER:-pracsync}:${POSTGRES_PASSWORD:-pracsync}@postgres:5432/${POSTGRES_DB:-pracsync}",
+     "TALLY_URL": "${TALLY_URL:-http://host.docker.internal:9000}",
+     "FRONTEND_URL": "${FRONTEND_URL:-http://localhost:5810}"
+    },
+    "env_file": [
+     {
+      "path": ".env.docker",
+      "required": false
+     }
+    ]
+   },
+   "app": {
+    "image": "pracsync/app:latest",
+    "ports": [
+     "127.0.0.1:${PRACSYNC_WEB_PORT:-5810}:8000"
+    ],
+    "build": true,
+    "env_hosts": {
+     "DATABASE_URL": "postgresql+asyncpg://${POSTGRES_USER:-pracsync}:${POSTGRES_PASSWORD:-pracsync}@postgres:5432/${POSTGRES_DB:-pracsync}",
+     "TALLY_URL": "${TALLY_URL:-http://host.docker.internal:9000}",
+     "FRONTEND_URL": "${FRONTEND_URL:-http://localhost:5810}"
+    },
+    "env_file": [
+     {
+      "path": ".env.docker",
+      "required": false
+     }
+    ]
+   }
+  },
+  "host_refs": [
+   "host.docker.internal:9000",
+   "host.docker.internal:host"
+  ],
+  "external_nets": [
+   "pracsphere"
+  ],
+  "external_vols": []
+ },
+ "Praclead": {
+  "name": "praclead",
+  "files": [
+   "Praclead\\docker-compose.yml"
+  ],
+  "services": {
+   "postgres": {
+    "image": "postgres:17",
+    "ports": [
+     "127.0.0.1:${PRACLEAD_DB_PORT:-6811}:5432"
+    ]
+   },
+   "migrate": {
+    "image": "praclead/api:latest",
+    "build": true,
+    "env_hosts": {
+     "DATABASE_URL": "postgresql+asyncpg://${POSTGRES_USER:-praclead}:${POSTGRES_PASSWORD:-praclead}@postgres:5432/${POSTGRES_DB:-praclead}",
+     "FRONTEND_URL": "${FRONTEND_URL:-http://localhost:5820}"
+    },
+    "env_file": [
+     {
+      "path": ".env.docker",
+      "required": false
+     }
+    ]
+   },
+   "api": {
+    "image": "praclead/api:latest",
+    "build": true,
+    "env_hosts": {
+     "DATABASE_URL": "postgresql+asyncpg://${POSTGRES_USER:-praclead}:${POSTGRES_PASSWORD:-praclead}@postgres:5432/${POSTGRES_DB:-praclead}",
+     "FRONTEND_URL": "${FRONTEND_URL:-http://localhost:5820}"
+    },
+    "env_file": [
+     {
+      "path": ".env.docker",
+      "required": false
+     }
+    ]
+   },
+   "worker": {
+    "image": "praclead/api:latest",
+    "build": true,
+    "env_hosts": {
+     "DATABASE_URL": "postgresql+asyncpg://${POSTGRES_USER:-praclead}:${POSTGRES_PASSWORD:-praclead}@postgres:5432/${POSTGRES_DB:-praclead}",
+     "FRONTEND_URL": "${FRONTEND_URL:-http://localhost:5820}"
+    },
+    "env_file": [
+     {
+      "path": ".env.docker",
+      "required": false
+     }
+    ]
+   },
+   "web": {
+    "image": "praclead/web:latest",
+    "ports": [
+     "127.0.0.1:${PRACLEAD_WEB_PORT:-5820}:8080"
+    ],
+    "build": true
+   }
+  },
+  "host_refs": [],
+  "external_nets": [
+   "pracsphere"
+  ],
+  "external_vols": []
+ },
+ "praclegal": {
+  "name": "praclegal",
+  "files": [
+   "praclegal\\docker-compose.yml"
+  ],
+  "services": {
+   "postgres": {
+    "image": "postgres:16-alpine",
+    "ports": [
+     "127.0.0.1:${PRACLEGAL_DB_PORT:-6821}:5432"
+    ]
+   },
+   "migrate": {
+    "image": "praclegal/api:latest",
+    "build": true,
+    "env_hosts": {
+     "DATABASE_URL": "postgresql+psycopg://${POSTGRES_USER:-praclegal}:${POSTGRES_PASSWORD:-praclegal}@postgres:5432/${POSTGRES_DB:-praclegal}"
+    },
+    "env_file": [
+     {
+      "path": ".env.docker",
+      "required": false
+     }
+    ]
+   },
+   "api": {
+    "image": "praclegal/api:latest",
+    "build": true,
+    "env_hosts": {
+     "DATABASE_URL": "postgresql+psycopg://${POSTGRES_USER:-praclegal}:${POSTGRES_PASSWORD:-praclegal}@postgres:5432/${POSTGRES_DB:-praclegal}"
+    },
+    "env_file": [
+     {
+      "path": ".env.docker",
+      "required": false
+     }
+    ]
+   },
+   "worker": {
+    "image": "praclegal/api:latest",
+    "build": true,
+    "env_hosts": {
+     "DATABASE_URL": "postgresql+psycopg://${POSTGRES_USER:-praclegal}:${POSTGRES_PASSWORD:-praclegal}@postgres:5432/${POSTGRES_DB:-praclegal}"
+    },
+    "env_file": [
+     {
+      "path": ".env.docker",
+      "required": false
+     }
+    ]
+   },
+   "web": {
+    "image": "praclegal/web:latest",
+    "ports": [
+     "127.0.0.1:${PRACLEGAL_WEB_PORT:-5830}:8080"
+    ],
+    "build": true
+   }
+  },
+  "host_refs": [],
+  "external_nets": [
+   "pracsphere"
+  ],
+  "external_vols": []
+ },
+ "PracHRMS": {
+  "name": "prachrms",
+  "files": [
+   "PracHRMS\\docker-compose.yml"
+  ],
+  "services": {
+   "db": {
+    "image": "postgres:16-alpine",
+    "ports": [
+     "127.0.0.1:${PRACHRMS_DB_PORT:-6831}:5432"
+    ]
+   },
+   "migrate": {
+    "build": true,
+    "env_hosts": {
+     "DATABASE_URL": "postgresql+psycopg://prachrms:${PRACHRMS_DB_PASSWORD}@db:5432/prachrms"
+    },
+    "env_file": ".env.docker"
+   },
+   "api": {
+    "build": true,
+    "env_hosts": {
+     "DATABASE_URL": "postgresql+psycopg://prachrms:${PRACHRMS_DB_PASSWORD}@db:5432/prachrms"
+    },
+    "env_file": ".env.docker"
+   },
+   "worker": {
+    "build": true,
+    "env_hosts": {
+     "DATABASE_URL": "postgresql+psycopg://prachrms:${PRACHRMS_DB_PASSWORD}@db:5432/prachrms"
+    },
+    "env_file": ".env.docker"
+   },
+   "web": {
+    "ports": [
+     "127.0.0.1:${PRACHRMS_WEB_PORT:-5840}:80"
+    ],
+    "build": true
+   }
+  },
+  "host_refs": [],
+  "external_nets": [
+   "pracsphere"
+  ],
+  "external_vols": []
+ },
+ "PracClientPortal": {
+  "name": "pracclientportal",
+  "files": [
+   "PracClientPortal\\docker-compose.yml"
+  ],
+  "services": {
+   "db": {
+    "image": "postgres:16-alpine",
+    "ports": [
+     "127.0.0.1:${PRACCLIENTPORTAL_DB_PORT:-6841}:5432"
+    ]
+   },
+   "clamav": {
+    "image": "clamav/clamav:1.4"
+   },
+   "migrate": {
+    "build": true,
+    "env_hosts": {
+     "DATABASE_URL": "postgresql+psycopg://pracclientportal:${PRACCLIENTPORTAL_DB_PASSWORD}@db:5432/pracclientportal"
+    },
+    "env_file": ".env.docker"
+   },
+   "api": {
+    "build": true,
+    "env_hosts": {
+     "DATABASE_URL": "postgresql+psycopg://pracclientportal:${PRACCLIENTPORTAL_DB_PASSWORD}@db:5432/pracclientportal"
+    },
+    "env_file": ".env.docker"
+   },
+   "worker": {
+    "build": true,
+    "env_hosts": {
+     "DATABASE_URL": "postgresql+psycopg://pracclientportal:${PRACCLIENTPORTAL_DB_PASSWORD}@db:5432/pracclientportal"
+    },
+    "env_file": ".env.docker"
+   },
+   "web": {
+    "ports": [
+     "127.0.0.1:${PRACCLIENTPORTAL_WEB_PORT:-5850}:80"
+    ],
+    "build": true
+   }
+  },
+  "host_refs": [],
+  "external_nets": [
+   "pracsphere"
+  ],
+  "external_vols": []
+ },
+ "PracDraftDesk": {
+  "name": "pracdraftdesk",
+  "files": [
+   "PracDraftDesk\\docker-compose.yml",
+   "PracDraftDesk\\docker-compose.override.yml"
+  ],
+  "services": {
+   "db": {
+    "image": "postgres:16-alpine",
+    "ports": [
+     "127.0.0.1:${PRACDRAFTDESK_DB_PORT:-6851}:5432"
+    ]
+   },
+   "migrate": {
+    "build": true,
+    "env_hosts": {
+     "DATABASE_URL": "postgresql+psycopg://pracdraftdesk:${PRACDRAFTDESK_DB_PASSWORD}@db:5432/pracdraftdesk"
+    },
+    "env_file": ".env.docker"
+   },
+   "api": {
+    "build": true,
+    "env_hosts": {
+     "DATABASE_URL": "postgresql+psycopg://pracdraftdesk:${PRACDRAFTDESK_DB_PASSWORD}@db:5432/pracdraftdesk"
+    },
+    "env_file": ".env.docker"
+   },
+   "worker": {
+    "build": true,
+    "env_hosts": {
+     "DATABASE_URL": "postgresql+psycopg://pracdraftdesk:${PRACDRAFTDESK_DB_PASSWORD}@db:5432/pracdraftdesk"
+    },
+    "env_file": ".env.docker"
+   },
+   "web": {
+    "ports": [
+     "127.0.0.1:${PRACDRAFTDESK_WEB_PORT:-5860}:80"
+    ],
+    "build": true
+   }
+  },
+  "host_refs": [],
+  "external_nets": [
+   "pracsphere"
+  ],
+  "external_vols": []
+ },
+ "PracFrontDesk": {
+  "name": "pracfrontdesk",
+  "files": [
+   "PracFrontDesk\\docker-compose.yml"
+  ],
+  "services": {
+   "db": {
+    "image": "postgres:16-alpine",
+    "ports": [
+     "127.0.0.1:${PRACFRONTDESK_DB_PORT:-6951}:5432"
+    ]
+   },
+   "migrate": {
+    "build": true,
+    "env_hosts": {
+     "DATABASE_URL": "postgresql+psycopg://pracfrontdesk:${PRACFRONTDESK_DB_PASSWORD}@db:5432/pracfrontdesk"
+    },
+    "env_file": ".env.docker"
+   },
+   "api": {
+    "build": true,
+    "env_hosts": {
+     "DATABASE_URL": "postgresql+psycopg://pracfrontdesk:${PRACFRONTDESK_DB_PASSWORD}@db:5432/pracfrontdesk"
+    },
+    "env_file": ".env.docker"
+   },
+   "web": {
+    "ports": [
+     "127.0.0.1:${PRACFRONTDESK_WEB_PORT:-5952}:80"
+    ],
+    "build": true
+   }
+  },
+  "host_refs": [],
+  "external_nets": [
+   "pracsphere"
+  ],
+  "external_vols": []
+ },
+ "pracSphere": {
+  "name": "pracsphere-site",
+  "files": [
+   "pracSphere\\docker-compose.yml"
+  ],
+  "services": {
+   "postgres": {
+    "image": "postgres:16"
+   },
+   "backend": {
+    "image": "pracsphere-site/backend:latest",
+    "ports": [
+     "127.0.0.1:${PRACSPHERE_API_PORT:-8901}:8901"
+    ],
+    "build": true,
+    "env_hosts": {
+     "DATABASE_URL": "postgresql+asyncpg://pracsphere:${POSTGRES_PASSWORD:?set POSTGRES_PASSWORD in .env.docker (see .env.example)}@postgres:5432/pracsphere_leads"
+    },
+    "env_file": [
+     {
+      "path": ".env.docker",
+      "required": false
+     }
+    ]
+   },
+   "web": {
+    "image": "pracsphere-site/web:latest",
+    "ports": [
+     "127.0.0.1:${PRACSPHERE_WEB_PORT:-5900}:5900"
+    ],
+    "build": true,
+    "env_file": [
+     {
+      "path": ".env.docker",
+      "required": false
+     }
+    ]
+   }
+  },
+  "host_refs": [],
+  "external_nets": [],
+  "external_vols": []
+ },
+ "pracIntern": {
+  "name": "pracintern",
+  "files": [
+   "pracIntern\\docker-compose.yml"
+  ],
+  "services": {
+   "web": {
+    "image": "pracintern/web:latest",
+    "ports": [
+     "127.0.0.1:${PRACINTERN_WEB_PORT:-5901}:5901"
+    ],
+    "build": true,
+    "env_file": [
+     {
+      "path": ".env.docker",
+      "required": false
+     }
+    ]
+   }
+  },
+  "host_refs": [],
+  "external_nets": [],
+  "external_vols": []
+ },
+ "PracWebTools": {
+  "name": "pracsphere-tools",
+  "files": [
+   "PracWebTools\\docker-compose.yml"
+  ],
+  "services": {
+   "backend": {
+    "image": "pracsphere/pracsphere-tools-backend:latest",
+    "build": true,
+    "env_hosts": {
+     "PRACAUTH_URL": "${PRACAUTH_URL:-http://pracauth-api:8001}"
+    },
+    "env_file": [
+     {
+      "path": "docker.env",
+      "required": false
+     }
+    ]
+   },
+   "frontend": {
+    "image": "pracsphere/pracsphere-tools-frontend:latest",
+    "ports": [
+     "127.0.0.1:${PRACWEBTOOLS_WEB_PORT:-5920}:8080"
+    ],
+    "build": true,
+    "env_hosts": {
+     "BACKEND_URL": "http://backend:8100"
+    }
+   }
+  },
+  "host_refs": [],
+  "external_nets": [
+   "pracsphere"
+  ],
+  "external_vols": []
+ }
+}

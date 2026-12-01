@@ -1,0 +1,59 @@
+{
+  "manifest_version": 3,
+  "name": "PracAgent for Chrome",
+  "short_name": "PracAgent",
+  "version": "0.1.0",
+  "description": "Fills MCA, GST and Income Tax portal forms from PracSphere data in your own signed-in session, and (AI agent mode, off by default) lets your PracSphere AI agents use this browser over MCP. You do the captcha, OTP, DSC, final submit and payment.",
+  "minimum_chrome_version": "116",
+  "permissions": [
+    "sidePanel",
+    "storage",
+    "activeTab",
+    "scripting",
+    "tabs",
+    "tabGroups",
+    "debugger",
+    "nativeMessaging",
+    "alarms",
+    "notifications"
+  ],
+  "host_permissions": [
+    "https://www.mca.gov.in/*",
+    "https://services.gst.gov.in/*",
+    "https://eportal.incometax.gov.in/*"
+  ],
+  "optional_host_permissions": [
+    "http://*/*",
+    "https://*/*"
+  ],
+  "background": {
+    "service_worker": "service-worker.js",
+    "type": "module"
+  },
+  "side_panel": {
+    "default_path": "sidepanel.html"
+  },
+  "options_page": "options.html",
+  "action": {
+    "default_title": "Open PracAgent"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://www.mca.gov.in/*",
+        "https://services.gst.gov.in/*",
+        "https://eportal.incometax.gov.in/*"
+      ],
+      "js": [
+        "content.js"
+      ],
+      "run_at": "document_idle"
+    }
+  ],
+  "externally_connectable": {
+    "matches": [
+      "https://agent.db2.in/*",
+      "http://127.0.0.1:5391/*"
+    ]
+  }
+}

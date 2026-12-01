@@ -1,0 +1,142 @@
+[
+ {
+  "step": "1",
+  "action": "PracTDS staff signs in, adds a TDS deductor and FY 2026-27 statements for the UAT client, switches on Share on client portal",
+  "expected": "Sign-in through PracAuth works; the Client portal card turns to Shared",
+  "actual": "deductor with 4 statements; party shared (green Shared tag)",
+  "result": "pass",
+  "screenshot": "uat/screenshots/01-tds-party-shared.png"
+ },
+ {
+  "step": "2",
+  "action": "PracLicenses: licence with an expiry in 25 days for the UAT client; share the party",
+  "expected": "Licence saved; card shows Shared",
+  "actual": "as expected",
+  "result": "pass",
+  "screenshot": "uat/screenshots/02-licenses-party-shared.png"
+ },
+ {
+  "step": "3",
+  "action": "PracIPR: a registered trademark (and one not client-visible); share the party",
+  "expected": "Saved; card shows Shared",
+  "actual": "as expected",
+  "result": "pass",
+  "screenshot": "uat/screenshots/03-ipr-party-shared.png"
+ },
+ {
+  "step": "4",
+  "action": "PracFEMA: an FC-GPR filing due in 25 days; share the party",
+  "expected": "Saved; card shows Shared",
+  "actual": "as expected",
+  "result": "pass",
+  "screenshot": "uat/screenshots/04-fema-party-shared.png"
+ },
+ {
+  "step": "5",
+  "action": "A viewer opens the party page; a user without a PracTDS grant calls the share API",
+  "expected": "Viewer sees the switch disabled (API 403); no-grant user refused (403)",
+  "actual": "as expected",
+  "result": "pass",
+  "screenshot": "uat/screenshots/05-tds-viewer-read-only.png, uat/screenshots/05b-tds-no-grant.png"
+ },
+ {
+  "step": "6",
+  "action": "Call each feed without X-Prac-Tenant",
+  "expected": "400 tenant_required (fail closed)",
+  "actual": "400 tenant_required from tds, lic, ipr, fema",
+  "result": "pass",
+  "screenshot": ""
+ },
+ {
+  "step": "7",
+  "action": "PracTDS raises a document request (one file, one confirmation, engagement id) through PracVault's service API; staff open Requests",
+  "expected": "Request listed with Requested by PracTDS, engagement linked in PracHub, 0 / 2 done",
+  "actual": "as expected",
+  "result": "pass",
+  "screenshot": "uat/screenshots/07-vault-request-0-of-2.png"
+ },
+ {
+  "step": "8",
+  "action": "Portal admin invites the UAT client's owner (a manager approves)",
+  "expected": "Invite created",
+  "actual": "owner invited for the UAT client (approved by a second staff member)",
+  "result": "pass",
+  "screenshot": ""
+ },
+ {
+  "step": "9",
+  "action": "Client owner signs in to the portal (client tenant)",
+  "expected": "Home shows TDS, FEMA, Licences, Trademarks cards and 'Confirm: ...' under needs attention",
+  "actual": "as expected",
+  "result": "pass",
+  "screenshot": "uat/screenshots/09-portal-home-cards.png"
+ },
+ {
+  "step": "10",
+  "action": "Client opens Filings: TDS, FEMA, Licences, Trademarks and IP tabs",
+  "expected": "Each tab lists the UAT records; staff-only data absent",
+  "actual": "TDS, FEMA, Licences, Trademarks and IP tabs show the records; no staff note, hidden mark or full TAN",
+  "result": "pass",
+  "screenshot": "uat/screenshots/10-portal-filings-tds.png, uat/screenshots/10-portal-filings-fema.png, uat/screenshots/10-portal-filings-licences.png, uat/screenshots/10-portal-filings-ip.png"
+ },
+ {
+  "step": "11",
+  "action": "Client looks at the 90-day calendar",
+  "expected": "TDS statements, licence expiry and FEMA filing are listed",
+  "actual": "as expected",
+  "result": "pass",
+  "screenshot": "uat/screenshots/11-portal-calendar.png"
+ },
+ {
+  "step": "12",
+  "action": "Client uploads one PDF to 'Form 16A copies for Q3'",
+  "expected": "Upload succeeds",
+  "actual": "file uploaded to the document item",
+  "result": "pass",
+  "screenshot": "uat/screenshots/12-portal-requests-before.png"
+ },
+ {
+  "step": "13",
+  "action": "Client confirms the confirmation item with a comment",
+  "expected": "Confirmed; card shows green ticks and '2 of 2 done'",
+  "actual": "as expected",
+  "result": "pass",
+  "screenshot": "uat/screenshots/13-portal-requests-done.png"
+ },
+ {
+  "step": "14",
+  "action": "Staff reopen PracVault Requests; PracTDS reads its notices",
+  "expected": "2 / 2 done, file in PracVault, confirmation with time and client user, requester notified",
+  "actual": "2 / 2 done; file stored in PracVault (From client); PracTDS has 2 notices (received, confirmed)",
+  "result": "pass",
+  "screenshot": "uat/screenshots/14-vault-request-2-of-2.png"
+ },
+ {
+  "step": "15",
+  "action": "A second client (other party) signs in and tries client A's data",
+  "expected": "Nothing of client A shown; API 403 party_not_linked",
+  "actual": "client B: TDS tab has none of A's data (B's party is not shared), A's party 403, no A request",
+  "result": "pass",
+  "screenshot": "uat/screenshots/15-portal-client-b-sees-nothing-of-a.png"
+ },
+ {
+  "step": "16",
+  "action": "Client signs out",
+  "expected": "Redirected to the sign-in page",
+  "actual": "signed out (now at http://127.0.0.1:48102/login); no token left; API without token 401",
+  "result": "pass",
+  "screenshot": "uat/screenshots/16-portal-signed-out.png"
+ },
+ {
+  "step": "17",
+  "action": "Console and network check over all steps",
+  "expected": "No console errors; no 4xx/5xx except expected denials",
+  "actual": "console errors: 0; unexpected 4xx/5xx: 0",
+  "result": "pass",
+  "screenshot": "",
+  "detail": {
+   "console": [],
+   "responses": []
+  }
+ }
+]

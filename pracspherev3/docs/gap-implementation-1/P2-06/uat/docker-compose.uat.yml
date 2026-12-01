@@ -1,0 +1,22 @@
+# gap1 P2-06 tests and Pass A only: one throwaway PostgreSQL 16 for the PracHRMS and pracworkos test/UAT databases.
+# Never point this at live data. Data on tmpfs.
+#   cd D:\pracspherev3-gap1\p2-06\docs\gap-implementation-1\P2-06\uat; docker compose -p gap1p206-db -f docker-compose.uat.yml up -d
+#   cd D:\pracspherev3-gap1\p2-06\docs\gap-implementation-1\P2-06\uat; docker compose -p gap1p206-db -f docker-compose.uat.yml down -v
+# The password is a throwaway local value for this container only (published on 127.0.0.1).
+services:
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_DB: uat
+      POSTGRES_USER: uat
+      POSTGRES_PASSWORD: ${UAT_DB_PASSWORD:-uat-throwaway-only}
+    ports:
+      - "127.0.0.1:49932:5432"
+    tmpfs:
+      - /var/lib/postgresql/data
+    networks: [uat]
+networks:
+  uat:
+    ipam:
+      config:
+        - subnet: 10.247.213.0/28

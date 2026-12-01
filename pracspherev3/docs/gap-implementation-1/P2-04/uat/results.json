@@ -1,0 +1,117 @@
+{
+ "results": [
+  {
+   "step": 1,
+   "name": "checklist",
+   "action": "Audit manager signs in (hosted sign-in) and opens engagement UAT-GAP1-P2-04",
+   "expected": "Overview checklist shows 9 rows incl. 'Programme procedures done' and 'Quality review cleared', n / 9 done",
+   "actual": "as expected",
+   "result": "pass",
+   "screenshot": "uat/screenshots/01-checklist.png"
+  },
+  {
+   "step": 2,
+   "name": "apply-programme",
+   "action": "Programme tab: Apply programme > Statutory audit - company v1",
+   "expected": "Statutory procedures added as open checklist items with CARO links and sampling tags; '0 / N done'",
+   "actual": "20 statutory procedures added to the 2 secretarial ones: Programme 0 / 22 done",
+   "result": "pass",
+   "screenshot": "uat/screenshots/02-apply-programme.png"
+  },
+  {
+   "step": 3,
+   "name": "sampling",
+   "action": "Sampling: upload synthetic ledger for B-1; draw a monetary-unit sample (TM 3,00,000, 95%, seed 2041); re-draw check",
+   "expected": "240 rows loaded with SHA-256; size and formula shown before drawing; sample recorded with seed 2041; re-draw identical",
+   "actual": "MUS sample n=73, 63 items selected, seed 2041; re-draw identical",
+   "result": "pass",
+   "screenshot": "uat/screenshots/03-sampling.png"
+  },
+  {
+   "step": 4,
+   "name": "evidence-lock",
+   "action": "Programme: open B-1 (needs sampling) and try Mark done; add conclusion, upload evidence to PracVault, mark done; A-3 with a linked PracVault id",
+   "expected": "Mark done locked with its reason until conclusion + PracVault document + sample exist; then B-1 and A-3 green",
+   "actual": "locked with reason first; after evidence: 2 / 22 done, both green; PracVault received tenant + idempotency key",
+   "result": "pass",
+   "screenshot": "uat/screenshots/04-evidence-lock.png"
+  },
+  {
+   "step": 5,
+   "name": "maker-checker",
+   "action": "Manager (who did B-1) opens B-1; partner reviews B-1 and A-3 in his own session",
+   "expected": "Review disabled for the manager with the reason (API 409 self_review); partner's review recorded",
+   "actual": "manager: Review disabled + 409 self_review; partner reviewed B-1 and A-3",
+   "result": "pass",
+   "screenshot": "uat/screenshots/05-maker-checker.png"
+  },
+  {
+   "step": 6,
+   "name": "review-point-locks",
+   "action": "Partner raises a review point on B-1 (Quality review tab); manager opens Overview",
+   "expected": "Sign-off and 'Report issued' rows locked with 'review point(s) not cleared' / 'Quality review not cleared'",
+   "actual": "as expected",
+   "result": "pass",
+   "screenshot": "uat/screenshots/06-review-point-locks.png"
+  },
+  {
+   "step": 7,
+   "name": "review-point-clear",
+   "action": "Manager responds to RP 1; tries to clear it; partner clears it",
+   "expected": "Clear disabled for the responder with the reason (API 409 self_clear); partner clears; Quality review: cleared",
+   "actual": "as expected",
+   "result": "pass",
+   "screenshot": "uat/screenshots/07-review-point-clear.png"
+  },
+  {
+   "step": 8,
+   "name": "caro-draft",
+   "action": "CARO tab: answer 3(v) and 3(ii)(a); Report drafts: generate the CARO annexure",
+   "expected": "Draft includes 3(v) (and N/A-free completed items only), excludes 3(ii)(a) because C-1 is not done; sent to PracDraftDesk with a link",
+   "actual": "included 1, excluded 26; PracDraftDesk sent (UAT-DD-001)",
+   "result": "pass",
+   "screenshot": "uat/screenshots/08-caro-draft.png"
+  },
+  {
+   "step": 9,
+   "name": "sign-off-and-issue",
+   "action": "Record the representation letter; partner signs off on the Overview checklist; issue the audit report",
+   "expected": "With the review cleared, sign-off opens; the report deliverable is issued",
+   "actual": "as expected",
+   "result": "pass",
+   "screenshot": "uat/screenshots/09-sign-off-and-issue.png"
+  },
+  {
+   "step": 10,
+   "name": "access",
+   "action": "Viewer opens the programme; viewer API write; user without a PracAudit grant signs in",
+   "expected": "Viewer: no Apply / Add / Mark done controls, API 403; no-grant user refused",
+   "actual": "as expected",
+   "result": "pass",
+   "screenshot": "uat/screenshots/10-access.png"
+  },
+  {
+   "step": 11,
+   "name": "sign-out",
+   "action": "PracAudit: sign out",
+   "expected": "Back on the hosted sign-in page",
+   "actual": "as expected",
+   "result": "pass",
+   "screenshot": "uat/screenshots/11-sign-out.png"
+  },
+  {
+   "step": 12,
+   "name": "console-network",
+   "action": "Whole run",
+   "expected": "No console errors; no 4xx/5xx except expected denials",
+   "actual": "2 expected console line(s), 0 unexpected; no unexpected 4xx/5xx",
+   "result": "pass",
+   "screenshot": ""
+  }
+ ],
+ "console_errors": [
+  "http://127.0.0.1:50011/login :: Failed to load resource: the server responded with a status of 403 (Forbidden)",
+  "http://127.0.0.1:50011/ :: Failed to load resource: the server responded with a status of 503 (Service Unavailable)"
+ ],
+ "bad_responses": []
+}

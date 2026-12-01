@@ -1,0 +1,62 @@
+{
+ "pass": "local",
+ "build": "e2e1/j10 worktree (b1158dfda)",
+ "calls": [
+  {
+   "role": "viewer",
+   "m": "GET",
+   "path": "/api/clients",
+   "code": 200,
+   "body": "[]"
+  },
+  {
+   "role": "viewer",
+   "m": "POST",
+   "path": "/api/clients",
+   "code": 403,
+   "body": "{\"detail\":{\"code\":\"read_only\",\"message\":\"Your PracVault access is read-only.\"}}"
+  },
+  {
+   "role": "viewer",
+   "m": "POST",
+   "path": "/api/me/agent-tokens",
+   "code": 403,
+   "body": "{\"detail\":{\"code\":\"read_only\",\"message\":\"Your PracVault access is read-only.\"}}"
+  },
+  {
+   "role": "viewer",
+   "m": "DELETE",
+   "path": "/api/documents/999999",
+   "code": 403,
+   "body": "{\"detail\":{\"code\":\"read_only\",\"message\":\"Your PracVault access is read-only.\"}}"
+  },
+  {
+   "role": "member",
+   "m": "GET",
+   "path": "/api/clients",
+   "code": 200,
+   "body": "[]"
+  },
+  {
+   "role": "member",
+   "m": "POST",
+   "path": "/api/clients",
+   "code": 201,
+   "body": "{\"id\":1,\"name\":\"E2E1-J10 retest member\",\"pan\":null,\"party_id\":null,\"created_at\":\"2026-11-09T15:24:01Z\",\"doc_count\":0,\"by"
+  },
+  {
+   "role": "member",
+   "m": "POST",
+   "path": "/api/me/agent-tokens",
+   "code": 201,
+   "body": "{\"id\":1,\"name\":\"x\",\"hint\":\"ZpAeUV\",\"user\":\"E2E1 e2e1-firm-a member-1\",\"created_at\":\"2026-11-09T15:24:01Z\",\"expires_at\":\""
+  },
+  {
+   "role": "member",
+   "m": "DELETE",
+   "path": "/api/documents/999999",
+   "code": 404,
+   "body": "{\"detail\":\"Document not found\"}"
+  }
+ ]
+}

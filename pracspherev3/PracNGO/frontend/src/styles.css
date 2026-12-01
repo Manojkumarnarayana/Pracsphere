@@ -1,0 +1,8 @@
+body {
+  margin: 0;
+  background: var(--pr-bg);
+  color: var(--pr-text);
+  font-family: var(--pr-font);
+  font-size: var(--pr-text-base);
+  -webkit-font-smoothing: antialiased;
+}

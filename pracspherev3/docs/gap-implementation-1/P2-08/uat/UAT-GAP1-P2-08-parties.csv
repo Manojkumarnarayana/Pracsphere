@@ -1,0 +1,21 @@
+Constitution,Sub type,Party Name,PAN No.,GSTIN,E-mail,Mobile,State,Category,Remarks
+company,private_limited,UAT-GAP1-P2-08 Alpha Traders Private Limited,AABCA2081F,36AABCA2081F1Z3,alpha@uat.test,9876500001,36,client,
+individual,,UAT-GAP1-P2-08 Bhavana Rao,ABCPR2082F,,,,,client,
+partnership_firm,registered,UAT-GAP1-P2-08 Chandra and Co,AAEFC2083F,,,,,client,
+llp,indian,UAT-GAP1-P2-08 Delta Advisors LLP,AAKFD2084F,,,,,client,
+company,private_limited,UAT-GAP1-P2-08 Echo Foods Private Limited,AABCE2085F,,,,,client,
+huf,,UAT-GAP1-P2-08 Farooq HUF,AAHHF2086F,,,,,client,
+trust,public_charitable,UAT-GAP1-P2-08 Ganga Trust,AAATG2087F,,,,,client,
+individual,,UAT-GAP1-P2-08 Hari Iyer,ABCPI2088F,,,,,vendor,
+company,private_limited,UAT-GAP1-P2-08 India Kitchens Private Limited,AABCI2089F,,,,,client,
+individual,,UAT-GAP1-P2-08 Jaya Menon,ABCPM2090F,,,,,client,
+company,private_limited,UAT-GAP1-P2-08 Kappa Private Limited,AABC12345F,,,,,client,bad PAN
+company,private_limited,,AABCL2092F,,,,,client,no name
+spaceship,,UAT-GAP1-P2-08 Lambda,,,,,,,unknown type
+individual,,UAT-GAP1-P2-08 Mohan Das,ABCPD2094F,,mohan-at-uat,,,client,bad e-mail
+company,private_limited,UAT-GAP1-P2-08 Nova Private Limited,AABCN2095F,36AABCN2095F1Z0,,,,client,bad GSTIN
+company,private_limited,UAT-GAP1-P2-08 Alpha Traders Pvt Ltd copy,AABCA2081F,,,,,client,same PAN as row 2
+company,private_limited,UAT-GAP1-P2-08 Zeta Private Limited,AABCZ2097F,,,,,client,PAN already in PracHub
+company,private_limited,UAT-GAP1-P2-08 Existing Holdings Pvt Ltd,,,,,,client,near-duplicate name
+company,,UAT-GAP1-P2-08 Omega Private Limited,AABCO2099F,,,,,client,company without sub type
+individual,,UAT-GAP1-P2-08 Priya Shah,ABCPS2100F,,,,,client,

@@ -1,0 +1,24 @@
+{
+  "file_version": "1",
+  "template_version": "SH-1.v1",
+  "note": "Wording of the printed share certificate in Form No. SH-1. The certificate is printed by the browser from print-ready HTML; PracROC does not sign, stamp or seal it. Stamp duty on the certificate under the State Stamp Act is not computed. Check the wording against the current rule before use and record the review below.",
+  "provenance": {
+    "source": "Companies (Share Capital and Debentures) Rules, 2014, rule 5(2) and Form No. SH-1; Companies Act, 2013, section 46",
+    "source_reference": "Rule 5(2) (certificate in Form SH-1 or as near thereto as possible), rule 5(3) (signed by two directors, or a director and the company secretary where one is appointed; the common seal, where the company has one, affixed in their presence), rule 6 (duplicate certificates)",
+    "url": "https://www.mca.gov.in/Ministry/pdf/NCARules_Chapter4.pdf",
+    "retrieved_on": "2026-10-31",
+    "prepared_by": "Claude (AI-drafted seed)",
+    "reviewed_by": null,
+    "review_status": "PENDING_PROFESSIONAL_REVIEW"
+  },
+  "form_title": "Form No. SH-1",
+  "heading": "SHARE CERTIFICATE",
+  "authority_line": "[Pursuant to sub-section (3) of section 46 of the Companies Act, 2013 and rule 5(2) of the Companies (Share Capital and Debentures) Rules, 2014]",
+  "certify_text": "This is to certify that the person(s) named in this Certificate is/are the Registered Holder(s) of the within mentioned share(s) bearing the distinctive number(s) herein specified in the above Company subject to the Memorandum and Articles of Association of the Company and the amount endorsed herein has been paid up on each such share.",
+  "given_under_text": "Given under the common seal of the Company (where the Company has one) / signed on behalf of the Company on {issue_date}.",
+  "signatories": ["Director", "Director", "Company Secretary / Authorised Signatory"],
+  "signatory_note": "Signed by two directors, or by a director and the Company Secretary where the Company has appointed one.",
+  "transfer_note": "Note: No transfer of the share(s) comprised in this Certificate can be registered unless accompanied by this Certificate.",
+  "duplicate_text": "DUPLICATE: issued in lieu of Certificate No. {original_number}.",
+  "cancelled_text": "CANCELLED on {cancellation_date}"
+}

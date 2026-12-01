@@ -1,0 +1,4 @@
+e2e1-pracsync: items to check before starting (generated)
+- service migrate: extra_hosts ['host.docker.internal:host-gateway'] (reaches the host); check what it calls
+- service app: extra_hosts ['host.docker.internal:host-gateway'] (reaches the host); check what it calls
+- compose default TALLY_URL=http://host.docker.internal:9000 reaches the host; set to http://127.0.0.1:9 (check)

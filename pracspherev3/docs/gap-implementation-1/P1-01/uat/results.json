@@ -1,0 +1,142 @@
+{
+  "web": "http://127.0.0.1:47531",
+  "results": [
+    {
+      "step": 1,
+      "name": "signin-admin",
+      "action": "Open PracHub, pick UAT Admin on the hosted sign-in page",
+      "expected": "Lands on Home (Welcome) in the AppShell",
+      "actual": "as expected",
+      "result": "pass",
+      "screenshot": "uat/screenshots/01-signin-admin.png"
+    },
+    {
+      "step": 2,
+      "name": "create-service",
+      "action": "Services > New service: UAT-GAP1-P1-01 Annual ROC filing, owning app pracroc, annual, fee 15000",
+      "expected": "Row shows the code, pracroc, Annual, INR 15,000.00 and an Active tag",
+      "actual": "as expected",
+      "result": "pass",
+      "screenshot": "uat/screenshots/02-create-service.png"
+    },
+    {
+      "step": 3,
+      "name": "create-party",
+      "action": "Parties > New party: company, private limited, UAT-GAP1-P1-01 Client Pvt Ltd",
+      "expected": "Party detail opens with an Engagements tab",
+      "actual": "as expected",
+      "result": "pass",
+      "screenshot": "uat/screenshots/03-create-party.png"
+    },
+    {
+      "step": 4,
+      "name": "create-engagement",
+      "action": "Sign in as UAT Preparer (member); Engagements > New engagement for the party with the service, retainer, fee 60000, owner UAT Preparer, reviewer UAT Reviewer",
+      "expected": "Workspace opens: ENG reference, Draft tag, setup checklist 0 / 5 done, five items, Linked work empty",
+      "actual": "engagement 52672974-6854-4cfa-9c94-16ae458f49e2 created, 0 / 5 done",
+      "result": "pass",
+      "screenshot": "uat/screenshots/04-create-engagement.png"
+    },
+    {
+      "step": 5,
+      "name": "tick-any-order",
+      "action": "Tick 'Owner assigned' first, then 'Fee agreed'; look at 'Scope agreed' and 'Client authorisation'",
+      "expected": "2 / 5 done; ticked items show a green tick and a Done tag; Scope and Client authorisation show their lock reasons",
+      "actual": "as expected",
+      "result": "pass",
+      "screenshot": "uat/screenshots/05-tick-any-order.png"
+    },
+    {
+      "step": 6,
+      "name": "add-evidence",
+      "action": "Edit: write the scope and the PracVault authorisation document id; tick Client authorisation, then Scope agreed",
+      "expected": "4 / 5 done; reviewer approval still locked for the preparer (maker-checker)",
+      "actual": "as expected",
+      "result": "pass",
+      "screenshot": "uat/screenshots/06-add-evidence.png"
+    },
+    {
+      "step": 7,
+      "name": "register-link",
+      "action": "Simulated pracworkos registers job UAT-GAP1-P1-01-JOB-1 with POST /api/engagement-links (service key), twice",
+      "expected": "First call 201, second call 200 with the same link id",
+      "actual": "201 then 200 (same id); a pracroc record from the pracworkos key: 403",
+      "result": "pass",
+      "screenshot": null
+    },
+    {
+      "step": 8,
+      "name": "reviewer-approves",
+      "action": "Sign in as UAT Reviewer (manager), open the engagement, tick Reviewer approval; open Linked work",
+      "expected": "5 / 5 done, every item green; Linked work lists the pracworkos job once, status In Progress",
+      "actual": "as expected",
+      "result": "pass",
+      "screenshot": "uat/screenshots/08-reviewer-approves.png"
+    },
+    {
+      "step": 9,
+      "name": "activity",
+      "action": "Open the Activity tab",
+      "expected": "Created, checklist ticks and the link are listed",
+      "actual": "as expected",
+      "result": "pass",
+      "screenshot": "uat/screenshots/09-activity.png"
+    },
+    {
+      "step": 10,
+      "name": "viewer-read-only",
+      "action": "Sign in as UAT Viewer, open the engagement; PATCH it through the API",
+      "expected": "Page opens read-only (checkboxes disabled, no Edit button); API answers 403",
+      "actual": "read-only page; API PATCH 403",
+      "result": "pass",
+      "screenshot": "uat/screenshots/10-viewer-read-only.png"
+    },
+    {
+      "step": 11,
+      "name": "other-app-denied",
+      "action": "Sign in as UAT Other App (only a PracDraftDesk grant); open /engagements; call the API",
+      "expected": "No Engagements or Services in the nav; page shows 'You need more PracHub access'; API 403 app_access_denied",
+      "actual": "nav hidden, page 403, API 403 app_access_denied",
+      "result": "pass",
+      "screenshot": "uat/screenshots/11-other-app-denied.png"
+    },
+    {
+      "step": 12,
+      "name": "party-engagements-tab",
+      "action": "As UAT Admin open the party, Engagements tab",
+      "expected": "The engagement is listed with 5 / 5 done",
+      "actual": "as expected",
+      "result": "pass",
+      "screenshot": "uat/screenshots/12-party-engagements-tab.png"
+    },
+    {
+      "step": 13,
+      "name": "engagements-list",
+      "action": "As UAT Admin open Engagements and search the UAT tag",
+      "expected": "One row: client, service code, owner, Retainer, 5 / 5 done",
+      "actual": "as expected",
+      "result": "pass",
+      "screenshot": "uat/screenshots/13-engagements-list.png"
+    },
+    {
+      "step": 14,
+      "name": "sign-out",
+      "action": "UAT Admin: avatar menu > Sign out",
+      "expected": "Back on the hosted sign-in page",
+      "actual": "as expected",
+      "result": "pass",
+      "screenshot": "uat/screenshots/14-sign-out.png"
+    },
+    {
+      "step": 15,
+      "name": "console-and-network",
+      "action": "Collect console errors and API 4xx/5xx over the whole run",
+      "expected": "None except the expected 403 denials",
+      "actual": "0 console errors; no unexpected 4xx/5xx",
+      "result": "pass",
+      "screenshot": null
+    }
+  ],
+  "console_errors": [],
+  "bad_responses": []
+}

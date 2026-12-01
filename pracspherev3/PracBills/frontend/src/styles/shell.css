@@ -1,0 +1,1351 @@
+/*
+ * PracSphere app shell, page and grid (suite-wide), v1.
+ *
+ * Canonical copy: pracappsdesign/src/shell.css. Lifted from pracROC's global.css (the chosen standard: navy sidebar
+ * 224px / 68px collapsed, 56px top bar). Needs tokens.css imported first (it defines --pr-sidebar-width etc.).
+ * Markup contract: see DESIGN.md section 4. Reference implementation: pracROC/frontend/src/layouts/AppLayout.tsx.
+ * Plain CSS, no Tailwind, so every Vite app can import it.
+ */
+
+/* pracROC sets this globally; the shell's widths and padded cards depend on it. */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+.pr-shell {
+  display: grid;
+  grid-template-columns: var(--pr-sidebar-width) minmax(0, 1fr);
+  height: 100vh;
+  overflow: hidden;
+}
+
+.pr-shell--collapsed {
+  grid-template-columns: var(--pr-sidebar-collapsed-width) minmax(0, 1fr);
+}
+
+.pr-shell__main {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  height: 100vh;
+}
+
+.pr-shell__content {
+  flex: 1;
+  min-height: 0;
+  overflow: auto;
+}
+
+.pr-sidebar {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  min-width: 0;
+  background: var(--pr-navy);
+  color: var(--pr-navy-text);
+}
+
+.pr-sidebar__brand {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  height: var(--pr-topbar-height);
+  padding: 0 14px 0 16px;
+  flex-shrink: 0;
+}
+
+.pr-sidebar__logo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--pr-on-dark);
+  font-size: 19px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  text-decoration: none;
+}
+
+.pr-sidebar__logo img {
+  width: 26px;
+  height: 26px;
+}
+
+.pr-sidebar__toggle {
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  border: 0;
+  border-radius: var(--pr-radius-sm);
+  background: transparent;
+  color: var(--pr-navy-text);
+  cursor: pointer;
+}
+
+.pr-sidebar__toggle:hover {
+  background: var(--pr-navy-raised);
+}
+
+.pr-sidebar__nav {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  padding: 4px 8px 8px;
+  scrollbar-width: thin;
+  scrollbar-color: var(--pr-navy-scrollbar) transparent;
+}
+
+.pr-nav__item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  min-height: 34px;
+  padding: 6px 10px;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  color: var(--pr-navy-text);
+  font: inherit;
+  font-size: 13.5px;
+  font-weight: 500;
+  text-align: left;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.pr-nav__item:hover {
+  background: var(--pr-navy-raised);
+  color: var(--pr-on-dark);
+}
+
+.pr-nav__item--active,
+.pr-nav__item--active:hover {
+  background: var(--pr-nav-active);
+  color: var(--pr-on-dark);
+}
+
+.pr-nav__item svg {
+  flex-shrink: 0;
+}
+
+.pr-nav__section {
+  padding: 14px 10px 4px;
+  color: var(--pr-navy-muted);
+  font-size: 10.5px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.pr-nav__section:first-child {
+  padding-top: 4px;
+}
+
+.pr-nav__label {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.pr-nav__chevron {
+  opacity: 0.75;
+  transition: transform 0.15s ease;
+}
+
+.pr-nav__chevron--open {
+  transform: rotate(90deg);
+}
+
+.pr-nav__children {
+  position: relative;
+  margin: 2px 0 6px 20px;
+  padding-left: 10px;
+  border-left: 1px solid var(--pr-navy-rule);
+  list-style: none;
+}
+
+.pr-nav__child {
+  display: block;
+  padding: 6px 10px;
+  border-radius: 6px;
+  color: var(--pr-navy-muted);
+  font-size: 13px;
+  font-weight: 500;
+  text-decoration: none;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.pr-nav__child:hover {
+  background: var(--pr-navy-raised);
+  color: var(--pr-on-dark);
+}
+
+.pr-nav__child--active,
+.pr-nav__child--active:hover {
+  background: var(--pr-navy-child-active);
+  color: var(--pr-on-dark);
+}
+
+.pr-sidebar ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.pr-sidebar .pr-nav__children {
+  margin: 2px 0 6px 20px;
+  padding-left: 10px;
+}
+
+.pr-sidebar__org {
+  flex-shrink: 0;
+  margin: 4px 8px 8px;
+}
+
+.pr-org-switch {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  padding: 7px 10px;
+  border: 1px solid var(--pr-navy-border);
+  border-radius: 10px;
+  background: var(--pr-navy-raised);
+  color: var(--pr-on-dark);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.pr-org-switch__icon {
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 8px;
+  background: var(--pr-primary);
+  flex-shrink: 0;
+}
+
+.pr-org-switch__text {
+  flex: 1;
+  min-width: 0;
+}
+
+.pr-org-switch__name {
+  overflow: hidden;
+  font-size: 13px;
+  font-weight: 600;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.pr-org-switch__hint {
+  color: var(--pr-navy-muted);
+  font-size: 11.5px;
+}
+
+.pr-shell--collapsed .pr-nav__label,
+.pr-shell--collapsed .pr-nav__section,
+.pr-shell--collapsed .pr-nav__chevron,
+.pr-shell--collapsed .pr-nav__children,
+.pr-shell--collapsed .pr-sidebar__logo span,
+.pr-shell--collapsed .pr-org-switch__text,
+.pr-shell--collapsed .pr-org-switch__chevron {
+  display: none;
+}
+
+.pr-shell--collapsed .pr-sidebar__brand {
+  flex-direction: column;
+  justify-content: center;
+  height: auto;
+  padding: 12px 0 6px;
+}
+
+.pr-shell--collapsed .pr-nav__item,
+.pr-shell--collapsed .pr-org-switch {
+  justify-content: center;
+  padding-inline: 0;
+}
+
+.pr-topbar {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  height: var(--pr-topbar-height);
+  padding: 0 24px;
+  border-bottom: 1px solid var(--pr-border);
+  background: var(--pr-surface);
+  flex-shrink: 0;
+}
+
+.pr-topbar__search {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex: 1;
+  max-width: 760px;
+  height: 36px;
+  padding: 0 8px 0 12px;
+  border: 1px solid var(--pr-border);
+  border-radius: 8px;
+  background: var(--pr-surface-muted);
+  color: var(--pr-text-muted);
+  font: inherit;
+  font-size: 13px;
+  text-align: left;
+  cursor: pointer;
+}
+
+.pr-topbar__search:hover {
+  border-color: var(--pr-border-hover);
+}
+
+.pr-topbar__search > span:not(.anticon):not(.pr-kbd) {
+  flex: 1;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.pr-kbd {
+  padding: 2px 7px;
+  border: 1px solid var(--pr-border);
+  border-radius: 5px;
+  background: var(--pr-surface);
+  color: var(--pr-text-secondary);
+  font-size: 11.5px;
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.pr-topbar__spacer {
+  flex: 1;
+}
+
+.pr-topbar__actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-left: auto;
+}
+
+/* App extras (DESIGN.md §4.3, 2026-11-12): the app's own top-bar controls (Ask AI, Quick Add, a financial year).
+   Same 10px gap as the bar; buttons are outlined, 36px, 8px corners, icon in the primary colour. Never a solid
+   primary button here: the page's own primary action (New matter, New invoice) is the only solid one on screen. */
+.pr-topbar__extra {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.pr-topbar__button,
+.pr-topbar__extra .ant-btn,
+.pr-topbar__extra .ant-btn.ant-btn-primary {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 36px;
+  padding: 0 12px;
+  border: 1px solid var(--pr-border-strong);
+  border-radius: 8px;
+  background: var(--pr-surface);
+  box-shadow: none;
+  color: var(--pr-text);
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.pr-topbar__button:hover,
+.pr-topbar__button[aria-expanded='true'],
+.pr-topbar__extra .ant-btn:not(:disabled):hover,
+.pr-topbar__extra .ant-btn.ant-btn-primary:not(:disabled):hover {
+  border-color: var(--pr-border-hover);
+  background: var(--pr-surface-muted);
+  color: var(--pr-text);
+}
+
+.pr-topbar__button > svg:first-child,
+.pr-topbar__button > .anticon:first-child,
+.pr-topbar__extra .ant-btn .ant-btn-icon {
+  color: var(--pr-primary);
+}
+
+.pr-icon-button {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  color: var(--pr-text-secondary);
+  cursor: pointer;
+}
+
+.pr-icon-button:hover {
+  background: var(--pr-slate-bg);
+  color: var(--pr-text);
+}
+
+.pr-icon-button__badge {
+  position: absolute;
+  top: 2px;
+  right: 2px;
+  min-width: 16px;
+  height: 16px;
+  padding: 0 4px;
+  border-radius: 8px;
+  background: var(--pr-red);
+  color: var(--pr-on-dark);
+  font-size: 10px;
+  font-weight: 600;
+  line-height: 16px;
+  text-align: center;
+}
+
+.pr-user-menu {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 4px 6px;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.pr-user-menu:hover {
+  background: var(--pr-slate-bg);
+}
+
+.pr-user-menu__name {
+  color: var(--pr-text);
+  font-size: 13.5px;
+  font-weight: 600;
+  line-height: 1.25;
+}
+
+.pr-user-menu__role {
+  color: var(--pr-text-muted);
+  font-size: 12px;
+  line-height: 1.25;
+}
+
+/* Account menu panel (Topbar AccountMenu): who is signed in, then the menu (DESIGN.md section 4.3). */
+.pr-account-menu__panel {
+  width: min(300px, calc(100vw - 16px));
+  overflow: hidden;
+  border: 1px solid var(--pr-border);
+  border-radius: var(--pr-radius-lg);
+  background: var(--pr-surface);
+  box-shadow: var(--pr-shadow-raised);
+}
+
+.pr-account-menu__panel > .ant-dropdown-menu {
+  padding: 6px;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+}
+
+.pr-account-menu__head {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 14px 16px 12px;
+  border-bottom: 1px solid var(--pr-border);
+}
+
+.pr-account-menu__who {
+  min-width: 0;
+}
+
+.pr-account-menu__name {
+  overflow: hidden;
+  color: var(--pr-text);
+  font-size: var(--pr-text-base);
+  font-weight: var(--pr-weight-semibold);
+  line-height: 1.3;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.pr-account-menu__email {
+  overflow: hidden;
+  color: var(--pr-text-muted);
+  font-size: var(--pr-text-xs);
+  line-height: 1.4;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.pr-account-menu__role {
+  display: inline-block;
+  margin-top: 6px;
+  padding: 0 8px;
+  border-radius: var(--pr-radius-xs);
+  background: var(--pr-blue-bg);
+  color: var(--pr-blue-fg);
+  font-size: 11.5px;
+  font-weight: var(--pr-weight-semibold);
+  line-height: 20px;
+}
+
+/* My profile and Account settings pages (shell/AccountPages.tsx, DESIGN.md section 4.3). Settings width (840px). */
+.pr-account-page {
+  display: flex;
+  flex-direction: column;
+  gap: var(--pr-gap-section);
+  width: 100%;
+  max-width: 840px;
+  margin: 0 auto;
+}
+
+.pr-account-page__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.pr-account-page__head h1 {
+  margin: 0;
+  color: var(--pr-text);
+  font-size: var(--pr-text-page);
+  font-weight: var(--pr-weight-bold);
+  line-height: 1.25;
+}
+
+.pr-account-page__head p {
+  margin: 4px 0 0;
+  color: var(--pr-text-muted);
+  font-size: var(--pr-text-sm);
+}
+
+.pr-account-page__card {
+  border: 1px solid var(--pr-border);
+  border-radius: var(--pr-radius);
+  background: var(--pr-surface);
+  box-shadow: var(--pr-shadow);
+}
+
+.pr-account-page__card-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-height: 48px;
+  padding: 8px 16px;
+  border-bottom: 1px solid var(--pr-border);
+}
+
+.pr-account-page__card-head h2 {
+  margin: 0;
+  color: var(--pr-text);
+  font-size: var(--pr-text-card);
+  font-weight: var(--pr-weight-semibold);
+}
+
+.pr-account-page__card-body {
+  padding: 16px;
+}
+
+.pr-account-page__who {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 20px;
+}
+
+.pr-account-page__who-text {
+  min-width: 0;
+}
+
+.pr-account-page__name {
+  color: var(--pr-text);
+  font-size: var(--pr-text-lg);
+  font-weight: var(--pr-weight-semibold);
+}
+
+.pr-account-page__email,
+.pr-account-page__muted {
+  color: var(--pr-text-muted);
+  font-size: var(--pr-text-sm);
+}
+
+.pr-account-page__facts {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 220px), 1fr));
+  gap: 16px 24px;
+  margin: 0;
+}
+
+.pr-account-page__facts dt {
+  color: var(--pr-text-muted);
+  font-size: var(--pr-text-xs);
+}
+
+.pr-account-page__facts dd {
+  margin: 2px 0 0;
+  color: var(--pr-text);
+  font-size: var(--pr-text-base);
+}
+
+.pr-account-page__note {
+  margin: 20px 0 0;
+  color: var(--pr-text-muted);
+  font-size: var(--pr-text-sm);
+}
+
+.pr-account-page__row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 16px;
+  color: var(--pr-text-secondary);
+}
+
+.pr-account-page__devices {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.pr-account-page__devices > li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 0;
+  border-bottom: 1px solid var(--pr-border);
+}
+
+.pr-account-page__devices > li:last-child {
+  border-bottom: 0;
+}
+
+.pr-account-page__device {
+  color: var(--pr-text);
+  font-weight: var(--pr-weight-medium);
+}
+
+.pr-account-page__problem {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 16px;
+  border: 1px solid var(--pr-red-bg);
+  border-radius: var(--pr-radius);
+  background: var(--pr-red-bg);
+  color: var(--pr-red-fg);
+}
+
+.pr-account-page__loading {
+  padding: 24px 0;
+  color: var(--pr-text-muted);
+  text-align: center;
+}
+
+.pr-account-tag {
+  display: inline-block;
+  padding: 0 8px;
+  border-radius: var(--pr-radius-xs);
+  font-size: var(--pr-text-xs);
+  font-weight: var(--pr-weight-semibold);
+  line-height: 20px;
+  vertical-align: middle;
+}
+
+.pr-account-tag--blue { background: var(--pr-blue-bg); color: var(--pr-blue-fg); }
+.pr-account-tag--green { background: var(--pr-green-bg); color: var(--pr-green-fg); }
+.pr-account-tag--orange { background: var(--pr-orange-bg); color: var(--pr-orange-fg); }
+.pr-account-tag--slate { background: var(--pr-slate-bg); color: var(--pr-slate-fg); }
+
+.pr-page {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding: 20px 24px 28px;
+  min-width: 0;
+}
+
+.pr-page__breadcrumbs {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+  color: var(--pr-text-muted);
+  font-size: 12.5px;
+}
+
+.pr-page__breadcrumbs a {
+  color: var(--pr-text-muted);
+  text-decoration: none;
+}
+
+.pr-page__breadcrumbs a:hover {
+  color: var(--pr-primary);
+}
+
+.pr-page__breadcrumbs [aria-current='page'] {
+  color: var(--pr-text);
+  font-weight: 500;
+}
+
+.pr-page__header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px 24px;
+}
+
+.pr-page__title {
+  margin: 0;
+  color: var(--pr-text);
+  font-size: 26px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1.2;
+}
+
+.pr-page__subtitle {
+  margin: 4px 0 0;
+  color: var(--pr-text-secondary);
+  font-size: 14px;
+}
+
+.pr-page__actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.pr-grid {
+  display: grid;
+  gap: 16px;
+  min-width: 0;
+}
+
+.pr-stat-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+  gap: 14px;
+}
+
+@media (max-width: 900px) {
+  .pr-shell {
+    grid-template-columns: var(--pr-sidebar-collapsed-width) minmax(0, 1fr);
+  }
+
+  .pr-shell .pr-nav__label,
+  .pr-shell .pr-nav__section,
+  .pr-shell .pr-nav__chevron,
+  .pr-shell .pr-nav__children,
+  .pr-shell .pr-sidebar__logo span,
+  .pr-shell .pr-org-switch__text,
+  .pr-shell .pr-org-switch__chevron,
+  .pr-shell .pr-sidebar__toggle {
+    display: none;
+  }
+
+  .pr-shell .pr-nav__item,
+  .pr-shell .pr-org-switch {
+    justify-content: center;
+    padding-inline: 0;
+  }
+
+  .pr-topbar {
+    padding: 0 12px;
+    gap: 8px;
+  }
+
+  .pr-user-menu__text {
+    display: none;
+  }
+
+  .pr-page {
+    padding: 16px 12px 24px;
+  }
+}
+
+
+/* ---------- Grids (content layouts) ----------
+ * .pr-stat-grid   KPI row, 190px min, 14px gap (above).
+ * .pr-grid        base: grid, 16px gap.
+ * Modifiers below set the columns; every grid collapses to one column on narrow screens by itself.
+ */
+.pr-grid--cards {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr));
+}
+
+.pr-grid--cards-wide {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 380px), 1fr));
+}
+
+.pr-grid--2 {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.pr-grid--3 {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+/* Record layout: main column 2/3, right rail 1/3 (activity, SLA, related). */
+.pr-grid--main-rail {
+  grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+}
+
+@media (max-width: 1280px) {
+  .pr-grid--main-rail {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 900px) {
+  .pr-grid--2,
+  .pr-grid--3 {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+
+/* =====================================================================
+ * AppShell additions (pracappsdesign/src/shell/*.tsx), from pracROC:
+ * skip link, avatar, command palette, workspace header and focus mode,
+ * plus the app hub grid (new).
+ * ===================================================================== */
+
+.pr-skip-link {
+  position: absolute;
+  top: 8px;
+  left: 8px;
+  z-index: 1000;
+  padding: 8px 12px;
+  border: 0;
+  border-radius: var(--pr-radius-sm);
+  background: var(--pr-primary);
+  color: var(--pr-on-dark);
+  font: inherit;
+  transform: translateY(-200%);
+}
+
+.pr-skip-link:focus-visible {
+  transform: none;
+}
+
+.pr-shell__content:focus {
+  outline: none;
+}
+
+/* App mark when the app has no logo image: initials on a primary tile. */
+.pr-sidebar__mark {
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  flex-shrink: 0;
+  border-radius: var(--pr-radius-control);
+  background: var(--pr-primary);
+  color: var(--pr-on-dark);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0;
+}
+
+/* ---------- Avatar (initials) ---------- */
+.pr-avatar {
+  display: inline-grid;
+  place-items: center;
+  flex-shrink: 0;
+  border-radius: 50%;
+  background: var(--pr-primary-soft);
+  color: var(--pr-primary-strong);
+  font-weight: 600;
+  line-height: 1;
+}
+
+.pr-avatar--entity {
+  border-radius: var(--pr-radius-control);
+  background: var(--pr-navy);
+  color: var(--pr-on-dark);
+}
+
+/* ---------- Top bar extras ---------- */
+.pr-topbar__search > .anticon {
+  color: var(--pr-text-muted);
+}
+
+.pr-topbar__search:focus-visible,
+.pr-icon-button:focus-visible,
+.pr-user-menu:focus-visible {
+  outline: 2px solid var(--pr-primary);
+  outline-offset: 2px;
+}
+
+.pr-icon-button[aria-expanded='true'] {
+  background: var(--pr-primary-soft);
+  color: var(--pr-primary-strong);
+}
+
+/* ---------- Command palette ---------- */
+.pr-palette__hint {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 6px;
+  margin: 8px 0 4px;
+  color: var(--pr-text-muted);
+  font-size: 12px;
+}
+
+.pr-palette__list {
+  max-height: 52vh;
+  margin: 0;
+  padding: 0;
+  overflow-y: auto;
+  list-style: none;
+}
+
+.pr-palette__group {
+  margin: 12px 0 6px;
+  color: var(--pr-text-secondary);
+  font-size: 11.5px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.pr-palette__option {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  padding: 8px 10px;
+  border: 1px solid var(--pr-border);
+  border-radius: var(--pr-radius-control);
+  background: var(--pr-surface);
+  color: var(--pr-text);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+li + li > .pr-palette__option {
+  margin-top: 4px;
+}
+
+.pr-palette__option[aria-selected='true'] {
+  border-color: var(--pr-primary-border);
+  background: var(--pr-primary-soft);
+}
+
+.pr-palette__option-icon {
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border-radius: var(--pr-radius-control);
+  background: var(--pr-blue-bg);
+  color: var(--pr-primary);
+  flex-shrink: 0;
+}
+
+.pr-palette__option-text {
+  flex: 1;
+  min-width: 0;
+}
+
+.pr-palette__option-title {
+  font-size: 13.5px;
+  font-weight: 600;
+}
+
+.pr-palette__option-desc {
+  overflow: hidden;
+  color: var(--pr-text-muted);
+  font-size: 12px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.pr-palette__empty {
+  padding: 16px 4px;
+  color: var(--pr-text-muted);
+}
+
+/* ---------- Workspace (a record opened full-screen, e.g. one company) ---------- */
+.pr-workspace-header__record {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+  flex: 0 1 auto;
+}
+
+.pr-workspace-header__text {
+  min-width: 0;
+}
+
+.pr-workspace-header__name {
+  overflow: hidden;
+  color: var(--pr-text);
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1.3;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.pr-workspace-header__meta {
+  overflow: hidden;
+  color: var(--pr-text-muted);
+  font-size: 12px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.pr-workspace-header__switch {
+  width: 220px;
+  min-width: 140px;
+  flex-shrink: 1;
+}
+
+/* Focus mode: header and the current work only. */
+.pr-workspace--focus .pr-page__breadcrumbs,
+.pr-workspace--focus .pr-workspace-subnav,
+.pr-workspace--focus .pr-workspace-header__meta,
+.pr-workspace--focus .pr-workspace-header__status,
+.pr-workspace--focus .pr-workspace-header__switch {
+  display: none;
+}
+
+/* ---------- App hub grid (top-bar launcher and full-page hub) ---------- */
+.pr-apps {
+  width: 348px;
+  max-width: calc(100vw - 24px);
+}
+
+.pr-apps__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+
+.pr-apps__title {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+  color: var(--pr-text);
+  font-size: var(--pr-text-card);
+  font-weight: 600;
+}
+
+.pr-apps__title span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.pr-apps__back {
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  border: 0;
+  border-radius: var(--pr-radius-sm);
+  background: transparent;
+  color: var(--pr-text-secondary);
+  cursor: pointer;
+}
+
+.pr-apps__back:hover {
+  background: var(--pr-surface-muted);
+  color: var(--pr-text);
+}
+
+.pr-apps__hub-link {
+  color: var(--pr-primary);
+  font-size: var(--pr-text-xs);
+  font-weight: 500;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.pr-apps__search {
+  margin-bottom: 8px;
+}
+
+.pr-apps__body {
+  max-height: min(60vh, 460px);
+  overflow-y: auto;
+  margin: 0 -4px;
+  padding: 0 4px;
+}
+
+.pr-apps__group {
+  margin: 10px 2px 4px;
+  color: var(--pr-text-muted);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.pr-apps__group:first-child {
+  margin-top: 0;
+}
+
+.pr-apps__grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 4px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.pr-apps__cell {
+  position: relative;
+}
+
+.pr-apps__tile {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 7px;
+  width: 100%;
+  padding: 12px 4px 10px;
+  border: 1px solid transparent;
+  border-radius: var(--pr-radius);
+  background: transparent;
+  color: var(--pr-text);
+  font: inherit;
+  text-align: center;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.pr-apps__tile:hover {
+  border-color: var(--pr-border);
+  background: var(--pr-surface-muted);
+}
+
+.pr-apps__tile:focus-visible {
+  outline: 2px solid var(--pr-primary);
+  outline-offset: 1px;
+}
+
+.pr-apps__tile--current {
+  border-color: var(--pr-primary-border);
+  background: var(--pr-primary-soft);
+}
+
+.pr-apps__icon {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: var(--pr-radius-lg);
+  font-size: 21px;
+}
+
+.pr-apps__icon img {
+  width: 26px;
+  height: 26px;
+}
+
+.pr-apps__name {
+  width: 100%;
+  overflow: hidden;
+  font-size: 12.5px;
+  font-weight: 600;
+  line-height: 1.25;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.pr-apps__status {
+  position: absolute;
+  top: -2px;
+  right: -2px;
+  width: 11px;
+  height: 11px;
+  border: 2px solid var(--pr-surface);
+  border-radius: 50%;
+  background: var(--pr-red);
+}
+
+.pr-apps__status--degraded {
+  background: var(--pr-orange);
+}
+
+.pr-apps__more {
+  position: absolute;
+  top: 4px;
+  right: 4px;
+  display: grid;
+  place-items: center;
+  width: 22px;
+  height: 22px;
+  border: 1px solid var(--pr-border);
+  border-radius: var(--pr-radius-sm);
+  background: var(--pr-surface);
+  color: var(--pr-text-secondary);
+  font-size: 10px;
+  cursor: pointer;
+  opacity: 0;
+}
+
+.pr-apps__cell:hover .pr-apps__more,
+.pr-apps__more:focus-visible,
+.pr-apps__tile--current + .pr-apps__more {
+  opacity: 1;
+}
+
+.pr-apps__more:hover {
+  border-color: var(--pr-primary-border);
+  color: var(--pr-primary-strong);
+}
+
+.pr-apps__note {
+  padding: 18px 8px;
+  color: var(--pr-text-secondary);
+  font-size: var(--pr-text-sm);
+  text-align: center;
+}
+
+/* Sub-app grid: the sections of one app. */
+.pr-apps__grid--sub .pr-apps__icon {
+  width: 36px;
+  height: 36px;
+  border-radius: var(--pr-radius-control);
+  font-size: 16px;
+}
+
+.pr-apps__open-app {
+  display: block;
+  margin-top: 10px;
+  padding: 8px;
+  border-top: 1px solid var(--pr-border);
+  color: var(--pr-primary);
+  font-size: var(--pr-text-sm);
+  font-weight: 500;
+  text-align: center;
+  text-decoration: none;
+}
+
+/* Full-page hub (e.g. PracHub home): larger cards with description. */
+.pr-apps--page {
+  width: auto;
+}
+
+.pr-apps--page .pr-apps__body {
+  max-height: none;
+  overflow: visible;
+}
+
+.pr-apps--page .pr-apps__grid {
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 240px), 1fr));
+  gap: var(--pr-gap-stat);
+}
+
+.pr-apps--page .pr-apps__tile {
+  height: 100%;
+  flex-direction: row;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 14px 16px;
+  border-color: var(--pr-border);
+  background: var(--pr-surface);
+  text-align: left;
+}
+
+.pr-apps--page .pr-apps__tile:hover {
+  border-color: var(--pr-primary-border);
+  box-shadow: var(--pr-shadow-raised);
+}
+
+.pr-apps--page .pr-apps__name {
+  font-size: var(--pr-text-card);
+}
+
+.pr-apps__desc {
+  display: -webkit-box;
+  margin-top: 2px;
+  overflow: hidden;
+  color: var(--pr-text-secondary);
+  font-size: var(--pr-text-sm);
+  line-height: 1.4;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+}
+
+.pr-apps__text {
+  flex: 1;
+  min-width: 0;
+}
+
+.pr-apps--page .pr-apps__group {
+  margin: 20px 2px 8px;
+  font-size: var(--pr-text-xs);
+}
+
+.pr-apps--page .pr-apps__more {
+  top: 10px;
+  right: 10px;
+  opacity: 1;
+}
+
+@media (max-width: 900px) {
+  .pr-workspace-header__meta,
+  .pr-workspace-header__label {
+    display: none;
+  }
+
+  .pr-workspace-header__switch {
+    width: 150px;
+    min-width: 0;
+  }
+}
+
+@media (max-width: 640px) {
+  .pr-topbar__search > span:not(.anticon):not(.pr-kbd),
+  .pr-topbar__search .pr-kbd,
+  .pr-topbar__extra,
+  .pr-workspace-header__switch,
+  .pr-workspace-header__status {
+    display: none;
+  }
+
+  .pr-topbar__search {
+    flex: 0 0 36px;
+    justify-content: center;
+    padding: 0;
+  }
+}

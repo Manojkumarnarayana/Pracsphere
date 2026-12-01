@@ -1,0 +1,64 @@
+[
+ {
+  "firm": "firm-a",
+  "role": "admin",
+  "pass": "local",
+  "landing_url": "/",
+  "landing_text": "PracHub\nHome\nPractice dashboard\nParties\nEngagements\nServices\nCommunications\nGroups\nDuplicates\nActivity\nImports\nCompliance\nNotices\nStatus\nGovernance\nAdmin\nE\nE2E1 e2e1-firm-a admin\nadmin\nWelcome, E2E1\nYour apps\nNo apps yet. Your administrator gives access per app.\nYour recent activity\nAll activity \nAd",
+  "/parties": "PracHub\nHome\nPractice dashboard\nParties\nEngagements\nServices\nCommunications\nGroups\nDuplicates\nActivity\nImports\nCompliance\nNotices\nStatus\nGovernance\nAdmin\nE\nE2E1 e2e1-firm-a admin\nadmin\nParties\n\nEvery client, counterparty and contact, shared by all PracSphere apps\n\nNew party\nType\nRole\nStatus\nName\tType\tIdentifier\tRoles\tClient code\tCity\n\nName\n\t\nType\n\t\nIdentifier\n\t\nRoles\n\t\nClient code\n\t\nCity\n\nE2E1-Alp",
+  "/services": "PracHub\nHome\nPractice dashboard\nParties\nEngagements\nServices\nCommunications\nGroups\nDuplicates\nActivity\nImports\nCompliance\nNotices\nStatus\nGovernance\nAdmin\nE\nE2E1 e2e1-firm-a admin\nadmin\nServices\n\nThe firm's service catalogue: what each engagement can include, which app does the work, default fee and recurrence\n\nNew service\nOwning app\nActive\nRefresh\nCode\tName\tOwning app\tChecklist template\tRecurrence",
+  "/status": "PracHub\nHome\nPractice dashboard\nParties\nEngagements\nServices\nCommunications\nGroups\nDuplicates\nActivity\nImports\nCompliance\nNotices\nStatus\nGovernance\nAdmin\nE\nE2E1 e2e1-firm-a admin\nadmin\nApp status\n\nChecked every minute while the PracHub worker runs (last 30 checks shown).\n\nNo apps registered",
+  "result": "signed in"
+ },
+ {
+  "firm": "firm-a",
+  "role": "manager-1",
+  "pass": "local",
+  "landing_url": "/",
+  "landing_text": "PracHub\nHome\nPractice dashboard\nParties\nEngagements\nServices\nCommunications\nGroups\nDuplicates\nActivity\nImports\nCompliance\nNotices\nStatus\nGovernance\nE\nE2E1 e2e1-firm-a manager-1\nmanager\nWelcome, E2E1\nYour apps\nNo apps yet. Your administrator gives access per app.\nYour recent activity\nAll activity \nNo",
+  "/parties": "PracHub\nHome\nPractice dashboard\nParties\nEngagements\nServices\nCommunications\nGroups\nDuplicates\nActivity\nImports\nCompliance\nNotices\nStatus\nGovernance\nE\nE2E1 e2e1-firm-a manager-1\nmanager\nParties\n\nEvery client, counterparty and contact, shared by all PracSphere apps\n\nNew party\nType\nRole\nStatus\nName\tType\tIdentifier\tRoles\tClient code\tCity\n\nName\n\t\nType\n\t\nIdentifier\n\t\nRoles\n\t\nClient code\n\t\nCity\n\nE2E1-Alp",
+  "/services": "PracHub\nHome\nPractice dashboard\nParties\nEngagements\nServices\nCommunications\nGroups\nDuplicates\nActivity\nImports\nCompliance\nNotices\nStatus\nGovernance\nE\nE2E1 e2e1-firm-a manager-1\nmanager\nServices\n\nThe firm's service catalogue: what each engagement can include, which app does the work, default fee and recurrence\n\nNew service\nOwning app\nActive\nRefresh\nCode\tName\tOwning app\tChecklist template\tRecurrence",
+  "/status": "PracHub\nHome\nPractice dashboard\nParties\nEngagements\nServices\nCommunications\nGroups\nDuplicates\nActivity\nImports\nCompliance\nNotices\nStatus\nGovernance\nE\nE2E1 e2e1-firm-a manager-1\nmanager\nApp status\n\nChecked every minute while the PracHub worker runs (last 30 checks shown).\n\nNo apps registered",
+  "result": "signed in"
+ },
+ {
+  "firm": "firm-a",
+  "role": "member-1",
+  "pass": "local",
+  "landing_url": "/",
+  "landing_text": "PracHub\nHome\nPractice dashboard\nParties\nEngagements\nServices\nCommunications\nGroups\nActivity\nImports\nCompliance\nNotices\nStatus\nE\nE2E1 e2e1-firm-a member-1\nmember\nWelcome, E2E1\nYour apps\nNo apps yet. Your administrator gives access per app.\nYour recent activity\nAll activity \nNothing yet",
+  "/parties": "PracHub\nHome\nPractice dashboard\nParties\nEngagements\nServices\nCommunications\nGroups\nActivity\nImports\nCompliance\nNotices\nStatus\nE\nE2E1 e2e1-firm-a member-1\nmember\nParties\n\nEvery client, counterparty and contact, shared by all PracSphere apps\n\nNew party\nType\nRole\nStatus\nName\tType\tIdentifier\tRoles\tClient code\tCity\n\nName\n\t\nType\n\t\nIdentifier\n\t\nRoles\n\t\nClient code\n\t\nCity\n\nE2E1-Alpha Pvt Ltd\tCompany \u00b7 Pri",
+  "/services": "PracHub\nHome\nPractice dashboard\nParties\nEngagements\nServices\nCommunications\nGroups\nActivity\nImports\nCompliance\nNotices\nStatus\nE\nE2E1 e2e1-firm-a member-1\nmember\nServices\n\nThe firm's service catalogue: what each engagement can include, which app does the work, default fee and recurrence\n\nOwning app\nActive\nRefresh\nCode\tName\tOwning app\tChecklist template\tRecurrence\tDefault fee\tStatus\n\nCode\n\t\nName\n\t\nO",
+  "/status": "PracHub\nHome\nPractice dashboard\nParties\nEngagements\nServices\nCommunications\nGroups\nActivity\nImports\nCompliance\nNotices\nStatus\nE\nE2E1 e2e1-firm-a member-1\nmember\nApp status\n\nChecked every minute while the PracHub worker runs (last 30 checks shown).\n\nNo apps registered",
+  "result": "signed in"
+ },
+ {
+  "firm": "firm-a",
+  "role": "viewer",
+  "pass": "local",
+  "landing_url": "/",
+  "landing_text": "PracHub\nHome\nPractice dashboard\nParties\nEngagements\nServices\nCommunications\nGroups\nActivity\nCompliance\nNotices\nStatus\nE\nE2E1 e2e1-firm-a viewer\nviewer\nWelcome, E2E1\nYour apps\nNo apps yet. Your administrator gives access per app.\nYour recent activity\nAll activity \nNothing yet",
+  "/parties": "PracHub\nHome\nPractice dashboard\nParties\nEngagements\nServices\nCommunications\nGroups\nActivity\nCompliance\nNotices\nStatus\nE\nE2E1 e2e1-firm-a viewer\nviewer\nParties\n\nEvery client, counterparty and contact, shared by all PracSphere apps\n\nType\nRole\nStatus\nName\tType\tIdentifier\tRoles\tClient code\tCity\n\nName\n\t\nType\n\t\nIdentifier\n\t\nRoles\n\t\nClient code\n\t\nCity\n\nE2E1-Alpha Pvt Ltd\tCompany \u00b7 Private limited\tCIN U74",
+  "/services": "PracHub\nHome\nPractice dashboard\nParties\nEngagements\nServices\nCommunications\nGroups\nActivity\nCompliance\nNotices\nStatus\nE\nE2E1 e2e1-firm-a viewer\nviewer\nServices\n\nThe firm's service catalogue: what each engagement can include, which app does the work, default fee and recurrence\n\nOwning app\nActive\nRefresh\nCode\tName\tOwning app\tChecklist template\tRecurrence\tDefault fee\tStatus\n\nCode\n\t\nName\n\t\nOwning app\n",
+  "/status": "PracHub\nHome\nPractice dashboard\nParties\nEngagements\nServices\nCommunications\nGroups\nActivity\nCompliance\nNotices\nStatus\nE\nE2E1 e2e1-firm-a viewer\nviewer\nApp status\n\nChecked every minute while the PracHub worker runs (last 30 checks shown).\n\nNo apps registered",
+  "result": "signed in"
+ },
+ {
+  "firm": "firm-a",
+  "role": "no-grant",
+  "pass": "local",
+  "landing_url": "/login?sso_error=denied",
+  "landing_text": "PracHub\nYou do not have access to PracHub. Ask your administrator.\nTry again\nSign in as someone else",
+  "/parties": "PracHub\nYou do not have access to PracHub. Ask your administrator.\nTry again\nSign in as someone else",
+  "/services": "PracHub\nYou do not have access to PracHub. Ask your administrator.\nTry again\nSign in as someone else",
+  "/status": "PracHub\nSigning you in with PracSphere\u2026",
+  "result": "signed in"
+ },
+ {
+  "firm": "firm-b",
+  "role": "admin",
+  "pass": "local",
+  "result": "error: TimeoutError: Timeout 20000ms exceeded.\n=========================== logs ===========================\nwaiting for navigation to \"re.compile('http://127\\\\.0\\\\.0\\\\.1:15930')\" until 'load'\n=============================",
+  "url_at_error": "http://127.0.0.1:18001/login?return_to=http%3A%2F%2F127.0.0.1%3A15930%2Flogin"
+ }
+]

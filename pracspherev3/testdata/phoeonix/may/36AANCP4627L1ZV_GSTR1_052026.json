@@ -1,0 +1,196 @@
+{
+  "gstin": "36AANCP4627L1ZV",
+  "fp": "052026",
+  "b2b": [
+    {
+      "ctin": "24AABCD1683Q1ZC",
+      "inv": [
+        {
+          "inum": "PPL/26-27/0018",
+          "idt": "13-05-2026",
+          "val": 1791323.16,
+          "pos": "24",
+          "rchrg": "N",
+          "inv_typ": "R",
+          "itms": [
+            {
+              "num": 1,
+              "itm_det": {
+                "txval": 632208,
+                "rt": 5,
+                "iamt": 31610.41,
+                "camt": 0,
+                "samt": 0,
+                "csamt": 0
+              }
+            },
+            {
+              "num": 2,
+              "itm_det": {
+                "txval": 955512.5,
+                "rt": 18,
+                "iamt": 171992.25,
+                "camt": 0,
+                "samt": 0,
+                "csamt": 0
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "ctin": "29AJBPC2257P1ZZ",
+      "inv": [
+        {
+          "inum": "PPL/26-27/0020",
+          "idt": "21-05-2026",
+          "val": 115998.75,
+          "pos": "29",
+          "rchrg": "N",
+          "inv_typ": "R",
+          "itms": [
+            {
+              "num": 1,
+              "itm_det": {
+                "txval": 110475,
+                "rt": 5,
+                "iamt": 5523.75,
+                "camt": 0,
+                "samt": 0,
+                "csamt": 0
+              }
+            }
+          ]
+        },
+        {
+          "inum": "PPL/26-27/0019",
+          "idt": "18-05-2026",
+          "val": 149788.8,
+          "pos": "29",
+          "rchrg": "N",
+          "inv_typ": "R",
+          "itms": [
+            {
+              "num": 1,
+              "itm_det": {
+                "txval": 142656,
+                "rt": 5,
+                "iamt": 7132.8,
+                "camt": 0,
+                "samt": 0,
+                "csamt": 0
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "cdnr": [],
+  "hsn": {
+    "hsn_b2b": [
+      {
+        "num": 1,
+        "hsn_sc": "39241090",
+        "txval": 778062.5,
+        "iamt": 140051.25,
+        "camt": 0,
+        "samt": 0,
+        "csamt": 0,
+        "desc": "",
+        "user_desc": "",
+        "uqc": "NOS",
+        "qty": 10642,
+        "rt": 18
+      },
+      {
+        "num": 2,
+        "hsn_sc": "39269080",
+        "txval": 481898,
+        "iamt": 24094.91,
+        "camt": 0,
+        "samt": 0,
+        "csamt": 0,
+        "desc": "",
+        "user_desc": "",
+        "uqc": "NOS",
+        "qty": 13520,
+        "rt": 5
+      },
+      {
+        "num": 3,
+        "hsn_sc": "39269099",
+        "txval": 253131,
+        "iamt": 12656.55,
+        "camt": 0,
+        "samt": 0,
+        "csamt": 0,
+        "desc": "",
+        "user_desc": "",
+        "uqc": "NOS",
+        "qty": 6001,
+        "rt": 5
+      },
+      {
+        "num": 4,
+        "hsn_sc": "40149030",
+        "txval": 150310,
+        "iamt": 7515.5,
+        "camt": 0,
+        "samt": 0,
+        "csamt": 0,
+        "desc": "",
+        "user_desc": "",
+        "uqc": "NOS",
+        "qty": 5868,
+        "rt": 5
+      },
+      {
+        "num": 5,
+        "hsn_sc": "40149030",
+        "txval": 100250,
+        "iamt": 18045,
+        "camt": 0,
+        "samt": 0,
+        "csamt": 0,
+        "desc": "",
+        "user_desc": "",
+        "uqc": "NOS",
+        "qty": 5868,
+        "rt": 18
+      },
+      {
+        "num": 6,
+        "hsn_sc": "40149090",
+        "txval": 77200,
+        "iamt": 13896,
+        "camt": 0,
+        "samt": 0,
+        "csamt": 0,
+        "desc": "",
+        "user_desc": "",
+        "uqc": "NOS",
+        "qty": 1688,
+        "rt": 18
+      }
+    ]
+  },
+  "doc_issue": {
+    "doc_det": [
+      {
+        "doc_num": 1,
+        "docs": [
+          {
+            "cancel": 0,
+            "from": "PPL/26-27/0018",
+            "net_issue": 3,
+            "num": 1,
+            "to": "PPL/26-27/0020",
+            "totnum": 3
+          }
+        ]
+      }
+    ]
+  }
+}

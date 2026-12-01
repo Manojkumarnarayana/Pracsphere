@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Doc types - PracMDOCR (mockscreen)</title>
+<style>
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,"Noto Sans",sans-serif;font-size:14px;color:rgba(0,0,0,.88);background:#f5f5f5;line-height:1.5715}
+a{color:#1677ff;text-decoration:none}
+.layout{display:flex;min-height:100vh}
+.sider{width:220px;flex:0 0 220px;background:#fff;border-right:1px solid rgba(5,5,5,.06)}
+.logo{height:56px;display:flex;align-items:center;gap:10px;padding:0 20px;font-weight:700;font-size:16px}
+.logo .mark{width:26px;height:26px;border-radius:6px;background:#1677ff;color:#fff;display:flex;align-items:center;justify-content:center;font-size:12px}
+.menu{list-style:none;margin:4px 0;padding:0 4px}
+.menu li a{display:flex;align-items:center;gap:10px;height:40px;padding:0 16px;margin:4px 0;border-radius:8px;color:rgba(0,0,0,.88)}
+.menu li a:hover{background:rgba(0,0,0,.04)}
+.menu li.sel a{background:#e6f4ff;color:#1677ff;font-weight:500}
+.menu .ic{width:16px;text-align:center;opacity:.75;font-size:13px}
+.menu .badge{margin-left:auto;background:#ff4d4f;color:#fff;border-radius:10px;font-size:12px;line-height:20px;min-width:20px;padding:0 6px;text-align:center}
+.menu .sep{height:1px;background:rgba(5,5,5,.06);margin:8px 12px}
+.main{flex:1;min-width:0;display:flex;flex-direction:column}
+.header{height:56px;background:#fff;border-bottom:1px solid rgba(5,5,5,.06);display:flex;align-items:center;padding:0 20px;gap:12px}
+.crumb{color:rgba(0,0,0,.45)}.crumb b{color:rgba(0,0,0,.88);font-weight:400}
+.header .sp{flex:1}
+.tenant{padding:2px 10px;border:1px solid #d9d9d9;border-radius:6px;font-size:13px;color:rgba(0,0,0,.65)}
+.user{display:flex;align-items:center;gap:8px}
+.avatar{width:24px;height:24px;border-radius:50%;background:#1677ff;color:#fff;display:flex;align-items:center;justify-content:center;font-size:12px}
+.muted{color:rgba(0,0,0,.45)}.small{font-size:12px}
+.content{padding:20px;min-width:0}
+.ptitle{display:flex;align-items:center;gap:12px;margin-bottom:16px}
+.ptitle h1{font-size:20px;font-weight:600;margin:0;white-space:nowrap}
+.ptitle .sp{flex:1}
+.card{background:#fff;border-radius:8px;border:1px solid #f0f0f0;margin-bottom:16px}
+.card>.ch{display:flex;align-items:center;gap:8px;padding:0 16px;min-height:48px;border-bottom:1px solid #f0f0f0;font-weight:600}
+.card>.ch .sp{flex:1}.card>.ch .x{font-weight:400}
+.card>.cb{padding:16px}
+.card>.cb.np{padding:0}
+.row{display:flex;gap:16px}.row>*{flex:1;min-width:0}
+.grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.stat .lbl{color:rgba(0,0,0,.45);font-size:13px}.stat .val{font-size:26px;font-weight:600;margin-top:2px}
+.btn{display:inline-flex;align-items:center;gap:6px;height:32px;padding:0 15px;border-radius:6px;border:1px solid #d9d9d9;background:#fff;color:rgba(0,0,0,.88);font-size:14px;cursor:pointer;white-space:nowrap;font-family:inherit}
+.btn.pri{background:#1677ff;border-color:#1677ff;color:#fff}
+.btn.dng{color:#ff4d4f;border-color:#ff4d4f}
+.btn.sm{height:24px;padding:0 7px;font-size:13px;border-radius:4px}
+.btn.lnk{border:0;background:none;color:#1677ff;padding:0 4px}
+.btn[disabled]{background:#f5f5f5;color:rgba(0,0,0,.25);border-color:#d9d9d9;cursor:not-allowed}
+.tag{display:inline-block;font-size:12px;line-height:20px;padding:0 7px;border-radius:4px;border:1px solid #d9d9d9;background:#fafafa;color:rgba(0,0,0,.88);white-space:nowrap}
+.t-blue{color:#0958d9;background:#e6f4ff;border-color:#91caff}
+.t-green{color:#389e0d;background:#f6ffed;border-color:#b7eb8f}
+.t-gold{color:#d48806;background:#fffbe6;border-color:#ffe58f}
+.t-orange{color:#d46b08;background:#fff7e6;border-color:#ffd591}
+.t-red{color:#cf1322;background:#fff1f0;border-color:#ffa39e}
+.t-purple{color:#531dab;background:#f9f0ff;border-color:#d3adf7}
+.t-cyan{color:#08979c;background:#e6fffb;border-color:#87e8de}
+.t-grey{color:rgba(0,0,0,.45);background:#fafafa;border-color:#d9d9d9}
+.t-magenta{color:#c41d7f;background:#fff0f6;border-color:#ffadd2}
+table.tb{width:100%;border-collapse:collapse}
+.tb th{background:#fafafa;text-align:left;font-weight:600;padding:10px 12px;border-bottom:1px solid #f0f0f0;font-size:13px;white-space:nowrap}
+.tb td{padding:10px 12px;border-bottom:1px solid #f0f0f0;vertical-align:middle}
+.tb tr:hover td{background:#fafafa}
+.tb tr.hl td{background:#fffbe6}
+.tb tr.hl2 td{background:#fff1f0}
+.mono{font-family:ui-monospace,SFMono-Regular,Consolas,"Liberation Mono",monospace;font-size:13px}
+.alert{display:flex;gap:10px;padding:9px 14px;border-radius:8px;border:1px solid;margin-bottom:16px;align-items:flex-start}
+.alert .ai{font-weight:700}
+.a-warn{background:#fffbe6;border-color:#ffe58f}
+.a-err{background:#fff2f0;border-color:#ffccc7}
+.a-info{background:#e6f4ff;border-color:#91caff}
+.a-ok{background:#f6ffed;border-color:#b7eb8f}
+.field{margin-bottom:14px}.field label{display:block;margin-bottom:6px}
+.field label .req{color:#ff4d4f;margin-right:4px}
+.input,.select{height:32px;border:1px solid #d9d9d9;border-radius:6px;padding:4px 11px;background:#fff;width:100%;display:flex;align-items:center;gap:6px;color:rgba(0,0,0,.88)}
+.select:after{content:"\25BE";margin-left:auto;color:rgba(0,0,0,.25)}
+.input.ph{color:rgba(0,0,0,.25)}
+.textarea{border:1px solid #d9d9d9;border-radius:6px;padding:8px 11px;background:#fff;min-height:80px}
+.help{font-size:12px;color:rgba(0,0,0,.45);margin-top:4px}
+.err-text{font-size:12px;color:#ff4d4f;margin-top:4px}
+.chip{display:inline-flex;align-items:center;gap:4px;background:rgba(0,0,0,.06);border-radius:4px;padding:0 6px;font-size:12px;line-height:22px}
+.switch{display:inline-block;width:44px;height:22px;border-radius:11px;background:rgba(0,0,0,.25);position:relative;vertical-align:middle}
+.switch:after{content:"";position:absolute;top:2px;left:2px;width:18px;height:18px;border-radius:50%;background:#fff}
+.switch.on{background:#1677ff}.switch.on:after{left:24px}
+.prog{height:6px;background:rgba(0,0,0,.06);border-radius:3px;overflow:hidden;min-width:60px}
+.prog i{display:block;height:100%;background:#1677ff}
+.prog i.g{background:#52c41a}.prog i.r{background:#ff4d4f}.prog i.o{background:#faad14}
+.pcell{display:flex;align-items:center;gap:8px}.pcell .prog{flex:1}
+.ck{list-style:none;margin:0;padding:0}
+.ck li{display:flex;gap:10px;padding:10px 16px;border-bottom:1px solid #f0f0f0;align-items:flex-start}
+.ck li:last-child{border-bottom:0}
+.box{width:18px;height:18px;flex:0 0 18px;border-radius:4px;border:1px solid #d9d9d9;background:#fff;display:flex;align-items:center;justify-content:center;font-size:12px;margin-top:2px;color:#fff}
+.box.done{background:#52c41a;border-color:#52c41a}
+.box.fail{background:#ff4d4f;border-color:#ff4d4f}
+.box.run{border-color:#1677ff;background:#e6f4ff;color:#1677ff}
+.box.wait{border-color:#faad14;background:#fffbe6;color:#d48806}
+.box.skip{background:#b7eb8f;border-color:#b7eb8f}
+.ck li.done .nm{color:#389e0d}
+.ck .nm{font-weight:500}.ck .bd{flex:1;min-width:0}.ck .ac{display:flex;gap:6px;align-items:center}
+.kv{display:grid;grid-template-columns:150px 1fr;gap:6px 12px;font-size:13px}
+.kv dt{color:rgba(0,0,0,.45)}.kv dd{margin:0}
+.dropzone{border:1px dashed #d9d9d9;border-radius:8px;background:#fafafa;padding:28px;text-align:center}
+.dropzone .big{font-size:36px;color:#1677ff;line-height:1}
+.empty{text-align:center;padding:40px 20px;color:rgba(0,0,0,.45)}
+.tabs{display:flex;gap:24px;border-bottom:1px solid #f0f0f0;padding:0 16px}
+.tabs>span{padding:12px 0;cursor:pointer}.tabs>span.on{color:#1677ff;border-bottom:2px solid #1677ff;margin-bottom:-1px}
+.filters{display:flex;gap:8px;flex-wrap:wrap;align-items:center;padding:12px 16px;border-bottom:1px solid #f0f0f0}
+.filters .select,.filters .input{width:auto;min-width:130px}
+.pager{display:flex;justify-content:flex-end;gap:6px;padding:12px 16px;align-items:center}
+.pager span{min-width:32px;height:32px;display:inline-flex;align-items:center;justify-content:center;border-radius:6px}
+.pager span.on{border:1px solid #1677ff;color:#1677ff}
+.dot{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:6px;vertical-align:middle}
+.d-g{background:#52c41a}.d-r{background:#ff4d4f}.d-o{background:#faad14}.d-b{background:#1677ff}.d-x{background:#bfbfbf}
+</style></head>
+<body><div class="layout">
+<aside class="sider"><div class="logo"><span class="mark">MD</span>PracMDOCR</div><ul class="menu"><li><a href="dashboard.html"><span class="ic">&#9632;</span>Dashboard</a></li><li><a href="new-job.html"><span class="ic">&#10133;</span>New job</a></li><li><a href="jobs.html"><span class="ic">&#9776;</span>Jobs</a></li><li><a href="job-review.html"><span class="ic">&#9998;</span>Review queue<span class="badge">6</span></a></li><li class="sep"></li><li class="sel"><a href="doc-types.html"><span class="ic">&#9636;</span>Doc types</a></li><li><a href="field-rules.html"><span class="ic">&#10070;</span>Field rules</a></li><li><a href="settings-privacy.html"><span class="ic">&#9881;</span>Retention &amp; privacy</a></li><li><a href="audit-log.html"><span class="ic">&#9783;</span>Audit log</a></li><li><a href="integrations.html"><span class="ic">&#8644;</span>Integrations</a></li></ul></aside>
+<div class="main">
+<header class="header"><span class="crumb">Configuration / <b>Doc types</b></span><span class="sp"></span>
+<span class="tenant">Sai &amp; Associates</span>
+<span class="user"><span class="avatar">P</span>Priya S. <span class="muted small">manager</span></span></header>
+<main class="content">
+<div class="ptitle"><h1>Doc types</h1><span class="muted">Which fields to expect per document type, and how to recognise it</span><span class="sp"></span><button class="btn">Copy a system type</button><button class="btn pri">+ New doc type</button></div>
+<div class="row">
+ <div style="flex:.9"><div class="card"><div class="filters"><div class="input ph" style="min-width:200px">Search doc types</div><div class="select">All origins</div></div>
+  <div class="cb np"><table class="tb"><tr><th>Doc type</th><th>Origin</th><th>Ver</th><th>Review</th><th>State</th></tr><tr style="background:#e6f4ff"><td><b>DIR-3 KYC</b><div class="mono small muted">dir3_kyc</div></td><td><span class="tag t-blue">tenant</span><div class="small muted">tenant copy of system v2</div></td><td>v3</td><td><span class="tag t-gold">review</span></td><td><span class="tag t-green">active</span></td></tr><tr><td><b>Certificate of Incorporation</b><div class="mono small muted">coi</div></td><td><span class="tag t-grey">system</span><div class="small muted"></div></td><td>v1</td><td></td><td><span class="tag t-green">active</span></td></tr><tr><td><b>Memorandum of Association</b><div class="mono small muted">moa</div></td><td><span class="tag t-grey">system</span><div class="small muted"></div></td><td>v1</td><td><span class="tag t-gold">review</span></td><td><span class="tag t-green">active</span></td></tr><tr><td><b>Articles of Association</b><div class="mono small muted">aoa</div></td><td><span class="tag t-grey">system</span><div class="small muted"></div></td><td>v1</td><td><span class="tag t-gold">review</span></td><td><span class="tag t-green">active</span></td></tr><tr><td><b>PAN card</b><div class="mono small muted">pan_card</div></td><td><span class="tag t-grey">system</span><div class="small muted"></div></td><td>v2</td><td></td><td><span class="tag t-green">active</span></td></tr><tr><td><b>DIN allotment letter</b><div class="mono small muted">din_allotment</div></td><td><span class="tag t-grey">system</span><div class="small muted"></div></td><td>v1</td><td></td><td><span class="tag t-green">active</span></td></tr><tr><td><b>Bank statement</b><div class="mono small muted">bank_statement</div></td><td><span class="tag t-blue">tenant</span><div class="small muted">tenant copy of system v1</div></td><td>v2</td><td></td><td><span class="tag t-green">active</span></td></tr><tr><td><b>GST registration certificate (REG-06)</b><div class="mono small muted">gst_certificate</div></td><td><span class="tag t-grey">system</span><div class="small muted"></div></td><td>v1</td><td></td><td><span class="tag t-green">active</span></td></tr><tr><td><b>Tax invoice</b><div class="mono small muted">invoice</div></td><td><span class="tag t-grey">system</span><div class="small muted"></div></td><td>v1</td><td></td><td><span class="tag t-green">active</span></td></tr><tr><td><b>Certified board resolution</b><div class="mono small muted">board_resolution</div></td><td><span class="tag t-grey">system</span><div class="small muted"></div></td><td>v1</td><td><span class="tag t-gold">review</span></td><td><span class="tag t-green">active</span></td></tr><tr><td><b>Share certificate</b><div class="mono small muted">share_certificate</div></td><td><span class="tag t-grey">system</span><div class="small muted"></div></td><td>v1</td><td></td><td><span class="tag t-green">active</span></td></tr><tr><td><b>LLP agreement (Form 3 attachment)</b><div class="mono small muted">llp_agreement</div></td><td><span class="tag t-blue">tenant</span><div class="small muted">tenant</div></td><td>v1</td><td><span class="tag t-gold">review</span></td><td><span class="tag t-grey">inactive</span></td></tr><tr><td><b>Other / unknown</b><div class="mono small muted">other</div></td><td><span class="tag t-grey">system</span><div class="small muted"></div></td><td>v1</td><td></td><td><span class="tag t-green">active</span></td></tr></table></div></div></div>
+ <div style="flex:1.5">
+  <div class="card"><div class="ch">DIR-3 KYC <span class="mono x small muted">dir3_kyc</span> <span class="tag t-blue">tenant</span> <span class="tag">v3 current</span><span class="sp"></span><button class="btn sm">Versions (3)</button><button class="btn sm">Deactivate</button><button class="btn sm pri">Save as v4</button></div>
+   <div class="cb">
+    <div class="row">
+     <div><div class="field"><label>Name</label><div class="input">DIR-3 KYC</div></div>
+      <div class="field"><label>Description</label><div class="textarea" style="min-height:56px">Annual KYC of a director (Rule 12A), signed copy scanned for the KYC file.</div></div></div>
+     <div><div class="field"><label>Require review before delivery</label><span class="switch on"></span> <span class="small muted">every job of this type waits for a person</span></div>
+      <div class="field"><label>Retention override</label><div class="select">60 days after close</div><div class="help">Shorter than tenant default (90). Copied from system v2 on 02-09-2026.</div></div>
+      <div class="field"><label>Classification threshold</label><div class="input">0.70</div></div></div>
+    </div>
+   </div></div>
+  <div class="card"><div class="ch">Expected fields <span class="tag">10</span><span class="sp"></span><button class="btn sm">+ Add field</button></div>
+   <div class="cb np"><table class="tb"><tr><th>Key</th><th>Type</th><th>Label</th><th>Required</th><th>Min conf.</th><th>Multiple</th><th>Storage</th></tr><tr><td class="mono">person_name</td><td><span class="tag t-cyan">person_name</span></td><td>Director name</td><td>yes</td><td>0.85</td><td>no</td><td><span class="tag t-red">vault</span></td></tr><tr><td class="mono">din</td><td><span class="tag t-cyan">din</span></td><td>DIN</td><td>yes</td><td>0.90</td><td>no</td><td><span class="tag t-red">vault</span></td></tr><tr><td class="mono">pan</td><td><span class="tag t-cyan">pan</span></td><td>Income-tax PAN</td><td>yes</td><td>0.90</td><td>no</td><td><span class="tag t-red">vault</span></td></tr><tr><td class="mono">dob</td><td><span class="tag t-cyan">date</span></td><td>Date of birth</td><td>yes</td><td>0.85</td><td>no</td><td>-</td></tr><tr><td class="mono">aadhaar_last4</td><td><span class="tag t-cyan">aadhaar</span></td><td>Aadhaar (last 4 kept)</td><td>no</td><td>0.85</td><td>no</td><td><span class="tag t-red">vault</span></td></tr><tr><td class="mono">father_name</td><td><span class="tag t-cyan">person_name</span></td><td>Father's name</td><td>yes</td><td>0.80</td><td>no</td><td>-</td></tr><tr><td class="mono">address</td><td><span class="tag t-cyan">address</span></td><td>Permanent address</td><td>yes</td><td>0.75</td><td>no</td><td>-</td></tr><tr><td class="mono">phone</td><td><span class="tag t-cyan">phone</span></td><td>Mobile number</td><td>yes</td><td>0.85</td><td>no</td><td><span class="tag t-red">vault</span></td></tr><tr><td class="mono">email</td><td><span class="tag t-cyan">email</span></td><td>Email</td><td>yes</td><td>0.85</td><td>no</td><td><span class="tag t-red">vault</span></td></tr><tr><td class="mono">passport</td><td><span class="tag t-cyan">passport</span></td><td>Passport (foreign nationals)</td><td>no</td><td>0.90</td><td>no</td><td><span class="tag t-red">vault</span></td></tr></table></div></div>
+  <div class="card"><div class="ch">Classifier signals</div><div class="cb np"><table class="tb">
+   <tr><th>Signal</th><th>Pattern</th><th>Pages</th><th>Weight</th></tr>
+   <tr><td>Title phrase</td><td class="mono">FORM DIR-3 KYC</td><td>first 3</td><td>0.50</td></tr>
+   <tr><td>Title phrase</td><td class="mono">rule 12A</td><td>first 3</td><td>0.15</td></tr>
+   <tr><td>Identifier present</td><td class="mono">din</td><td>any</td><td>0.20</td></tr>
+   <tr><td>Identifier present</td><td class="mono">pan</td><td>any</td><td>0.10</td></tr>
+   <tr><td>Negative phrase</td><td class="mono">DIR-3 (application for DIN)</td><td>first</td><td>-0.40</td></tr>
+  </table></div></div>
+  <div class="small muted">Jobs record the template version they were extracted with; saving v4 does not change closed jobs. Re-run a job to use v4.</div>
+ </div>
+</div>
+</main>
+</div></div></body></html>

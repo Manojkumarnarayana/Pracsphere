@@ -1,0 +1,372 @@
+{
+  "generated_at": "2026-10-31T15:15:02.232591+00:00",
+  "backend_modules": [
+    {
+      "module": "clients.py",
+      "exists": true,
+      "tenant_context": true,
+      "tenant_filter": true
+    },
+    {
+      "module": "entities.py",
+      "exists": true,
+      "tenant_context": true,
+      "tenant_filter": true
+    },
+    {
+      "module": "company_master.py",
+      "exists": true,
+      "tenant_context": true,
+      "tenant_filter": true
+    },
+    {
+      "module": "directors_kmp.py",
+      "exists": true,
+      "tenant_context": true,
+      "tenant_filter": true
+    },
+    {
+      "module": "shareholders.py",
+      "exists": true,
+      "tenant_context": true,
+      "tenant_filter": true
+    },
+    {
+      "module": "documents.py",
+      "exists": true,
+      "tenant_context": true,
+      "tenant_filter": true
+    },
+    {
+      "module": "compliance.py",
+      "exists": true,
+      "tenant_context": true,
+      "tenant_filter": true
+    },
+    {
+      "module": "filings.py",
+      "exists": true,
+      "tenant_context": true,
+      "tenant_filter": true
+    },
+    {
+      "module": "filing_references.py",
+      "exists": true,
+      "tenant_context": true,
+      "tenant_filter": true
+    },
+    {
+      "module": "dsc.py",
+      "exists": true,
+      "tenant_context": true,
+      "tenant_filter": true
+    },
+    {
+      "module": "meetings.py",
+      "exists": true,
+      "tenant_context": true,
+      "tenant_filter": true
+    },
+    {
+      "module": "resolutions.py",
+      "exists": true,
+      "tenant_context": true,
+      "tenant_filter": true
+    },
+    {
+      "module": "statutory_registers.py",
+      "exists": true,
+      "tenant_context": true,
+      "tenant_filter": true
+    },
+    {
+      "module": "share_capital.py",
+      "exists": true,
+      "tenant_context": true,
+      "tenant_filter": true
+    },
+    {
+      "module": "share_certificates.py",
+      "exists": true,
+      "tenant_context": true,
+      "tenant_filter": true
+    },
+    {
+      "module": "llp_compliance.py",
+      "exists": true,
+      "tenant_context": true,
+      "tenant_filter": true
+    },
+    {
+      "module": "xbrl.py",
+      "exists": true,
+      "tenant_context": true,
+      "tenant_filter": true
+    },
+    {
+      "module": "financial_statements.py",
+      "exists": true,
+      "tenant_context": true,
+      "tenant_filter": true
+    },
+    {
+      "module": "billing.py",
+      "exists": true,
+      "tenant_context": true,
+      "tenant_filter": true
+    },
+    {
+      "module": "reports.py",
+      "exists": true,
+      "tenant_context": true,
+      "tenant_filter": true
+    },
+    {
+      "module": "automation.py",
+      "exists": true,
+      "tenant_context": true,
+      "tenant_filter": true
+    },
+    {
+      "module": "integrations.py",
+      "exists": true,
+      "tenant_context": true,
+      "tenant_filter": true
+    },
+    {
+      "module": "ai_extraction.py",
+      "exists": true,
+      "tenant_context": true,
+      "tenant_filter": true
+    },
+    {
+      "module": "ai_form_checker.py",
+      "exists": true,
+      "tenant_context": true,
+      "tenant_filter": true
+    },
+    {
+      "module": "ai_drafting.py",
+      "exists": true,
+      "tenant_context": true,
+      "tenant_filter": true
+    },
+    {
+      "module": "ai_compliance.py",
+      "exists": true,
+      "tenant_context": true,
+      "tenant_filter": true
+    },
+    {
+      "module": "rbac.py",
+      "exists": true,
+      "tenant_context": true,
+      "tenant_filter": true
+    },
+    {
+      "module": "security.py",
+      "exists": true,
+      "tenant_context": true,
+      "tenant_filter": true
+    },
+    {
+      "module": "observability.py",
+      "exists": true,
+      "tenant_context": true,
+      "tenant_filter": true
+    },
+    {
+      "module": "production_readiness.py",
+      "exists": true,
+      "tenant_context": true,
+      "tenant_filter": true
+    },
+    {
+      "module": "release_acceptance.py",
+      "exists": true,
+      "tenant_context": true,
+      "tenant_filter": true
+    }
+  ],
+  "frontend_routes": [
+    {
+      "route": "#clients",
+      "present": true
+    },
+    {
+      "route": "#entities",
+      "present": true
+    },
+    {
+      "route": "#compliance",
+      "present": true
+    },
+    {
+      "route": "#filings",
+      "present": true
+    },
+    {
+      "route": "#billing",
+      "present": true
+    },
+    {
+      "route": "#reports",
+      "present": true
+    },
+    {
+      "route": "#automation",
+      "present": true
+    },
+    {
+      "route": "#integrations",
+      "present": true
+    },
+    {
+      "route": "#ai-extraction",
+      "present": true
+    },
+    {
+      "route": "#ai-form-checker",
+      "present": true
+    },
+    {
+      "route": "#ai-drafting",
+      "present": true
+    },
+    {
+      "route": "#ai-compliance",
+      "present": true
+    },
+    {
+      "route": "#rbac",
+      "present": true
+    },
+    {
+      "route": "#security",
+      "present": true
+    },
+    {
+      "route": "#observability",
+      "present": true
+    },
+    {
+      "route": "#production-readiness",
+      "present": true
+    },
+    {
+      "route": "#release-acceptance",
+      "present": true
+    }
+  ],
+  "flows": [
+    {
+      "flow": "Client -> Entity -> Compliance",
+      "status": "PASS",
+      "missing_modules": []
+    },
+    {
+      "flow": "Entity -> Directors -> Share Capital",
+      "status": "PASS",
+      "missing_modules": []
+    },
+    {
+      "flow": "Compliance -> Filing -> Filing Register",
+      "status": "PASS",
+      "missing_modules": []
+    },
+    {
+      "flow": "Filing -> SRN -> DSC",
+      "status": "PASS",
+      "missing_modules": []
+    },
+    {
+      "flow": "Meetings -> Resolutions -> Registers",
+      "status": "PASS",
+      "missing_modules": []
+    },
+    {
+      "flow": "Financial Statements -> XBRL",
+      "status": "PASS",
+      "missing_modules": []
+    },
+    {
+      "flow": "Billing -> Reports",
+      "status": "PASS",
+      "missing_modules": []
+    },
+    {
+      "flow": "Automation -> Integrations",
+      "status": "PASS",
+      "missing_modules": []
+    },
+    {
+      "flow": "AI Extraction -> Form Checker -> Drafting -> Compliance Assistant",
+      "status": "PASS",
+      "missing_modules": []
+    },
+    {
+      "flow": "RBAC -> Security -> Observability -> Release",
+      "status": "PASS",
+      "missing_modules": []
+    }
+  ],
+  "latest_migration_ok": true,
+  "model_references": [
+    {
+      "model": "entity.py",
+      "present": true
+    },
+    {
+      "model": "document.py",
+      "present": true
+    },
+    {
+      "model": "billing_invoice.py",
+      "present": true
+    },
+    {
+      "model": "ai_extraction_job.py",
+      "present": true
+    },
+    {
+      "model": "ai_form_check_job.py",
+      "present": true
+    },
+    {
+      "model": "ai_drafting_job.py",
+      "present": true
+    },
+    {
+      "model": "rbac_role.py",
+      "present": true
+    },
+    {
+      "model": "security_event.py",
+      "present": true
+    },
+    {
+      "model": "observability_service.py",
+      "present": true
+    },
+    {
+      "model": "production_readiness_assessment.py",
+      "present": true
+    },
+    {
+      "model": "release_acceptance.py",
+      "present": true
+    }
+  ],
+  "findings": [],
+  "summary": {
+    "severity_counts": {
+      "CRITICAL": 0,
+      "HIGH": 0,
+      "MEDIUM": 0,
+      "LOW": 0,
+      "INFO": 0
+    },
+    "blocking_findings": 0,
+    "status": "PASS_WITH_REVIEW"
+  }
+}

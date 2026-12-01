@@ -1,0 +1,21 @@
+# gap1 P1-09 only: a throwaway PostgreSQL 16 for PracSupport's database-backed governance tests. Never point it at live data.
+#   cd D:\pracspherev3-gap1\p1-09\docs\gap-implementation-1\P1-09\uat; docker compose -p gap1p109-pracsupport -f docker-compose.pg.yml up -d
+#   then TEST_POSTGRES_URL=postgresql+asyncpg://postgres@127.0.0.1:48432/pracsupport_test (always set it: the suite's default port is another app's)
+#   cd D:\pracspherev3-gap1\p1-09\docs\gap-implementation-1\P1-09\uat; docker compose -p gap1p109-pracsupport -f docker-compose.pg.yml down -v
+services:
+  db:
+    image: postgres:16-alpine
+    command: ["postgres", "-c", "max_locks_per_transaction=1024"]
+    environment:
+      POSTGRES_DB: pracsupport_test
+      POSTGRES_HOST_AUTH_METHOD: trust
+    ports:
+      - "127.0.0.1:48432:5432"
+    tmpfs:
+      - /var/lib/postgresql/data
+    networks: [pg]
+networks:
+  pg:
+    ipam:
+      config:
+        - subnet: 10.247.157.0/28

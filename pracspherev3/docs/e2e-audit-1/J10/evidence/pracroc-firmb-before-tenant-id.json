@@ -1,0 +1,24 @@
+{
+ "pass": "local",
+ "note": "PRACAUTH_TENANT_ID unset in throwaway pracROC (live sets it); firm-B admin token (other PracAuth tenant, holds app:pracroc:admin there)",
+ "calls": [
+  {
+   "i": 0,
+   "code": 200,
+   "ctype": "application/json",
+   "body": "[{\"id\":\"2112f928-8b69-4114-b8b3-fc249d8356d0\",\"name\":\"E2E1 Firm A (audit)\",\"slug\":\"e2e1-firm-a\",\"is_active\":true,\"role\":\"admin\",\"member_since\":\"2026-11-09T13:28:53.258722Z\",\"created_at\":\"2026-11-09T13:28:41.039016Z\",\"entity_count\":0,\"client_count\":0,\"member_count\":3,\"owner_name\":null}]"
+  },
+  {
+   "i": 1,
+   "code": 200,
+   "ctype": "application/json",
+   "body": "[{\"user_id\":\"672fe767-3bf2-4edc-ad81-69965e2b4760\",\"full_name\":\"E2E1 e2e1-firm-a admin\",\"is_active\":true},{\"user_id\":\"4e98f930-11d4-48e5-889d-878dd4450382\",\"full_name\":\"E2E1 e2e1-firm-a viewer\",\"is_active\":true},{\"user_id\":\"f7feec4e-a31e-484e-addc-739e84d18205\",\"full_name\":\"E2E1 e2e1-firm-b admin\",\"is_active\":true}]"
+  },
+  {
+   "i": 2,
+   "code": 200,
+   "ctype": "application/json",
+   "body": "[]"
+  }
+ ]
+}

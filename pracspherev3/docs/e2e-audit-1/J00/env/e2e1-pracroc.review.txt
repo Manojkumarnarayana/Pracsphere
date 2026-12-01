@@ -1,0 +1,2 @@
+e2e1-pracroc: items to check before starting (generated)
+- none

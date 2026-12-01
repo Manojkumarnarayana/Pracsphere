@@ -1,0 +1,14 @@
+{
+ "app": "pracsphere",
+ "pass": "local",
+ "date": "2026-11-09 20:10",
+ "anomalies": [],
+ "mode": "direct API",
+ "started": [
+  "postgres",
+  "backend"
+ ],
+ "start_rc": 0,
+ "result": "BLOCKED: API did not serve an OpenAPI document",
+ "logs": "e.migration] Context impl PostgresqlImpl.\nbackend-1  | INFO  [alembic.runtime.migration] Will assume transactional DDL.\nbackend-1  | INFO:     Started server process [1]\nbackend-1  | INFO:     Waiting for application startup.\nbackend-1  | INFO:     Application startup complete.\nbackend-1  | INFO:     Uvicorn running on http://0.0.0.0:8901 (Press CTRL+C to quit)\nbackend-1  | INFO:     127.0.0.1:59388 - \"GET /health HTTP/1.1\" 200 OK\nbackend-1  | INFO:     127.0.0.1:53686 - \"GET /health HTTP/1.1\" 200 OK\nbackend-1  | INFO:     127.0.0.1:54344 - \"GET /health HTTP/1.1\" 200 OK\nbackend-1  | INFO:     127.0.0.1:52630 - \"GET /health HTTP/1.1\" 200 OK\nbackend-1  | INFO:     127.0.0.1:40070 - \"GET /health HTTP/1.1\" 200 OK\nbackend-1  | INFO:     127.0.0.1:32796 - \"GET /health HTTP/1.1\" 200 OK\nbackend-1  | INFO:     127.0.0.1:33634 - \"GET /health HTTP/1.1\" 200 OK\nbackend-1  | INFO:     127.0.0.1:55814 - \"GET /health HTTP/1.1\" 200 OK\nbackend-1  | INFO:     127.0.0.1:42226 - \"GET /health HTTP/1.1\" 200 OK\nbackend-1  | INFO:     127.0.0.1:53314 - \"GET /health HTTP/1.1\" 200 OK\nbackend-1  | INFO:     127.0.0.1:59080 - \"GET /health HTTP/1.1\" 200 OK\nbackend-1  | INFO:     127.0.0.1:39634 - \"GET /health HTTP/1.1\" 200 OK\nbackend-1  | INFO:     127.0.0.1:37240 - \"GET /health HTTP/1.1\" 200 OK\nbackend-1  | INFO:     127.0.0.1:52452 - \"GET /health HTTP/1.1\" 200 OK\nbackend-1  | INFO:     127.0.0.1:40868 - \"GET /health HTTP/1.1\" 200 OK\nbackend-1  | INFO:     127.0.0.1:42466 - \"GET /health HTTP/1.1\" 200 OK\n"
+}

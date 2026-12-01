@@ -1,0 +1,48 @@
+{
+ "pass": "local",
+ "steps": [
+  {
+   "step": "before disable",
+   "url": "http://127.0.0.1:15930/api/me",
+   "code": 200
+  },
+  {
+   "step": "disable",
+   "code": 204
+  },
+  {
+   "step": "old token after disable",
+   "url": "http://127.0.0.1:15930/api/me",
+   "code": 200,
+   "detail": ""
+  },
+  {
+   "step": "new login after disable",
+   "code": 401
+  },
+  {
+   "step": "introspect old token",
+   "code": 200,
+   "active": false
+  },
+  {
+   "step": "re-enable",
+   "code": 204
+  }
+ ],
+ "token_lifetime_s": 600,
+ "claims_keys": [
+  "amr",
+  "aud",
+  "exp",
+  "iat",
+  "iss",
+  "jti",
+  "nbf",
+  "roles",
+  "sid",
+  "sub",
+  "tid"
+ ],
+ "old_token_seconds_left": 599
+}

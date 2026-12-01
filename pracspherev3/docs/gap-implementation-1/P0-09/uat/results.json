@@ -1,0 +1,205 @@
+{
+  "run": "2026-11-04 Pass A (full run; pracROC section re-run after a transient Windows ERR_NO_BUFFER_SPACE on the Vite dev server)",
+  "results": [
+    {
+      "app": "pracSphere",
+      "action": "submit the contact form once (no webhook configured)",
+      "expected": "honest 'couldn't send' message (503), lead stored",
+      "actual": "honest failure shown",
+      "result": "PASS",
+      "screenshot": "uat/screenshots/01-site-first-submit.png"
+    },
+    {
+      "app": "pracSphere",
+      "action": "19 more quick submissions from the same browser",
+      "expected": "4 more accepted (503 honest path), then 429",
+      "actual": "statuses [503, 503, 503, 503, 429, 429, 429, 429, 429, 429, 429, 429, 429, 429, 429, 429, 429, 429, 429]",
+      "result": "PASS",
+      "screenshot": ""
+    },
+    {
+      "app": "pracSphere",
+      "action": "submit the form again after the limit",
+      "expected": "polite refusal text, no error page",
+      "actual": "refusal text shown",
+      "result": "PASS",
+      "screenshot": "uat/screenshots/02-site-rate-limited.png"
+    },
+    {
+      "app": "pracSphere",
+      "action": "read the leads table directly",
+      "expected": "5 rows, PII columns are Fernet tokens, no clear UAT value",
+      "actual": "rows=5 encrypted=5 clear=0",
+      "result": "PASS",
+      "screenshot": ""
+    },
+    {
+      "app": "pracSphere",
+      "action": "console and network log",
+      "expected": "no console errors; only the expected 503/429 on /api/leads",
+      "actual": "clean",
+      "result": "PASS",
+      "screenshot": ""
+    },
+    {
+      "app": "PracAuth",
+      "action": "GET /v1/admin/tenants with the named token uat-operator",
+      "expected": "200",
+      "actual": "200",
+      "result": "PASS",
+      "screenshot": ""
+    },
+    {
+      "app": "PracAuth",
+      "action": "create tenant UAT-GAP1-P0-09 with the named token",
+      "expected": "201",
+      "actual": "201",
+      "result": "PASS",
+      "screenshot": ""
+    },
+    {
+      "app": "PracAuth",
+      "action": "read the audit log",
+      "expected": "tenant_create by admin-token:uat-operator",
+      "actual": "3 matching event(s)",
+      "result": "PASS",
+      "screenshot": ""
+    },
+    {
+      "app": "PracAuth",
+      "action": "shared key while ADMIN_SHARED_KEY_ENABLED=true",
+      "expected": "200 (migration period)",
+      "actual": "200",
+      "result": "PASS",
+      "screenshot": ""
+    },
+    {
+      "app": "PracAuth",
+      "action": "shared key on the instance with ADMIN_SHARED_KEY_ENABLED=false",
+      "expected": "401",
+      "actual": "401",
+      "result": "PASS",
+      "screenshot": ""
+    },
+    {
+      "app": "PracAuth",
+      "action": "named token on the flag-off instance",
+      "expected": "200",
+      "actual": "200",
+      "result": "PASS",
+      "screenshot": ""
+    },
+    {
+      "app": "PracAuth",
+      "action": "wrong secret for a named token",
+      "expected": "401",
+      "actual": "401",
+      "result": "PASS",
+      "screenshot": ""
+    },
+    {
+      "app": "PracAuth",
+      "action": "audit chain verify",
+      "expected": "intact",
+      "actual": "{\"events_checked\": 6, \"first_broken_id\": 0, \"intact\": true}",
+      "result": "PASS",
+      "screenshot": ""
+    },
+    {
+      "app": "pracROC",
+      "action": "add director UAT-GAP1-P0-09 Director with a synthetic PAN",
+      "expected": "detail shows the PAN masked",
+      "actual": "masked",
+      "result": "PASS",
+      "screenshot": "uat/screenshots/05-roc-director-detail.png"
+    },
+    {
+      "app": "pracROC",
+      "action": "directors list API as the signed-in user",
+      "expected": "only the masked PAN in the JSON",
+      "actual": "masked",
+      "result": "PASS",
+      "screenshot": "uat/screenshots/06-roc-directors-list.png"
+    },
+    {
+      "app": "pracROC",
+      "action": "DIR-3 KYC export",
+      "expected": "export carries no PAN",
+      "actual": "no PAN in export",
+      "result": "PASS",
+      "screenshot": "uat/screenshots/07-roc-dir3-export.png"
+    },
+    {
+      "app": "pracROC",
+      "action": "read director_kmp_people directly",
+      "expected": "pan NULL, pan_encrypted is a token, last4 909K",
+      "actual": "NULL|gAAAA|909K",
+      "result": "PASS",
+      "screenshot": ""
+    },
+    {
+      "app": "pracROC",
+      "action": "console and network log",
+      "expected": "no console errors (besides the known pre-existing antd dev warning), no 5xx",
+      "actual": "clean (2 known antd dev warning(s))",
+      "result": "PASS",
+      "screenshot": ""
+    },
+    {
+      "app": "Praclead",
+      "action": "create UAT users (viewer; custom role without reports.view)",
+      "expected": "201 each",
+      "actual": "{'viewer': 201, 'noreports': 201}",
+      "result": "PASS",
+      "screenshot": ""
+    },
+    {
+      "app": "Praclead",
+      "action": "integrations API as viewer / marketing-manage user",
+      "expected": "403 / 403",
+      "actual": "403 / 403",
+      "result": "PASS",
+      "screenshot": ""
+    },
+    {
+      "app": "Praclead",
+      "action": "report APIs without reports.view",
+      "expected": "403 / 403",
+      "actual": "403 / 403",
+      "result": "PASS",
+      "screenshot": ""
+    },
+    {
+      "app": "Praclead",
+      "action": "same APIs as admin",
+      "expected": "200 / 200",
+      "actual": "200 / 200",
+      "result": "PASS",
+      "screenshot": ""
+    },
+    {
+      "app": "Praclead",
+      "action": "viewer sidebar",
+      "expected": "no Integrations links",
+      "actual": "0 integration link(s)",
+      "result": "PASS",
+      "screenshot": "uat/screenshots/08-lead-viewer-sidebar.png"
+    },
+    {
+      "app": "Praclead",
+      "action": "viewer opens /integrations/connectors directly",
+      "expected": "API refuses (403), page shows no data",
+      "actual": "403 seen",
+      "result": "PASS",
+      "screenshot": "uat/screenshots/10-lead-viewer-integrations-screen.png"
+    },
+    {
+      "app": "Praclead",
+      "action": "user without reports.view opens Marketing Analytics",
+      "expected": "link hidden; API 403",
+      "actual": "links=0, 403 seen",
+      "result": "PASS",
+      "screenshot": "uat/screenshots/09-lead-noreports-analytics.png"
+    }
+  ]
+}

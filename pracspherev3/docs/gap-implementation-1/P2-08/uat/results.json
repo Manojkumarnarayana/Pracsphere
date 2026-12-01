@@ -1,0 +1,124 @@
+{
+  "results": [
+    {
+      "step": 1,
+      "name": "sign-in",
+      "action": "Open PracHub; sign in on the hosted sign-in page as UAT admin",
+      "expected": "Back in PracHub with the navy sidebar",
+      "actual": "signed in; sidebar shows Practice dashboard and Imports",
+      "result": "pass",
+      "screenshot": "uat/screenshots/01-sign-in.png"
+    },
+    {
+      "step": 2,
+      "name": "template",
+      "action": "Imports > choose Parties > CSV template",
+      "expected": "A CSV with the parties header row downloads",
+      "actual": "downloaded prachub-import-parties.csv: entity_type,sub_type,legal_name,display_name,date_of_birth_o...",
+      "result": "pass",
+      "screenshot": "uat/screenshots/02-template.png"
+    },
+    {
+      "step": 3,
+      "name": "upload-map-dry-run",
+      "action": "Upload UAT-GAP1-P2-08-parties.csv (20 rows), map 'Category' to Roles, run the dry run",
+      "expected": "Report: 11 ready, 6 errors, 2 duplicates, 1 possible duplicate; nothing created yet",
+      "actual": "counts {'ok': 11, 'error': 6, 'duplicate': 2, 'possible_duplicate': 1}",
+      "result": "pass",
+      "screenshot": "uat/screenshots/03-upload-map-dry-run.png"
+    },
+    {
+      "step": 4,
+      "name": "report-explains",
+      "action": "Read each planted row's message in the report (screen and CSV export)",
+      "expected": "Each planted problem is explained on its row; identifiers masked; CSV formula-safe",
+      "actual": "row 12: PAN 'AABC12345F' has the wrong format; row 13: Legal name is required; row 14: 'spaceship' is not one of: individual, huf, sole_proprietors; row 15: mohan-at-uat is not an e-mail address; row 16: GSTIN check digit is wrong; row 17: PAN is the same as on row 2; only the first is imported; row 18: PAN already belongs to UAT-GAP1-P2-08 Zeta Old Name Private ; row 19: Looks like UAT-GAP1-P2-08 Existing Holdings Private Limited ; row 20: Choose the company type",
+      "result": "pass",
+      "screenshot": "uat/screenshots/04-report-explains.png"
+    },
+    {
+      "step": 5,
+      "name": "commit",
+      "action": "Commit the import",
+      "expected": "11 parties created; errors and duplicates left out",
+      "actual": "created 11; counts {'created': 11, 'error': 6, 'duplicate': 2, 'possible_duplicate': 1}",
+      "result": "pass",
+      "screenshot": "uat/screenshots/05-commit.png"
+    },
+    {
+      "step": 6,
+      "name": "undo",
+      "action": "Undo the whole import (manager action)",
+      "expected": "Every imported party is removed; the two older parties stay",
+      "actual": "undone 11, kept 0",
+      "result": "pass",
+      "screenshot": "uat/screenshots/06-undo.png"
+    },
+    {
+      "step": 7,
+      "name": "re-commit",
+      "action": "Run the dry run again and commit again; upload the same file again",
+      "expected": "11 created again; the same file opens the same import (no second batch)",
+      "actual": "commits 2, created 11; re-upload -> same import (200)",
+      "result": "pass",
+      "screenshot": "uat/screenshots/07-re-commit.png"
+    },
+    {
+      "step": 8,
+      "name": "client-360",
+      "action": "Link a PracVault client to the Alpha party; open the party, click Client 360",
+      "expected": "Profile and masked identifiers; PracVault documents and PracWorkOS jobs live; PracFinance 'Not answered'",
+      "actual": "PracVault Live (1 document), PracWorkOS Live (2 jobs), PracFinance Not answered; PAN shown as XXXXXX081F",
+      "result": "pass",
+      "screenshot": "uat/screenshots/08-client-360.png"
+    },
+    {
+      "step": 9,
+      "name": "dashboard",
+      "action": "Open Practice dashboard; switch to Mine; export CSV",
+      "expected": "Counts by status, the overdue engagement, by-owner table; CSV downloads",
+      "actual": "totals {'engagements': 1, 'engagements_open': 1, 'engagements_overdue': 1, 'unbilled': 0, 'notices_open': 0, 'notices_overdue': 0, 'notices_due_7': 0}",
+      "result": "pass",
+      "screenshot": "uat/screenshots/09-dashboard.png"
+    },
+    {
+      "step": 10,
+      "name": "sign-out",
+      "action": "Sign out from the user menu",
+      "expected": "Back on the hosted sign-in page",
+      "actual": "redirected to 127.0.0.1:49400/login",
+      "result": "pass",
+      "screenshot": "uat/screenshots/10-sign-out.png"
+    },
+    {
+      "step": 11,
+      "name": "low-grant-refused",
+      "action": "Sign in as UAT low-grant (PracHub viewer); open /imports and call the API",
+      "expected": "No Imports in the sidebar; the page says more access is needed; API 403",
+      "actual": "screen refused; GET /api/imports -> 403 insufficient_level",
+      "result": "pass",
+      "screenshot": "uat/screenshots/11-low-grant-refused.png"
+    },
+    {
+      "step": 12,
+      "name": "low-grant-360",
+      "action": "As low-grant open the Alpha party's client 360",
+      "expected": "PracVault live; PracWorkOS and PracFinance 'No access' and never asked",
+      "actual": "PracVault Live; PracWorkOS and PracFinance No access (not asked)",
+      "result": "pass",
+      "screenshot": "uat/screenshots/12-low-grant-360.png"
+    },
+    {
+      "step": 13,
+      "name": "console-and-network",
+      "action": "Check the browser console and API responses of the whole run",
+      "expected": "No console errors; no 4xx/5xx except the expected 403s for low-grant",
+      "actual": "0 console errors; 0 unexpected 4xx/5xx; expected denials: 0",
+      "result": "pass",
+      "screenshot": "uat/screenshots/13-console-and-network.png"
+    }
+  ],
+  "console_errors": [],
+  "bad_responses": [],
+  "expected_denials": []
+}

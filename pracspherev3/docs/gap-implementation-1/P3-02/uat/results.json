@@ -1,0 +1,151 @@
+{
+  "web": "http://127.0.0.1:50192",
+  "results": [
+    {
+      "step": 1,
+      "name": "signin-preparer",
+      "action": "Open PracLabour as UAT Preparer through the hosted sign-in page",
+      "expected": "Overview in the AppShell with the PracLabour nav and the unverified banner (labour-codes note)",
+      "actual": "as expected",
+      "result": "pass",
+      "screenshot": "uat/screenshots/01-signin-preparer.png"
+    },
+    {
+      "step": 2,
+      "name": "establishment-create",
+      "action": "Establishments > New: party UAT-GAP1-P3-02 Factory, UAT-GAP1-P3-02 Factory Unit 1, Telangana state sphere, employment 'UAT engineering', PF / ESIC codes, PracLicenses S&E id",
+      "expected": "Establishment page with the full PF code (member); register list shows the code masked; PracLicenses link kept as an id",
+      "actual": "full code on the page; masked in the list",
+      "result": "pass",
+      "screenshot": "uat/screenshots/02-establishment-create.png"
+    },
+    {
+      "step": 3,
+      "name": "rate-add",
+      "action": "UAT Reviewer (manager): Rates > Add rate TS / 'UAT engineering' / unskilled Rs 400 a day from 01-04-2026 with a citation; semi-skilled Rs 450 by API",
+      "expected": "Rows listed as entered by UAT Reviewer with an Unverified tag; Verify button hidden for shipped rows",
+      "actual": "as expected",
+      "result": "pass",
+      "screenshot": "uat/screenshots/03-rate-add.png"
+    },
+    {
+      "step": 4,
+      "name": "contractor-add",
+      "action": "Establishment > Contractors > Add contractor UAT-GAP1-P3-02 Contractor (loading, 20 workmen, licence id)",
+      "expected": "Contractor on the register (Form XII) with its PracLicenses licence id",
+      "actual": "as expected",
+      "result": "pass",
+      "screenshot": "uat/screenshots/04-contractor-add.png"
+    },
+    {
+      "step": 5,
+      "name": "roster-import",
+      "action": "Roster > Import roster CSV: 10 synthetic workers (2 through the contractor)",
+      "expected": "10 workers listed; UAN and ESIC IP masked to the last 4; contractor shown",
+      "actual": "as expected",
+      "result": "pass",
+      "screenshot": "uat/screenshots/05-roster-import.png"
+    },
+    {
+      "step": 6,
+      "name": "wages-import",
+      "action": "Wage months > Import wage sheet for the previous month (wages.csv)",
+      "expected": "Wage month page: 10 lines, PF and ESI worked out, U05 flagged 'Short by Rs 2,400', ECR due on the 15th with Unverified + PracHub engine tags",
+      "actual": "month 2026-10: PF payable 33925.00, ESI payable 5416.00, 1 below minimum wage; ECR due 2026-11-15 (engine)",
+      "result": "pass",
+      "screenshot": "uat/screenshots/06-wages-import.png"
+    },
+    {
+      "step": 7,
+      "name": "files",
+      "action": "Download ECR and Download ESIC file",
+      "expected": "ECR: 10 lines, 11 '#~#' fields each, whole rupees; ESIC: template header + 9 covered workers; checklist steps 'ECR generated' and 'ESIC file' green",
+      "actual": "ECR 10 lines (first: UAN ...0201, 11 fields); ESIC 9 rows",
+      "result": "pass",
+      "screenshot": "uat/screenshots/07-files.png"
+    },
+    {
+      "step": 8,
+      "name": "checklist-maker-checker",
+      "action": "Monthly return checklist as the preparer: tick 'Minimum-wage shortfalls reviewed' (out of order); look at the review and upload steps",
+      "expected": "Step green; progress 4 / 9 done; review says the preparer cannot approve; 'ECR uploaded' locked with the maker-checker reason",
+      "actual": "as expected",
+      "result": "pass",
+      "screenshot": "uat/screenshots/08-checklist-maker-checker.png"
+    },
+    {
+      "step": 9,
+      "name": "registers",
+      "action": "Establishment > Registers: generate Form A, Form B (the month), Form XII, Form XIII",
+      "expected": "Four CSV downloads; Form A has the 10 workers, Form XIII only the 2 contractor workmen",
+      "actual": "Form A 10 rows, Form B, Form XII, Form XIII 2 rows",
+      "result": "pass",
+      "screenshot": "uat/screenshots/09-registers.png"
+    },
+    {
+      "step": 10,
+      "name": "inspection",
+      "action": "Inspections > Record: ESIC notice s.45A, reference, reply due 30-11-2026",
+      "expected": "Inspection page; 'In the PracHub notice register'; reply checklist 0 / 8 with the reply step locked until review",
+      "actual": "as expected",
+      "result": "pass",
+      "screenshot": "uat/screenshots/10-inspection.png"
+    },
+    {
+      "step": 11,
+      "name": "calculators",
+      "action": "Calculators: bonus (Rs 18,000 x 12, minimum wage Rs 12,000, 8.33%) and gratuity (Rs 26,000, 01-01-2015 to 01-08-2025)",
+      "expected": "Bonus Rs 11,995 and gratuity Rs 1,65,000 with worked figures, citations and Unverified tags",
+      "actual": "as expected",
+      "result": "pass",
+      "screenshot": "uat/screenshots/11-calculators.png"
+    },
+    {
+      "step": 12,
+      "name": "reviewer-approves",
+      "action": "UAT Reviewer opens the wage month and completes the review",
+      "expected": "Review green; 'ECR uploaded' opens; progress 5 / 9 done",
+      "actual": "as expected",
+      "result": "pass",
+      "screenshot": "uat/screenshots/12-reviewer-approves.png"
+    },
+    {
+      "step": 13,
+      "name": "viewer-read-only",
+      "action": "UAT Viewer: establishment (Profile, Roster), wage month; API: create an establishment and download the ECR",
+      "expected": "No New / Import / Download buttons; codes and UANs masked; API 403 for both",
+      "actual": "read only; masked; API 403 (create, ECR)",
+      "result": "pass",
+      "screenshot": "uat/screenshots/13-viewer-read-only.png"
+    },
+    {
+      "step": 14,
+      "name": "other-app-denied",
+      "action": "UAT Other App (PracFEMA grant only) signs in; call the API",
+      "expected": "Access denied message on the sign-in page; API 403 app_access_denied",
+      "actual": "as expected",
+      "result": "pass",
+      "screenshot": "uat/screenshots/14-other-app-denied.png"
+    },
+    {
+      "step": 15,
+      "name": "sign-out",
+      "action": "Preparer: Account menu > Sign out",
+      "expected": "Back on the hosted sign-in page",
+      "actual": "as expected",
+      "result": "pass",
+      "screenshot": "uat/screenshots/15-sign-out.png"
+    },
+    {
+      "step": 16,
+      "name": "console-network",
+      "action": "Whole run: console errors and network",
+      "expected": "No console errors; no 4xx/5xx except the expected denials",
+      "actual": "0 console errors; no unexpected 4xx/5xx",
+      "result": "pass",
+      "screenshot": null
+    }
+  ],
+  "console_errors": [],
+  "bad_responses": []
+}

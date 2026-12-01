@@ -1,0 +1,123 @@
+{
+  "file_version": 1,
+  "meeting_notice_rules": [
+    {
+      "code": "BOARD_NOTICE",
+      "rule_version": "1",
+      "effective_from": "2014-04-01",
+      "effective_to": null,
+      "meeting_types": [
+        "BOARD"
+      ],
+      "minimum_days": 7,
+      "day_basis": "days",
+      "shorter_notice": "s.173(3): urgent business may be taken at shorter notice if at least one independent director, if any, is present. SS-1: where no independent director is present (or none is appointed), decisions taken at such a meeting are final only when ratified by a majority of the directors, unless already approved at the meeting by a majority of the directors of the company.",
+      "provenance": {
+        "source": "Companies Act 2013 s.173(3); Secretarial Standard SS-1 (revised, in force 1 April 2024)",
+        "verified_by": null,
+        "verified_on": null,
+        "source_checked": {
+          "by": "Claude (source check, not professional sign-off)",
+          "on": "2026-11-01",
+          "sources": [
+            "Companies Act 2013 s.173(3)",
+            "https://sapnamalpani.com/blog/secretarial-standards-ss-1-ss-2-board-general-meeting-compliance-checklist-2026",
+            "https://www.icsi.edu/media/webmodules/FAQs_20022024.pdf"
+          ],
+          "notes": "SS-1 shorter-notice ratification wording to be confirmed against the current ICSI text."
+        }
+      },
+      "delivery": "Written notice with agenda and notes to every director at the registered address, by hand, speed post, registered post, courier, e-mail or other electronic means (s.173(3), SS-1)."
+    },
+    {
+      "code": "GENERAL_MEETING_NOTICE",
+      "rule_version": "1",
+      "effective_from": "2014-04-01",
+      "effective_to": null,
+      "meeting_types": [
+        "AGM",
+        "EGM"
+      ],
+      "minimum_days": 21,
+      "day_basis": "clear_days",
+      "shorter_notice_consent": {
+        "AGM": "Not less than 95% of the members entitled to vote at the meeting",
+        "EGM": "Majority in number of members entitled to vote and holding not less than 95% of the paid-up share capital that gives a right to vote"
+      },
+      "private_company_note": "For private companies s.101-107 and 109 apply unless the Articles provide otherwise (G.S.R. 464(E), 5 June 2015); not available to a private company that is a subsidiary of a public company.",
+      "explanatory_statement": "Every item at an EGM is special business and needs a statement under s.102 setting out material facts and the nature of concern or interest of directors, KMP and their relatives.",
+      "provenance": {
+        "source": "Companies Act 2013 s.101, s.102; G.S.R. 464(E) dated 5 June 2015; Secretarial Standard SS-2 (revised, in force 1 April 2024)",
+        "verified_by": null,
+        "verified_on": null,
+        "source_checked": {
+          "by": "Claude (source check, not professional sign-off)",
+          "on": "2026-11-01",
+          "sources": [
+            "Companies Act 2013 s.101(1) proviso, s.102(2)",
+            "https://in.knavcpa.com/insights/flash-alert-summary-of-amendments-in-revision-of-secretarial-standard-1-ss-1-and-secretarial-standard-2-ss-2",
+            "https://taxguru.in/company-law/13-exemptions-private-companies-wef-05062015.html"
+          ],
+          "notes": "95% majority-in-number threshold for non-AGM shorter notice confirmed in revised SS-2 summary. SS-2 'ordinary business' now covers only auditor appointment at an AGM."
+        }
+      },
+      "shorter_notice_consent_form": "Consent in writing or by electronic mode, recorded before the meeting (SS-2); for an EGM: majority in number of members entitled to vote, holding not less than 95% of the paid-up share capital carrying voting rights.",
+      "shorter_notice_threshold": {
+        "EGM": {
+          "basis": "MAJORITY_IN_NUMBER_AND_VOTING_SHARES",
+          "min_voting_share_percent": 95,
+          "majority_in_number": true
+        },
+        "AGM": {
+          "basis": "MEMBERS_PERCENT",
+          "min_members_percent": 95
+        }
+      },
+      "deemed_service": {
+        "modes": [
+          "REGISTERED_POST",
+          "SPEED_POST",
+          "COURIER"
+        ],
+        "hours_after_posting": 48,
+        "source": "Companies Act 2013 s.20 read with Companies (Incorporation) Rules 2014 r.35(6): service by post deemed 48 hours after posting; confirm"
+      },
+      "eligibility": "Members entitled to vote at the meeting, from the register of members (ACTIVE memberships with voting equity holdings). Director status never establishes membership or consent."
+    },
+    {
+      "code": "MINUTES_TIMELINES",
+      "rule_version": "1",
+      "effective_from": "2024-04-01",
+      "effective_to": null,
+      "meeting_types": [
+        "BOARD",
+        "AGM",
+        "EGM"
+      ],
+      "board": {
+        "draft_circulation_days": 15,
+        "entry_and_signing_days": 30,
+        "note": "Draft board minutes to all directors within 15 days; directors comment within 7 days; final minutes entered and signed by the chairperson within 30 days of the meeting (SS-1)."
+      },
+      "general": {
+        "entry_and_signing_days": 30,
+        "note": "General meeting minutes entered within 30 days and signed by the chairperson within that period (s.118, SS-2)."
+      },
+      "applicability": "SS-1 and SS-2 apply to all companies under s.118(10) except a One Person Company with only one director (SS-1) and OPCs (SS-2). Private-company relaxations need no default in filing financial statements / annual returns.",
+      "provenance": {
+        "source": "Companies Act 2013 s.118; Secretarial Standards SS-1 and SS-2 (revised, in force 1 April 2024)",
+        "verified_by": null,
+        "verified_on": null,
+        "source_checked": {
+          "by": "Claude (source check, not professional sign-off)",
+          "on": "2026-11-01",
+          "sources": [
+            "https://www.icsi.edu/media/webmodules/FAQs_20022024.pdf",
+            "https://sapnamalpani.com/blog/secretarial-standards-ss-1-ss-2-board-general-meeting-compliance-checklist-2026",
+            "https://taxconcept.net/icsi/icsi-revised-secretarial-standards-ss-1-and-ss-2-effective-from-1st-april-2024/"
+          ]
+        }
+      }
+    }
+  ]
+}

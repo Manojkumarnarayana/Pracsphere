@@ -1,0 +1,14 @@
+pracauth :8001/health -> 200 {"commit":"<c>","status":"ok","version":"dev"}
+prac2fa :5601/api/health -> 502 {"status":"error","message":"Prac2FA API is unreachable from the portal"}
+prachub :5930/api/health -> 200 {"status":"ok","app_key":"prachub","version":"0.1.0","db":"ok","auth_mode":"pracauth","sign_in_origin":"https://auth.db2.in","outbox_stuck":0}
+pracdevops :5940/api/health -> 200 {"status":"ok","app_key":"pracdevops","version":"0.1.0","db":"ok","auth_mode":"pracauth","sign_in_origin":"https://auth.db2.in","outbox_stuck":0}
+pracfinance :5410/api/health -> 000 {"status":"ok","app_key":"pracdevops","version":"0.1.0","db":"ok","auth_mode":"pracauth","sign_in_origin":"https://auth.db2.in","outbox_stuck":0}
+pracmcp :5330/api/health -> 200 {"status":"ok","app_key":"pracmcp","version":"0.1.0","db":"ok","auth_mode":"pracauth","sign_in_origin":"https://auth.db2.in","outbox_stuck":1}
+pracsivault :5340/api/health -> 200 {"status":"ok","app_key":"pracsivault","version":"0.1.0","db":"ok","auth_mode":"pracauth","sign_in_origin":"https://auth.db2.in","outbox_stuck":0}
+pracai :5360/api/health -> 200 {"status":"ok","app_key":"pracai","version":"0.1.0","db":"ok","auth_mode":"pracauth","sign_in_origin":"https://auth.db2.in","outbox_stuck":0}
+pracmdocr :5370/api/health -> 200 {"status":"ok","app_key":"pracmdocr","version":"0.1.0","db":"ok","auth_mode":"pracauth","sign_in_origin":"https://auth.db2.in","outbox_stuck":0}
+pracbrowser :5380/api/health -> 000 {"status":"ok","app_key":"pracmdocr","version":"0.1.0","db":"ok","auth_mode":"pracauth","sign_in_origin":"https://auth.db2.in","outbox_stuck":0}
+pracfema :5762/api/health -> 200 {"status":"ok","app_key":"pracfema","version":"0.1.0","db":"ok","migrations":"ok","auth_mode":"pracauth","sign_in_origin":"https://auth.db2.in","outbox_stuck":0
+pracclientportal :5850/api/health -> 200 {"status":"ok","app_key":"pracclientportal","version":"0.1.0","db":"ok","auth_mode":"pracauth","sign_in_origin":"https://auth.db2.in","client_sign_in_origin":"h
+pracintern :5901/ -> 200 <!DOCTYPE html><html lang="en" class="geist_a71539c9-module__T19VSG__variable geist_mono_8d43a2aa-module__8Li5zG__variable h-full antialiased"><head><meta charS
+pracsync :5810/api/health -> 200 {"status":"ok"}

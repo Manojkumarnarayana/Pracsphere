@@ -1,0 +1,33 @@
+{
+  "file_version": 1,
+  "rules": [
+    {"code": "LLP_FORM11", "rule_version": "1", "effective_from": "2009-04-01", "effective_to": null,
+     "name": "LLP annual return (Form 11)", "module": "LLP_COMPLIANCE", "form_code": "FORM-11", "frequency": "ANNUAL", "priority": "HIGH",
+     "applicability": [{"key": "entity_type", "op": "eq", "value": "LLP"}],
+     "due": {"basis": "FY_END", "offset_days": 60},
+     "documents": ["List of partners and designated partners", "Details of contribution"],
+     "approvals": [], "signatories": ["DESIGNATED_PARTNER"], "certification": "Practising professional certification where contribution/turnover thresholds are crossed", "dependencies": [],
+     "provenance": {"source": "LLP Act 2008 s.35; LLP Rules 2009 r.11", "verified_by": null, "verified_on": null}},
+    {"code": "LLP_FORM8", "rule_version": "1", "effective_from": "2009-04-01", "effective_to": null,
+     "name": "LLP statement of account and solvency (Form 8)", "module": "LLP_COMPLIANCE", "form_code": "FORM-8", "frequency": "ANNUAL", "priority": "HIGH",
+     "applicability": [{"key": "entity_type", "op": "eq", "value": "LLP"}],
+     "due": {"basis": "FY_END", "offset_months": 6, "offset_days": 30},
+     "documents": ["Statement of account and solvency", "Auditor's report where audit is required"],
+     "approvals": [], "signatories": ["DESIGNATED_PARTNER"], "certification": "Auditor's report where audit is required", "dependencies": ["ACCOUNTS_PREPARED"],
+     "provenance": {"source": "LLP Act 2008 s.34; LLP Rules 2009 r.24", "verified_by": null, "verified_on": null}},
+    {"code": "LLP_FORM3", "rule_version": "1", "effective_from": "2009-04-01", "effective_to": null,
+     "name": "LLP agreement / change (Form 3)", "module": "LLP_COMPLIANCE", "form_code": "FORM-3", "frequency": "EVENT", "priority": "HIGH",
+     "applicability": [{"key": "entity_type", "op": "eq", "value": "LLP"}],
+     "due": {"basis": "EVENT_DATE", "offset_days": 30},
+     "documents": ["LLP agreement or amendment", "Stamp-duty paid agreement"],
+     "approvals": ["PARTNERS"], "signatories": ["DESIGNATED_PARTNER"], "certification": null, "dependencies": [],
+     "provenance": {"source": "LLP Act 2008 s.23", "verified_by": null, "verified_on": null}},
+    {"code": "LLP_FORM4", "rule_version": "1", "effective_from": "2009-04-01", "effective_to": null,
+     "name": "Partner change notice (Form 4)", "module": "LLP_COMPLIANCE", "form_code": "FORM-4", "frequency": "EVENT", "priority": "HIGH",
+     "applicability": [{"key": "entity_type", "op": "eq", "value": "LLP"}],
+     "due": {"basis": "EVENT_DATE", "offset_days": 30},
+     "documents": ["Consent of incoming partner", "Resignation / cessation letter", "Updated LLP agreement where applicable"],
+     "approvals": ["PARTNERS"], "signatories": ["DESIGNATED_PARTNER"], "certification": null, "dependencies": [],
+     "provenance": {"source": "LLP Act 2008 s.25 and s.35", "verified_by": null, "verified_on": null}}
+  ]
+}

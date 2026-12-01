@@ -1,0 +1,38 @@
+# Throwaway stack for the P2-09 acceptance tests and Pass A UAT. Synthetic data only; never point it at a real database.
+#   cd D:\pracspherev3-gap1\p2-09; docker compose -p gap1p209 -f docs/gap-implementation-1/P2-09/uat/docker-compose.uat.yml up -d db
+#   cd D:\pracspherev3-gap1\p2-09; docker compose -p gap1p209 -f docs/gap-implementation-1/P2-09/uat/docker-compose.uat.yml up -d web   (after building the apps, see UAT.md)
+#   cd D:\pracspherev3-gap1\p2-09; docker compose -p gap1p209 -f docs/gap-implementation-1/P2-09/uat/docker-compose.uat.yml down -v
+# The API runs on the host (127.0.0.1:48701, uvicorn from the worktree venv); the web container serves the built apps on 127.0.0.1:48702 and
+# proxies /api to it. Networks are pinned to explicit /28 subnets (the host has no free default address pool).
+services:
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: uat
+      POSTGRES_PASSWORD: uat-throwaway
+      POSTGRES_DB: pracfinance_uat
+    command: ["postgres", "-c", "max_locks_per_transaction=512"]
+    ports:
+      - "127.0.0.1:48700:5432"
+    tmpfs:
+      - /var/lib/postgresql/data
+    networks: [uatdb]
+  web:
+    image: nginx:1.27-alpine
+    volumes:
+      - ../../../../scratch/web-out:/usr/share/nginx/html:ro
+      - ./nginx.uat.conf:/etc/nginx/conf.d/default.conf:ro
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    ports:
+      - "127.0.0.1:48702:80"
+    networks: [uatweb]
+networks:
+  uatdb:
+    ipam:
+      config:
+        - subnet: 10.247.169.0/28
+  uatweb:
+    ipam:
+      config:
+        - subnet: 10.247.170.0/28

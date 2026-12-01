@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PracAI - Playground (mock)</title><style>
+*{box-sizing:border-box}body{margin:0;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;font-size:14px;color:rgba(0,0,0,.88);background:#f5f5f5}
+a{color:#1677ff;text-decoration:none}
+.layout{display:flex;min-height:100vh}
+.sider{width:220px;flex:0 0 220px;background:#fff;border-right:1px solid rgba(5,5,5,.06)}
+.logo{height:56px;display:flex;align-items:center;padding:0 20px;font-weight:700;font-size:16px;gap:8px}
+.logo .mark{width:24px;height:24px;border-radius:6px;background:linear-gradient(135deg,#1677ff,#722ed1);color:#fff;font-size:12px;display:flex;align-items:center;justify-content:center}
+.menu{list-style:none;margin:4px 0;padding:0 4px}
+.menu li{height:40px;line-height:40px;padding-left:20px;margin:4px;border-radius:8px;color:rgba(0,0,0,.88);display:flex;gap:10px;align-items:center}
+.menu li.sel{background:#e6f4ff;color:#1677ff;font-weight:500}
+.menu .ic{width:16px;text-align:center;opacity:.75}
+.main{flex:1;min-width:0;display:flex;flex-direction:column}
+.header{height:56px;background:#fff;border-bottom:1px solid rgba(5,5,5,.06);display:flex;align-items:center;padding:0 16px;gap:12px}
+.header .sp{flex:1}
+.avatar{width:24px;height:24px;border-radius:50%;background:#87d068;color:#fff;font-size:12px;display:inline-flex;align-items:center;justify-content:center}
+.content{padding:20px;min-width:0}
+h1{font-size:20px;font-weight:600;margin:0}
+.ph{display:flex;align-items:center;gap:12px;margin-bottom:16px}.ph .sp{flex:1}.sub{color:rgba(0,0,0,.45);margin:2px 0 0}
+.card{background:#fff;border-radius:8px;border:1px solid #f0f0f0;margin-bottom:16px}
+.card-h{padding:12px 16px;border-bottom:1px solid #f0f0f0;font-weight:600;display:flex;align-items:center;gap:8px}
+.card-h .sp{flex:1}.card-b{padding:16px}
+.grid{display:grid;gap:16px}.g2{grid-template-columns:1fr 1fr}.g3{grid-template-columns:repeat(3,1fr)}.g4{grid-template-columns:repeat(4,1fr)}.g32{grid-template-columns:3fr 2fr}.g23{grid-template-columns:2fr 3fr}
+.btn{display:inline-flex;align-items:center;gap:6px;height:32px;padding:0 15px;border-radius:6px;border:1px solid #d9d9d9;background:#fff;font-size:14px;color:rgba(0,0,0,.88);white-space:nowrap}
+.btn.pri{background:#1677ff;border-color:#1677ff;color:#fff}.btn.sm{height:24px;padding:0 7px;font-size:12px;border-radius:4px}.btn.link{border:0;background:none;color:#1677ff;padding:0 4px}
+.tag{display:inline-block;padding:0 7px;font-size:12px;line-height:20px;border-radius:4px;border:1px solid #d9d9d9;background:#fafafa;margin-right:4px;white-space:nowrap}
+.t-blue{color:#0958d9;background:#e6f4ff;border-color:#91caff}.t-green{color:#389e0d;background:#f6ffed;border-color:#b7eb8f}.t-red{color:#cf1322;background:#fff1f0;border-color:#ffa39e}.t-orange{color:#d46b08;background:#fff7e6;border-color:#ffd591}.t-purple{color:#531dab;background:#f9f0ff;border-color:#d3adf7}.t-gold{color:#d48806;background:#fffbe6;border-color:#ffe58f}.t-cyan{color:#08979c;background:#e6fffb;border-color:#87e8de}
+table{width:100%;border-collapse:collapse}th{background:#fafafa;text-align:left;font-weight:600;padding:10px 12px;border-bottom:1px solid #f0f0f0;font-size:13px;white-space:nowrap}td{padding:10px 12px;border-bottom:1px solid #f0f0f0;vertical-align:top}tr.sel td{background:#e6f4ff}
+.num{text-align:right;font-variant-numeric:tabular-nums}.mono{font-family:SFMono-Regular,Consolas,'Liberation Mono',Menlo,monospace;font-size:12.5px}
+.muted{color:rgba(0,0,0,.45)}.small{font-size:12px}
+.input,.select{height:32px;border:1px solid #d9d9d9;border-radius:6px;padding:4px 11px;background:#fff;display:flex;align-items:center;color:rgba(0,0,0,.88);gap:6px}
+.select:after{content:'\25BE';margin-left:auto;color:rgba(0,0,0,.25)}
+.ta{border:1px solid #d9d9d9;border-radius:6px;padding:8px 11px;background:#fff;white-space:pre-wrap;font-family:SFMono-Regular,Consolas,monospace;font-size:12.5px;line-height:1.55}
+.lbl{font-size:13px;margin:0 0 6px;color:rgba(0,0,0,.88)}.lbl b{color:#ff4d4f;font-weight:400}
+.field{margin-bottom:14px}
+.alert{border-radius:8px;padding:9px 12px;margin-bottom:12px;display:flex;gap:8px;align-items:flex-start;font-size:13.5px}
+.a-info{background:#e6f4ff;border:1px solid #91caff}.a-warn{background:#fffbe6;border:1px solid #ffe58f}.a-ok{background:#f6ffed;border:1px solid #b7eb8f}
+.stat .k{color:rgba(0,0,0,.45);font-size:13px}.stat .v{font-size:24px;font-weight:600;margin-top:4px}.stat .d{font-size:12px;margin-top:2px}
+.check{list-style:none;padding:0;margin:0}.check li{display:flex;gap:10px;align-items:flex-start;padding:8px 0;border-bottom:1px dashed #f0f0f0}.check li:last-child{border-bottom:0}
+.box{width:18px;height:18px;border-radius:4px;border:1px solid #d9d9d9;flex:0 0 18px;margin-top:1px;display:inline-flex;align-items:center;justify-content:center;font-size:12px;color:#fff;background:#fff}
+.box.on{background:#52c41a;border-color:#52c41a}.box.err{background:#fff;border-color:#ff4d4f;color:#ff4d4f}
+.check .done .ttl{color:#389e0d}.check .ttl{font-weight:500}.check .meta{font-size:12px;color:rgba(0,0,0,.45)}
+.prog{height:8px;background:#f0f0f0;border-radius:4px;overflow:hidden}.prog>i{display:block;height:100%;background:#52c41a}.prog.blue>i{background:#1677ff}.prog.orange>i{background:#fa8c16}
+.seg{display:inline-flex;background:#f5f5f5;border-radius:6px;padding:2px}.seg span{padding:3px 12px;border-radius:4px;font-size:13px;font-weight:400}.seg .on{background:#fff;box-shadow:0 1px 2px rgba(0,0,0,.08)}
+.tabs{display:flex;gap:24px;border-bottom:1px solid #f0f0f0;margin:-4px 0 16px}.tabs span{padding:8px 0}.tabs .on{color:#1677ff;border-bottom:2px solid #1677ff;font-weight:500}
+.switch{display:inline-block;width:28px;height:16px;border-radius:8px;background:rgba(0,0,0,.25);position:relative;vertical-align:middle}.switch:after{content:'';position:absolute;top:2px;left:2px;width:12px;height:12px;border-radius:50%;background:#fff}.switch.on{background:#1677ff}.switch.on:after{left:14px}
+.dot{display:inline-block;width:6px;height:6px;border-radius:50%;margin-right:6px;vertical-align:middle}.d-g{background:#52c41a}.d-x{background:#bfbfbf}
+.ph-hl{background:#f9f0ff;color:#531dab;border-radius:3px;padding:0 3px}
+.kv{display:grid;grid-template-columns:150px 1fr;row-gap:8px;font-size:13.5px}.kv .k{color:rgba(0,0,0,.45)}
+.mask{position:fixed;inset:0;background:rgba(0,0,0,.45)}.modal{position:fixed;top:120px;left:50%;transform:translateX(-50%);width:520px;background:#fff;border-radius:8px;box-shadow:0 6px 16px rgba(0,0,0,.12);padding:20px 24px}
+.modal h3{margin:0 0 12px;font-size:16px}.modal .ft{display:flex;justify-content:flex-end;gap:8px;margin-top:16px}
+.cell-ok{color:#389e0d;font-weight:600}.cell-no{color:#cf1322;font-weight:600}
+.bars{display:flex;align-items:flex-end;gap:6px;height:150px;padding-top:8px;border-bottom:1px solid #f0f0f0}.bars .b{flex:1;display:flex;flex-direction:column;justify-content:flex-end}.bars .b i{display:block;background:#1677ff}.bars .b i.ext{background:#722ed1}
+.xl{display:flex;gap:6px}.xl span{flex:1;text-align:center;font-size:11px;color:rgba(0,0,0,.45)}
+.cite{display:inline-block;background:#e6f4ff;color:#0958d9;border-radius:3px;font-size:11px;padding:0 4px;margin:0 1px;font-weight:600}
+</style></head>
+<body><div class="layout">
+<aside class="sider"><div class="logo"><span class="mark">AI</span>PracAI</div>
+<ul class="menu"><li class="sel"><span class="ic">&#9655;</span>Playground</li><li class=""><span class="ic">&#9638;</span>Tasks</li><li class=""><span class="ic">&#9881;</span>Models &amp; providers</li><li class=""><span class="ic">&#8644;</span>Routing policy</li><li class=""><span class="ic">&#9919;</span>Vault</li><li class=""><span class="ic">&#9776;</span>Knowledge</li><li class=""><span class="ic">&#8801;</span>Runs</li><li class=""><span class="ic">&#9636;</span>Usage &amp; cost</li><li class=""><span class="ic">&#9881;</span>Settings &amp; consent</li></ul></aside>
+<div class="main"><header class="header"><span class="muted">&#9776;</span>
+<span class="tag t-cyan">Sai &amp; Associates</span><span class="tag t-green"><span class="dot d-g"></span>Local model: qwen2.5-7b online</span>
+<span class="sp"></span><span class="muted small">Mock screen - not built</span>
+<span class="avatar">P</span><span>Priya Raghavan</span><span class="muted small">admin</span></header>
+<main class="content">
+<div class="ph"><div><h1>Playground</h1><p class="sub">Try a task with real routing, redaction and schema checks. Playground runs are recorded like any other run.</p></div><span class="sp"></span><a class="btn">Open in Runs</a><a class="btn pri">&#9655; Run task</a></div>
+<div class="grid g2">
+<div>
+ <div class="card"><div class="card-h">Request</div><div class="card-b">
+  <div class="grid g2">
+   <div class="field"><p class="lbl">Task <b>*</b></p><div class="select">draft_from_facts &middot; v4 (published)</div></div>
+   <div class="field"><p class="lbl">Variant</p><div class="select">board_resolution</div></div>
+   <div class="field"><p class="lbl">Data class <b>*</b></p><div class="select"><span class="tag t-orange">client_confidential</span></div></div>
+   <div class="field"><p class="lbl">Purpose <b>*</b></p><div class="select">roc_filing &mdash; ROC / MCA filings</div></div>
+  </div>
+  <div class="field"><p class="lbl">Parties (PracHub)</p><div class="input"><span class="tag">Fitvera Wellness Private Limited &times;</span><span class="tag">Ramesh Kumar Reddy &times;</span></div></div>
+  <div class="field"><p class="lbl">Input (validated against the task input schema)</p>
+  <div class="ta">{
+  "company": "Fitvera Wellness Private Limited",
+  "cin": "U93090TG2021PTC151234",
+  "meeting": {"type": "board", "date": "2026-11-04", "place": "Hyderabad"},
+  "subject": "increase_authorised_capital",
+  "from_inr": 1000000, "to_inr": 2500000,
+  "authorised_director": {"name": "Ramesh Kumar Reddy", "din": "pii:9a1d07fe-&hellip;"}
+}</div></div>
+  <div class="alert a-ok"><span>&#10003;</span><div>Input matches the schema (7 fields, 0 errors).</div></div>
+ </div></div>
+ <div class="card"><div class="card-h">Routing decision <span class="sp"></span><span class="tag t-orange">effective: client_confidential</span></div>
+  <table><tr><th>#</th><th>Model</th><th>Provider</th><th>Decision</th></tr>
+  <tr class="sel"><td>1</td><td>qwen2.5-7b-instruct Q4_K_M</td><td>llama.cpp (local)</td><td><span class="tag t-green">allowed &middot; local</span> chosen</td></tr>
+  <tr><td>2</td><td>phi-4-mini-instruct Q4_K_M</td><td>llama.cpp (local)</td><td><span class="tag t-green">allowed &middot; local</span> fallback</td></tr>
+  <tr><td>3</td><td>Claude (tenant key)</td><td>Anthropic (external)</td><td><span class="tag t-red">blocked_tenant_flag_off</span></td></tr>
+  <tr><td>4</td><td>OpenAI</td><td>OpenAI (external)</td><td><span class="tag t-red">disabled</span></td></tr></table>
+ </div>
+</div>
+<div>
+ <div class="card"><div class="card-h">Run steps <span class="sp"></span><span class="tag t-green">5 / 5 done</span><span class="muted small" style="font-weight:400">run 7c41&hellip;e09 &middot; 1 min 44 s</span></div><div class="card-b">
+ <ul class="check"><li class="done"><span class="box on">&#10003;</span><div><div class="ttl">Routed</div><div class="meta">local qwen2.5-7b chosen; 2 external candidates blocked (reasons on the left)</div></div></li><li class="done"><span class="box on">&#10003;</span><div><div class="ttl">Redacted for storage</div><div class="meta">PERSON 1, ORG 1, CIN 1, DIN 1 &mdash; map kept in memory only</div></div></li><li class="done"><span class="box on">&#10003;</span><div><div class="ttl">Model call</div><div class="meta">attempt 1: 1,180 tokens in &middot; 642 out &middot; 6.2 tokens/s</div></div></li><li class="done"><span class="box on">&#10003;</span><div><div class="ttl">Output validated</div><div class="meta">schema draft_from_facts.output v4 &mdash; valid on attempt 1</div></div></li><li class="done"><span class="box on">&#10003;</span><div><div class="ttl">Placeholders restored</div><div class="meta">4 restored, 0 unknown</div></div></li></ul>
+ </div></div>
+ <div class="card"><div class="card-h">Output <span class="sp"></span><span class="seg"><span class="on">Restored</span><span>Redacted (stored)</span><span>JSON</span></span></div><div class="card-b">
+ <div style="font-family:Georgia,serif;line-height:1.6;font-size:14px">
+ <b>CERTIFIED TRUE COPY OF THE RESOLUTION PASSED BY THE BOARD OF DIRECTORS OF FITVERA WELLNESS PRIVATE LIMITED (CIN U93090TG2021PTC151234) AT ITS MEETING HELD ON 04-11-2026 AT HYDERABAD</b>
+ <p><b>Increase in authorised share capital</b></p>
+ <p>&ldquo;RESOLVED THAT pursuant to Section 61 and other applicable provisions of the Companies Act, 2013 and the rules made thereunder, and subject to the approval of the members, the authorised share capital of the Company be increased from &#8377;10,00,000 (Rupees Ten Lakh only) to &#8377;25,00,000 (Rupees Twenty-Five Lakh only) &hellip;</p>
+ <p>RESOLVED FURTHER THAT Mr. Ramesh Kumar Reddy, Director (DIN XXXX5678), be and is hereby authorised to file Form SH-7 with the Registrar of Companies &hellip;&rdquo;</p></div>
+ <div class="alert a-warn" style="margin-top:8px"><span>!</span><div><b>Assumptions</b> (from the model): an EGM notice will follow; Clause V of the MoA is to be altered. Review before use.</div></div>
+ <div class="kv small"><span class="k">Tokens</span><span>1,180 in &middot; 642 out</span><span class="k">Latency</span><span>1 min 44 s (CPU)</span><span class="k">Cost</span><span>&#8377;0.00 (local)</span></div>
+ </div></div>
+</div></div></main></div></div></body></html>

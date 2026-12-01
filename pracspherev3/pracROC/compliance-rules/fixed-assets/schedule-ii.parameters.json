@@ -1,0 +1,51 @@
+{
+  "file_version": "1",
+  "rule_version": "SCHEDULE_II_2014.v1",
+  "effective_from": "2014-04-01",
+  "effective_to": null,
+  "note": "Useful lives and the residual-value ceiling of Schedule II to the Companies Act, 2013 (Part C lives, Part A paragraph 3), used by the fixed-asset depreciation run. The run never applies a life to an asset by itself: an asset without its own useful life or method is reported as a problem, with the Schedule II life below offered as a suggestion that a person applies. Lives here are for assets not covered by a special-industry entry; shift, special-industry and component-accounting rules are not modelled. A company may adopt a different life or residual value with technical justification, disclosed in the financial statements.",
+  "provenance": {
+    "source": "Companies Act, 2013, Schedule II (Useful lives to compute depreciation), as amended by notification G.S.R. 237(E) dated 31 March 2014 and later amendments",
+    "source_reference": "Schedule II Part A paragraph 3 (residual value not more than 5% of original cost), Part C (useful lives), Notes 5 and 6 (pro rata depreciation in the year of addition / disposal; residual value)",
+    "url": "https://www.mca.gov.in/Ministry/pdf/CompaniesAct2013.pdf",
+    "retrieved_on": "2026-10-31",
+    "prepared_by": "Claude (AI-drafted seed)",
+    "reviewed_by": null,
+    "review_status": "PENDING_PROFESSIONAL_REVIEW"
+  },
+  "residual_value": {
+    "default_percent_of_cost": 5,
+    "maximum_percent_of_cost": 5,
+    "basis": "Schedule II Part A paragraph 3: the residual value of an asset shall ordinarily not be more than five per cent of its original cost. Used as the default when an asset has no residual value of its own; a larger residual value is reported as a warning that needs justification."
+  },
+  "wdv_rate_formula": {
+    "expression": "rate = 1 - (residual_value / cost) ^ (1 / useful_life_years)",
+    "basis": "Standard written-down-value rate that brings cost down to the residual value at the end of the useful life. Derived for each asset from its own life and residual value; never stored as a fixed rate."
+  },
+  "pro_rata": {
+    "basis": "DAYS",
+    "note": "Depreciation in the year of addition runs from the capitalisation date (else the acquisition date), and in the year of disposal up to the disposal date, both days inclusive, as a share of the days in the financial year (365 days for a financial year longer or shorter than a calendar year)."
+  },
+  "categories": [
+    {"code": "BUILDINGS_RCC", "label": "Buildings (other than factory buildings) with RCC frame structure", "group": "BUILDINGS", "useful_life_years": 60, "schedule_ii_entry": "Part C, Buildings (a)", "aliases": ["RCC_BUILDING", "OFFICE_BUILDING_RCC"]},
+    {"code": "BUILDINGS_NON_RCC", "label": "Buildings (other than factory buildings) other than RCC frame structure", "group": "BUILDINGS", "useful_life_years": 30, "schedule_ii_entry": "Part C, Buildings (a)", "aliases": ["NON_RCC_BUILDING"]},
+    {"code": "FACTORY_BUILDINGS", "label": "Factory buildings", "group": "BUILDINGS", "useful_life_years": 30, "schedule_ii_entry": "Part C, Buildings (b)", "aliases": ["FACTORY_BUILDING", "FACTORY"]},
+    {"code": "FENCES_WELLS_TUBE_WELLS", "label": "Fences, wells, tube wells", "group": "BUILDINGS", "useful_life_years": 5, "schedule_ii_entry": "Part C, Buildings (c)", "aliases": ["FENCES", "WELLS", "TUBE_WELLS"]},
+    {"code": "TEMPORARY_STRUCTURES", "label": "Other buildings, including temporary structures", "group": "BUILDINGS", "useful_life_years": 3, "schedule_ii_entry": "Part C, Buildings (d)", "aliases": ["TEMPORARY_STRUCTURE"]},
+    {"code": "PLANT_AND_MACHINERY_GENERAL", "label": "Plant and machinery (general, other than continuous process plant)", "group": "PLANT_AND_MACHINERY", "useful_life_years": 15, "schedule_ii_entry": "Part C, Plant and Machinery (i)(a)", "aliases": ["PLANT_AND_MACHINERY", "PLANT_MACHINERY", "MACHINERY", "P_AND_M", "P_M"]},
+    {"code": "CONTINUOUS_PROCESS_PLANT", "label": "Continuous process plant (general)", "group": "PLANT_AND_MACHINERY", "useful_life_years": 25, "schedule_ii_entry": "Part C, Plant and Machinery (i)(b)", "aliases": ["CONTINUOUS_PROCESS"]},
+    {"code": "FURNITURE_AND_FITTINGS", "label": "Furniture and fittings (general, including electrical fittings)", "group": "FURNITURE_AND_FITTINGS", "useful_life_years": 10, "schedule_ii_entry": "Part C, Furniture and fittings (i)", "aliases": ["FURNITURE", "FURNITURE_AND_FIXTURES", "FURNITURE_FIXTURES", "FURNITURE_FITTINGS"]},
+    {"code": "FURNITURE_HOSPITALITY_EDUCATION", "label": "Furniture and fittings used in hotels, restaurants, boarding houses, schools, colleges and similar places", "group": "FURNITURE_AND_FITTINGS", "useful_life_years": 8, "schedule_ii_entry": "Part C, Furniture and fittings (ii)", "aliases": []},
+    {"code": "MOTOR_CYCLES_SCOOTERS", "label": "Motor cycles, scooters and other mopeds", "group": "MOTOR_VEHICLES", "useful_life_years": 10, "schedule_ii_entry": "Part C, Motor Vehicles (i)", "aliases": ["MOTOR_CYCLES", "TWO_WHEELERS", "SCOOTERS"]},
+    {"code": "MOTOR_VEHICLES_ON_HIRE", "label": "Motor buses, lorries, cars and taxis used in a business of running them on hire", "group": "MOTOR_VEHICLES", "useful_life_years": 6, "schedule_ii_entry": "Part C, Motor Vehicles (ii)", "aliases": []},
+    {"code": "MOTOR_VEHICLES", "label": "Motor buses, lorries and cars other than those used in a business of running them on hire", "group": "MOTOR_VEHICLES", "useful_life_years": 8, "schedule_ii_entry": "Part C, Motor Vehicles (iii)", "aliases": ["VEHICLES", "VEHICLE", "MOTOR_CARS", "CARS", "CAR"]},
+    {"code": "COMPUTERS_SERVERS_NETWORKS", "label": "Computers and data processing units: servers and networks", "group": "COMPUTERS", "useful_life_years": 6, "schedule_ii_entry": "Part C, Computers and data processing units (i)", "aliases": ["SERVERS", "SERVER", "NETWORKS", "NETWORK_EQUIPMENT"]},
+    {"code": "COMPUTERS_END_USER_DEVICES", "label": "Computers and data processing units: end-user devices such as desktops and laptops", "group": "COMPUTERS", "useful_life_years": 3, "schedule_ii_entry": "Part C, Computers and data processing units (ii)", "aliases": ["LAPTOPS", "LAPTOP", "DESKTOPS", "DESKTOP", "END_USER_DEVICES"]},
+    {"code": "OFFICE_EQUIPMENT", "label": "Office equipment", "group": "OFFICE_EQUIPMENT", "useful_life_years": 5, "schedule_ii_entry": "Part C, Office equipment", "aliases": ["OFFICE_EQUIPMENTS"]},
+    {"code": "ELECTRICAL_INSTALLATIONS", "label": "Electrical installations and equipment", "group": "ELECTRICAL_INSTALLATIONS", "useful_life_years": 10, "schedule_ii_entry": "Part C, Electrical installations and equipment", "aliases": ["ELECTRICAL_INSTALLATIONS_AND_EQUIPMENT", "ELECTRICAL_EQUIPMENT", "ELECTRICALS"]}
+  ],
+  "group_aliases": {
+    "BUILDINGS": ["BUILDINGS", "BUILDING"],
+    "COMPUTERS": ["COMPUTERS", "COMPUTER", "COMPUTERS_AND_DATA_PROCESSING_UNITS", "DATA_PROCESSING_UNITS", "IT_EQUIPMENT", "COMPUTER_EQUIPMENT"]
+  }
+}

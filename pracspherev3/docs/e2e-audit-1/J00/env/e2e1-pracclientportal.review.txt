@@ -1,0 +1,2 @@
+e2e1-pracclientportal: items to check before starting (generated)
+- env EMAIL_FROM: example value points at a live host; blanked

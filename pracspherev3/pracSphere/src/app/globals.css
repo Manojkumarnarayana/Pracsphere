@@ -1,0 +1,433 @@
+@import "tailwindcss";
+
+/* ------------------------------------------------------------------ */
+/*  Design tokens                                                      */
+/* ------------------------------------------------------------------ */
+/* PracSphere design system (pracappsdesign, root CLAUDE.md RULE 4). tokens.css and tailwind-bridge.css are verbatim
+   copies of pracappsdesign/src (never edit them here; `python pracappsdesign/scripts/sync.py sync pracSphere`).
+   The bridge adds `bg-pr-*` / `text-pr-*` utilities. The site's own colour names below (brand, accent, ink, line,
+   surface ...) are kept so no component changes, but every value now comes from a --pr-* token: brand is the suite
+   primary (#1463ff), accent the suite teal. Steps the suite has no token for are mixed from tokens. */
+@import "../styles/tokens.css";
+@import "../styles/tailwind-bridge.css";
+
+@theme {
+  /* Brand = suite primary */
+  --color-brand-50: var(--pr-primary-soft);
+  --color-brand-100: color-mix(in srgb, var(--pr-primary) 12%, var(--pr-surface));
+  --color-brand-200: var(--pr-primary-border);
+  --color-brand-300: color-mix(in srgb, var(--pr-primary) 42%, var(--pr-surface));
+  --color-brand-400: color-mix(in srgb, var(--pr-primary) 66%, var(--pr-surface));
+  --color-brand-500: color-mix(in srgb, var(--pr-primary) 86%, var(--pr-surface));
+  --color-brand-600: var(--pr-primary);
+  --color-brand-700: var(--pr-primary-strong);
+  --color-brand-800: color-mix(in srgb, var(--pr-primary-strong) 75%, var(--pr-navy));
+  --color-brand-900: color-mix(in srgb, var(--pr-primary-strong) 40%, var(--pr-navy));
+  --color-brand-950: var(--pr-navy);
+
+  /* Secondary = suite teal */
+  --color-accent-50: color-mix(in srgb, var(--pr-teal-bg) 55%, var(--pr-surface));
+  --color-accent-100: var(--pr-teal-bg);
+  --color-accent-200: color-mix(in srgb, var(--pr-teal) 35%, var(--pr-surface));
+  --color-accent-500: color-mix(in srgb, var(--pr-teal) 85%, var(--pr-surface));
+  --color-accent-600: var(--pr-teal);
+  --color-accent-700: var(--pr-teal-fg);
+
+  /* Neutrals / semantic */
+  --color-ink: var(--pr-text);
+  --color-ink-muted: var(--pr-text-secondary);
+  --color-ink-faint: var(--pr-text-muted);
+  --color-line: var(--pr-border);
+  --color-line-strong: var(--pr-border-strong);
+  --color-surface: var(--pr-surface);
+  --color-surface-muted: var(--pr-surface-muted);
+  --color-surface-subtle: var(--pr-slate-bg);
+  --color-surface-dark: var(--pr-navy);
+  --color-surface-dark-elev: var(--pr-navy-raised);
+
+  --color-success: var(--pr-green-fg);
+  --color-success-soft: var(--pr-green-bg);
+  --color-warning: var(--pr-orange-fg);
+  --color-warning-soft: var(--pr-orange-bg);
+  --color-danger: var(--pr-red-fg);
+  --color-danger-soft: var(--pr-red-bg);
+  --color-info: var(--pr-blue-fg);
+  --color-info-soft: var(--pr-blue-bg);
+
+  /* Typography: Inter (next/font) first, then the suite stack */
+  --font-sans: var(--font-inter), var(--pr-font);
+  --font-mono: var(--pr-font-mono);
+
+  /* Radius: the suite steps; xl / 2xl are marketing-only sizes (no suite token) */
+  --radius-sm: var(--pr-radius-sm);
+  --radius-md: var(--pr-radius-control);
+  --radius-lg: var(--pr-radius-lg);
+  --radius-xl: 1rem;
+  --radius-2xl: 1.25rem;
+
+  /* Shadows: xs is the suite card shadow; the larger ones are marketing-only */
+  --shadow-xs: var(--pr-shadow);
+  --shadow-sm: 0 1px 3px 0 color-mix(in srgb, var(--pr-text) 6%, transparent), 0 1px 2px -1px color-mix(in srgb, var(--pr-text) 6%, transparent);
+  --shadow-md: 0 4px 12px -2px color-mix(in srgb, var(--pr-text) 8%, transparent), 0 2px 4px -2px color-mix(in srgb, var(--pr-text) 5%, transparent);
+  --shadow-lg: var(--pr-shadow-raised), 0 4px 10px -4px color-mix(in srgb, var(--pr-text) 6%, transparent);
+  --shadow-xl: 0 32px 64px -24px color-mix(in srgb, var(--pr-text) 22%, transparent), 0 8px 20px -8px color-mix(in srgb, var(--pr-text) 8%, transparent);
+  --shadow-ring: 0 0 0 1px color-mix(in srgb, var(--pr-text) 6%, transparent);
+
+  /* Container */
+  --container-page: 76rem;
+}
+
+/* ------------------------------------------------------------------ */
+/*  Base                                                               */
+/* ------------------------------------------------------------------ */
+@layer base {
+  /* Grids that only declare columns at a breakpoint would otherwise get an
+     implicit `auto` track on small screens, which grows to the min-content
+     of dense mockups and causes horizontal overflow. Utilities still win. */
+  .grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+html {
+  color-scheme: light;
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  background: var(--color-surface);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+  overflow-x: hidden;
+}
+
+::selection {
+  background: var(--color-brand-600);
+  color: var(--pr-on-dark);
+}
+
+:focus-visible {
+  outline: var(--pr-focus-ring);
+  outline-offset: var(--pr-focus-offset);
+  border-radius: var(--radius-sm);
+}
+
+h1,
+h2,
+h3,
+h4 {
+  text-wrap: balance;
+  letter-spacing: -0.02em;
+}
+
+p {
+  text-wrap: pretty;
+}
+
+/* ------------------------------------------------------------------ */
+/*  Layout utilities                                                   */
+/* ------------------------------------------------------------------ */
+@utility container-page {
+  width: 100%;
+  max-width: var(--container-page);
+  margin-inline: auto;
+  padding-inline: 1.25rem;
+  @media (min-width: 640px) {
+    padding-inline: 1.5rem;
+  }
+  @media (min-width: 1024px) {
+    padding-inline: 2rem;
+  }
+}
+
+@utility section-pad {
+  padding-block: 4rem;
+  @media (min-width: 768px) {
+    padding-block: 6rem;
+  }
+  @media (min-width: 1280px) {
+    padding-block: 7rem;
+  }
+}
+
+@utility bg-grid {
+  background-image:
+    linear-gradient(to right, color-mix(in srgb, var(--pr-text) 4.5%, transparent) 1px, transparent 1px),
+    linear-gradient(to bottom, color-mix(in srgb, var(--pr-text) 4.5%, transparent) 1px, transparent 1px);
+  background-size: 36px 36px;
+}
+
+@utility bg-grid-fade {
+  mask-image: radial-gradient(ellipse 80% 60% at 50% 0%, #000 40%, transparent 100%);
+}
+
+@utility bg-dots {
+  background-image: radial-gradient(color-mix(in srgb, var(--pr-text) 9%, transparent) 1px, transparent 1px);
+  background-size: 18px 18px;
+}
+
+@utility text-gradient-brand {
+  background: linear-gradient(90deg, var(--color-brand-700), var(--color-brand-500) 60%, var(--color-accent-600));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* ------------------------------------------------------------------ */
+/*  Typography scale                                                   */
+/* ------------------------------------------------------------------ */
+@utility text-display {
+  font-size: clamp(2.25rem, 1.4rem + 3.6vw, 4.25rem);
+  line-height: 1.04;
+  font-weight: 600;
+  letter-spacing: -0.035em;
+}
+
+@utility text-title {
+  font-size: clamp(1.85rem, 1.3rem + 2vw, 2.85rem);
+  line-height: 1.12;
+  font-weight: 600;
+  letter-spacing: -0.03em;
+}
+
+@utility text-heading {
+  font-size: clamp(1.35rem, 1.15rem + 0.8vw, 1.75rem);
+  line-height: 1.25;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+
+@utility text-lede {
+  font-size: clamp(1.05rem, 1rem + 0.3vw, 1.2rem);
+  line-height: 1.6;
+  color: var(--color-ink-muted);
+}
+
+@utility eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  color: var(--color-brand-700);
+}
+
+/* ------------------------------------------------------------------ */
+/*  Motion                                                             */
+/* ------------------------------------------------------------------ */
+@keyframes rise-in {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+@keyframes pulse-dot {
+  0%,
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+  50% {
+    transform: scale(1.35);
+    opacity: 0.55;
+  }
+}
+
+.anim-rise {
+  animation: rise-in 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+.anim-fade {
+  animation: fade-in 0.8s ease both;
+}
+.anim-delay-1 {
+  animation-delay: 80ms;
+}
+.anim-delay-2 {
+  animation-delay: 160ms;
+}
+.anim-delay-3 {
+  animation-delay: 240ms;
+}
+.anim-delay-4 {
+  animation-delay: 360ms;
+}
+.anim-delay-5 {
+  animation-delay: 520ms;
+}
+
+.live-dot {
+  animation: pulse-dot 2.2s ease-in-out infinite;
+}
+
+/* Scroll reveal: elements stay visible without JS. The Reveal client
+   component marks them "pending" only once it can observe them. */
+[data-reveal="pending"] {
+  opacity: 0;
+  transform: translateY(16px);
+}
+[data-reveal="in"] {
+  opacity: 1;
+  transform: none;
+  transition:
+    opacity 0.6s cubic-bezier(0.2, 0.7, 0.2, 1),
+    transform 0.6s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+@media (max-width: 767px) {
+  [data-reveal="pending"] {
+    opacity: 1;
+    transform: none;
+  }
+  [data-reveal="in"] {
+    transition: none;
+  }
+  .anim-rise,
+  .anim-fade {
+    animation-duration: 0.35s;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+  [data-reveal="pending"] {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* ------------------------------------------------------------------ */
+/*  Components                                                         */
+/* ------------------------------------------------------------------ */
+.card {
+  background: var(--color-surface);
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius-xl);
+  box-shadow: var(--shadow-xs);
+}
+
+.card-hover {
+  transition:
+    border-color 180ms ease,
+    box-shadow 180ms ease;
+}
+.card-hover:hover {
+  border-color: var(--color-line-strong);
+  box-shadow: var(--shadow-md);
+}
+
+/* Mockup window chrome */
+.mock {
+  background: var(--color-surface);
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius-xl);
+  box-shadow: var(--shadow-lg), var(--shadow-ring);
+  overflow: hidden;
+  font-size: 0.75rem;
+  line-height: 1.35;
+  color: var(--color-ink);
+}
+.mock-bar {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  height: 2.25rem;
+  padding-inline: 0.875rem;
+  border-bottom: 1px solid var(--color-line);
+  background: var(--color-surface-muted);
+}
+.mock-dot {
+  width: 0.55rem;
+  height: 0.55rem;
+  border-radius: 999px;
+  background: var(--color-line-strong);
+}
+
+/* Native details accordion */
+details > summary {
+  list-style: none;
+  cursor: pointer;
+}
+details > summary::-webkit-details-marker {
+  display: none;
+}
+details[open] .chevron {
+  transform: rotate(180deg);
+}
+.chevron {
+  transition: transform 200ms ease;
+}
+
+/* Tabular numbers in data UI */
+.tnum {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Thin scrollbars for horizontally scrollable areas */
+.scroll-thin {
+  scrollbar-width: thin;
+  scrollbar-color: var(--color-line-strong) transparent;
+}
+
+/* Prose for long-form pages (blog, legal) */
+.prose-marketing {
+  color: var(--color-ink-muted);
+  line-height: 1.75;
+}
+.prose-marketing h2 {
+  color: var(--color-ink);
+  font-size: 1.5rem;
+  font-weight: 600;
+  margin-top: 2.5rem;
+  margin-bottom: 0.75rem;
+}
+.prose-marketing h3 {
+  color: var(--color-ink);
+  font-size: 1.15rem;
+  font-weight: 600;
+  margin-top: 1.75rem;
+  margin-bottom: 0.5rem;
+}
+.prose-marketing p {
+  margin-bottom: 1.1rem;
+}
+.prose-marketing ul {
+  list-style: disc;
+  padding-left: 1.4rem;
+  margin-bottom: 1.1rem;
+}
+.prose-marketing li {
+  margin-bottom: 0.35rem;
+}
+.prose-marketing strong {
+  color: var(--color-ink);
+  font-weight: 600;
+}
+.prose-marketing a {
+  color: var(--color-brand-700);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}

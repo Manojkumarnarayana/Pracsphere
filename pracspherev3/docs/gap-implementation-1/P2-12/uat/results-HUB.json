@@ -1,0 +1,78 @@
+{
+ "journey": "HUB",
+ "score": "4 / 6",
+ "requirements": [
+  {
+   "id": "G1",
+   "verdict": "met",
+   "evidence": "Engagement for UAT-GAP1-P2-12 GST Client with UAT-P212-GSTRECON and fee created from the party page; setup checklist in any order",
+   "screenshot": "uat/screenshots/HUB-j2-hub-start-work.png",
+   "defect": ""
+  },
+  {
+   "id": "G2",
+   "verdict": "met",
+   "evidence": "Owner and a different reviewer named (per-client access inside the app is separate: see the app run)",
+   "screenshot": "uat/screenshots/HUB-j2-hub-start-work.png",
+   "defect": ""
+  },
+  {
+   "id": "G3",
+   "verdict": "partly",
+   "evidence": "Start work made links [('pracworkos', 'job')] (1 job request); nothing is created or linked in PracGST and the work chain does not mention PracGST; the fresher must find the client again in PracGST by hand",
+   "screenshot": "uat/screenshots/HUB-j2-hub-start-work.png",
+   "defect": "D-J2-1"
+  },
+  {
+   "id": "T1",
+   "verdict": "met",
+   "evidence": "Engagement for UAT-GAP1-P2-12 Individual with UAT-P212-ITR and fee created from the party page; setup checklist in any order",
+   "screenshot": "uat/screenshots/HUB-j3-hub-start-work.png",
+   "defect": ""
+  },
+  {
+   "id": "T2",
+   "verdict": "met",
+   "evidence": "Owner and a different reviewer named (per-client access inside the app is separate: see the app run)",
+   "screenshot": "uat/screenshots/HUB-j3-hub-start-work.png",
+   "defect": ""
+  },
+  {
+   "id": "T3",
+   "verdict": "partly",
+   "evidence": "Start work made links [('pracworkos', 'job')] (1 job request); nothing is created or linked in PracTax and the work chain does not mention PracTax; the fresher must find the client again in PracTax by hand",
+   "screenshot": "uat/screenshots/HUB-j3-hub-start-work.png",
+   "defect": "D-J3-1"
+  }
+ ],
+ "steps": [
+  {
+   "n": 1,
+   "name": "hub: j2 engagement and Start work",
+   "actual": "links [('pracworkos', 'job')]",
+   "result": "pass"
+  },
+  {
+   "n": 2,
+   "name": "hub: j3 engagement and Start work",
+   "actual": "links [('pracworkos', 'job')]",
+   "result": "pass"
+  }
+ ],
+ "console_errors": [],
+ "unexpected_http": [],
+ "stub_jobs": 3,
+ "stub_billing": [
+  {
+   "engagement_id": "f066e8af-089e-43b2-8251-38161f7f12e3",
+   "service_code": "UAT-P212-CAPINC",
+   "party_id": "a4689f8f-3f4c-4d56-b49e-b5aa6ad7dd75",
+   "source_app": "pracroc",
+   "source_type": "work_order",
+   "source_id": "f4b5716d-4b9b-4c29-b285-1f25ee98b0c5",
+   "source_label": "Increase in authorised share capital - UAT-GAP1-P2-12 Capital Pvt Ltd",
+   "job_id": "00000000-0000-4000-8000-000000000001",
+   "key_ok": true
+  }
+ ]
+}

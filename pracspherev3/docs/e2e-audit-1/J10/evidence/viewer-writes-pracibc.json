@@ -1,0 +1,185 @@
+{
+ "app": "pracibc",
+ "pass": "local",
+ "viewer_ready": true,
+ "rows": [
+  {
+   "m": "PATCH",
+   "path": "/api/applicants/{aid}",
+   "code": 403
+  },
+  {
+   "m": "POST",
+   "path": "/api/auth/exchange",
+   "code": 422
+  },
+  {
+   "m": "POST",
+   "path": "/api/auth/logout",
+   "code": 204
+  },
+  {
+   "m": "POST",
+   "path": "/api/auth/refresh",
+   "code": 422
+  },
+  {
+   "m": "PATCH",
+   "path": "/api/claims/{cid}",
+   "code": 403
+  },
+  {
+   "m": "POST",
+   "path": "/api/claims/{cid}/decide",
+   "code": 403
+  },
+  {
+   "m": "POST",
+   "path": "/api/engagements",
+   "code": 403
+  },
+  {
+   "m": "PATCH",
+   "path": "/api/engagements/{eid}",
+   "code": 403
+  },
+  {
+   "m": "POST",
+   "path": "/api/engagements/{eid}/applicants",
+   "code": 403
+  },
+  {
+   "m": "POST",
+   "path": "/api/engagements/{eid}/claims",
+   "code": 403
+  },
+  {
+   "m": "POST",
+   "path": "/api/engagements/{eid}/estate",
+   "code": 403
+  },
+  {
+   "m": "POST",
+   "path": "/api/engagements/{eid}/meetings",
+   "code": 403
+  },
+  {
+   "m": "POST",
+   "path": "/api/engagements/{eid}/plans",
+   "code": 403
+  },
+  {
+   "m": "PUT",
+   "path": "/api/engagements/{eid}/timeline/{code}",
+   "code": 403
+  },
+  {
+   "m": "POST",
+   "path": "/api/engagements/{eid}/waterfall-runs",
+   "code": 403
+  },
+  {
+   "m": "PATCH",
+   "path": "/api/estate/{aid}",
+   "code": 403
+  },
+  {
+   "m": "POST",
+   "path": "/api/events/party",
+   "code": 401
+  },
+  {
+   "m": "POST",
+   "path": "/api/governance/purge",
+   "code": 403
+  },
+  {
+   "m": "POST",
+   "path": "/api/mcp",
+   "code": 200
+  },
+  {
+   "m": "DELETE",
+   "path": "/api/mcp",
+   "code": 405
+  },
+  {
+   "m": "PATCH",
+   "path": "/api/meetings/{mid}",
+   "code": 403
+  },
+  {
+   "m": "POST",
+   "path": "/api/meetings/{mid}/draft",
+   "code": 403
+  },
+  {
+   "m": "POST",
+   "path": "/api/meetings/{mid}/resolutions",
+   "code": 403
+  },
+  {
+   "m": "PUT",
+   "path": "/api/meetings/{mid}/resolutions/{rid}/votes",
+   "code": 403
+  },
+  {
+   "m": "POST",
+   "path": "/api/meetings/{mid}/snapshot",
+   "code": 403
+  },
+  {
+   "m": "POST",
+   "path": "/api/parties",
+   "code": 403
+  },
+  {
+   "m": "PATCH",
+   "path": "/api/plans/{pid}",
+   "code": 403
+  },
+  {
+   "m": "POST",
+   "path": "/api/waterfall-runs/{rid}/approve",
+   "code": 403
+  },
+  {
+   "m": "POST",
+   "path": "/api/work",
+   "code": 403
+  },
+  {
+   "m": "PATCH",
+   "path": "/api/work/{wid}",
+   "code": 403
+  },
+  {
+   "m": "POST",
+   "path": "/api/work/{wid}/steps",
+   "code": 403
+  },
+  {
+   "m": "POST",
+   "path": "/api/work/{wid}/steps/{sid}/done",
+   "code": 403
+  },
+  {
+   "m": "POST",
+   "path": "/api/work/{wid}/steps/{sid}/na",
+   "code": 403
+  },
+  {
+   "m": "POST",
+   "path": "/api/work/{wid}/steps/{sid}/undo",
+   "code": 403
+  }
+ ],
+ "not_refused": [
+  {
+   "m": "POST",
+   "path": "/api/mcp",
+   "code": 200,
+   "body": "{\"jsonrpc\":\"2.0\",\"id\":null,\"error\":{\"code\":-32600,\"message\":\"Invalid Request\"}}"
+  }
+ ]
+}

@@ -1,0 +1,15 @@
+/*
+ * The handful of Tailwind-style utility classes the shared primitives in
+ * components/ui use. Only for apps WITHOUT Tailwind; Tailwind apps skip this
+ * file and import tokens.css + components.css only.
+ */
+.min-w-0 { min-width: 0; }
+.contents { display: contents; }
+.flex { display: flex; }
+.inline-flex { display: inline-flex; }
+.items-start { align-items: flex-start; }
+.items-center { align-items: center; }
+.gap-4 { gap: 16px; }
+.gap-1\.5 { gap: 6px; }
+.py-2 { padding-block: 8px; }
+.text-pr-muted { color: var(--pr-text-muted); }

@@ -1,0 +1,32 @@
+# Large local dependencies
+**/node_modules/
+**/.venv/
+**/venv/
+**/__pycache__/
+**/*.pyc
+**/.pytest_cache/
+
+# Generated outputs
+**/.expo/
+**/dist/
+**/build/
+**/coverage/
+**/*.log
+
+# Unrelated PracSphere projects
+PracWebTools/
+backend/
+frontend/
+
+# Local files
+**/.env
+**/.env.local
+.git/
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Keep the mobile application
+!mobile/
+!mobile/**
